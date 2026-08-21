@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Post - FLEX</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="create-page">
+
+<header class="create-header">
+
+<a href="home.html">
+<i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h2>Create</h2>
+
+<button id="publishBtn">
+Publish
+</button>
+
+</header>
+
+<div class="create-content">
+
+<div class="upload-box">
+
+<label for="media">
+
+<i class="fa-solid fa-cloud-arrow-up"></i>
+
+<p>Upload Photo / Video / Reel</p>
+
+</label>
+
+<input
+type="file"
+id="media"
+accept="image/*,video/*"
+hidden>
+
+</div>
+
+<div id="preview"></div>
+
+<textarea
+id="caption"
+placeholder="Write a caption...">
+</textarea>
+
+<div class="create-options">
+
+<button>
+😊 Emoji
+</button>
+
+<button>
+📍 Location
+</button>
+
+<button>
+🤖 AI Caption
+</button>
+
+<button>
+# Hashtags
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/create.js"></script>
+
+</body>
+</html>

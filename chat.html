@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FLEX Chat</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<header class="chat-header">
+
+<div class="chat-user">
+
+<a href="message.html">
+<i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<img src="assets/profile.jpg" class="chat-avatar">
+
+<div>
+<h3>Ayush</h3>
+<p class="online">🟢 Online</p>
+</div>
+
+</div>
+
+<div class="chat-actions">
+
+<i class="fa-solid fa-phone" id="voicecall"></i>
+
+
+
+<i class="fa-solid fa-video" id="videocall"></i>
+
+<i class="fa-solid fa-circle-info"></i>
+
+</div>
+
+</header>
+
+<div class="chat-body" id="chatBody">
+
+<div class="date">
+Today
+</div>
+
+<div class="received">
+Hello 👋
+</div>
+
+<div class="sent">
+Hi ❤️
+<span class="seen">✔✔ Seen</span>
+</div>
+
+</div>
+
+<div class="typing" id="typing">
+Typing...
+</div>
+
+<div class="chat-footer">
+
+<button id="emojiBtn">
+😀
+</button>
+
+<label for="fileInput" id="attachBtn">
+📎
+</label>
+
+<input
+type="file"
+id="fileInput"
+hidden>
+
+<input
+type="text"
+id="messageInput"
+placeholder="Type a message...">
+
+<button id="voiceBtn">
+🎤
+</button>
+
+<button id="sendBtn">
+<i class="fa-solid fa-paper-plane"></i>
+</button>
+
+</div>
+
+</div>
+
+<script src="js/chat.js"></script>
+
+</body>
+</html>

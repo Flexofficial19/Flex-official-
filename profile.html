@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FLEX Profile</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="profile-page">
+
+<img src="assets/profile.jpg" class="profile-avatar">
+
+<input type="file" id="profileImage" accept="image/*" hidden>
+
+<button class="edit-photo">
+Change Photo
+</button>
+
+<h2>Ayush</h2>
+
+<p>@ayush</p>
+
+<p id="bio">Web Developer • FLEX Creator 🚀</p>
+
+
+<div class="profile-stats">
+
+<div>
+<h3>12</h3>
+<span>Posts</span>
+</div>
+
+<div>
+<h3>1.2K</h3>
+<span>Followers</span>
+</div>
+
+<div>
+<h3>350</h3>
+<span>Following</span>
+</div>
+
+</div>
+
+<button class="edit-profile">
+Edit Profile
+</button>
+
+<div class="follow-actions">
+
+        <button id="followBtn">Follow</button>
+
+        <button id="followersBtn">Followers</button>
+
+        <button id="followingBtn">Following</button>
+
+        </div>
+
+<div class="profile-grid">
+
+<img src="assets/post1.jpg">
+
+<img src="assets/post2.jpg">
+
+<img src="assets/story1.jpg">
+
+<img src="assets/story2.jpg">
+
+<img src="assets/story3.jpg">
+
+<img src="assets/story4.jpg">
+
+</div>
+
+</div>
+
+<div class="popup" id="followersPopup">
+
+        <div class="popup-box">
+
+        <h3>Followers</h3>
+
+        <div class="user-item">
+        <img src="assets/story1.jpg">
+        <span>Alex</span>
+        </div>
+
+        <div class="user-item">
+        <img src="assets/story2.jpg">
+        <span>Emma</span>
+        </div>
+
+        <div class="user-item">
+        <img src="assets/story3.jpg">
+        <span>James</span>
+        </div>
+
+        <button id="closePopup">Close</button>
+
+        </div>
+
+        </div>
+
+        <div class="popup" id="followingPopup">
+
+                <div class="popup-box">
+
+                <h3>Following</h3>
+
+                <div class="user-item">
+                <img src="assets/story4.jpg">
+                <span>Sophia</span>
+                </div>
+
+                <div class="user-item">
+                <img src="assets/story2.jpg">
+                <span>Emma</span>
+                </div>
+
+                <div class="user-item">
+                <img src="assets/story1.jpg">
+                <span>Alex</span>
+                </div>
+
+                <button id="closeFollowingPopup">Close</button>
+
+                </div>
+
+                </div>
+
+
+<script src="js/profile.js"></script>
+
+</body>
+
+</html>

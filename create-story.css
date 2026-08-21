@@ -1,0 +1,219 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+    }
+
+    body{
+    background:#0b0b15;
+    color:#fff;
+    min-height:100vh;
+    }
+
+    .container{
+    max-width:500px;
+    margin:auto;
+    padding:25px;
+    min-height:100vh;
+    }
+
+    .top-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:30px;
+    }
+
+    .back-btn{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#1a1a28;
+    border-radius:50%;
+    color:#fff;
+    text-decoration:none;
+    font-size:20px;
+    }
+
+    .top-bar h1{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:34px;
+    background:linear-gradient(90deg,#8b5cf6,#c084fc,#fff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    }
+
+    .title{
+    text-align:center;
+    margin:30px 0;
+    }
+
+    .title h2{
+    font-size:34px;
+    }
+
+    .title p{
+    color:#aaa;
+    margin-top:8px;
+    }
+
+    .story-box{
+    background:#171726;
+    padding:25px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.08);
+    }
+
+    .upload-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    height:260px;
+    border:2px dashed #8b5cf6;
+    border-radius:20px;
+    cursor:pointer;
+    margin-bottom:20px;
+    }
+
+    .upload-box i{
+    font-size:55px;
+    margin-bottom:15px;
+    color:#8b5cf6;
+    }
+
+    .upload-box h3{
+    margin-bottom:8px;
+    }
+
+    .upload-box p{
+    color:#aaa;
+    }
+
+    button{
+    border:none;
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    }
+
+    .story-editor{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:#000;
+    }
+
+    .story-preview{
+    width:100%;
+    height:100%;
+    background:#000;
+    overflow:hidden;
+    position:relative;
+    }
+
+    .story-preview img,
+    .story-preview video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    }
+
+    .editor-tools{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    z-index:10;
+    }
+
+    .editor-tools button{
+    width:58px;
+    height:58px;
+    padding:6px;
+    border-radius:16px;
+    background:rgba(20,20,30,.78);
+    border:1px solid rgba(255,255,255,.15);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    }
+
+    .editor-tools button i{
+    font-size:19px;
+    }
+
+    .editor-tools button span{
+    font-size:9px;
+    }
+
+    .story-actions{
+    position:absolute;
+    left:18px;
+    right:18px;
+    bottom:20px;
+    display:flex;
+    gap:10px;
+    z-index:20;
+    }
+
+    .story-actions button{
+    flex:1;
+    padding:14px;
+    border-radius:14px;
+    background:rgba(20,20,30,.85);
+    border:1px solid rgba(255,255,255,.15);
+    }
+
+    #uploadStory{
+    background:#8b5cf6;
+    }
+
+    #saveDraft{
+    background:rgba(20,20,30,.85);
+    }
+
+    .story-actions button:hover{
+    background:#6d28d9;
+    }
+
+    @media(max-width:600px){
+
+    .container{
+    padding:15px;
+    }
+
+    .story-box{
+    padding:15px;
+    }
+
+    .editor-tools{
+    right:10px;
+    gap:9px;
+    }
+
+    .editor-tools button{
+    width:52px;
+    height:52px;
+    }
+
+    .story-actions{
+    left:12px;
+    right:12px;
+    bottom:12px;
+    }
+
+    }
