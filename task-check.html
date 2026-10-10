@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLEX Task Manager Check</title>
+  <style>
+    body {
+      background: #0b0712;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    button {
+      background: #8b5cf6;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 16px;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #181022;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h2>FLEX Task Manager Check</h2>
+
+  <button id="refreshButton">Refresh Tasks</button>
+
+  <pre id="output">Loading...</pre>
+
+  <script>
+    window.addEventListener("error", function (event) {
+      document.getElementById("output").textContent =
+        "JAVASCRIPT ERROR:\n" +
+        event.message +
+        "\nFile: " +
+        event.filename +
+        "\nLine: " +
+        event.lineno;
+    });
+  </script>
+
+  <script src="./js/flex-ai/ai-task-manager.js?v=final20260917"></script>
+
+  <script>
+    "use strict";
+
+    const output = document.getElementById("output");
+    const refreshButton = document.getElementById("refreshButton");
+
+    function checkTasks() {
+      const manager = window.FlexAITaskManager;
+
+      if (!manager) {
+        output.textContent =
+          "ERROR: Task Manager failed to load.";
+        return;
+      }
+
+      try {
+        manager.initialize();
+
+        const tasks = manager.getTasks();
+        const state = manager.getState();
+
+        output.textContent = JSON.stringify({
+          success: true,
+          managerLoaded: true,
+          totalTasks: Array.isArray(tasks)
+            ? tasks.length
+            : "unknown",
+          tasks: tasks,
+          state: state
+        }, null, 2);
+      } catch (error) {
+        output.textContent =
+          "TASK MANAGER ERROR:\n" +
+          (error && error.stack
+            ? error.stack
+            : String(error));
+      }
+    }
+
+    refreshButton.addEventListener("click", checkTasks);
+    checkTasks();
+  </script>
+</body>
+</html>

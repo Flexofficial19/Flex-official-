@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLEX Tasks</title>
+  <link rel="stylesheet" href="css/tasks.css">
+</head>
+
+<body>
+  <main class="tasks-page">
+    <header class="tasks-header">
+      <div>
+        <p class="eyebrow">FLEX AI BRAIN</p>
+        <h1>My Tasks</h1>
+        <p class="subtitle">Manage your work and ideas.</p>
+      </div>
+      <a href="home.html" class="back-btn">← Home</a>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="create-panel">
+      <h2>Create New Task</h2>
+
+      <input id="taskTitle" type="text" maxlength="500"
+        placeholder="What do you want to do?">
+
+      <textarea id="taskDescription" maxlength="2000"
+        placeholder="Description (optional)"></textarea>
+
+      <select id="taskPriority">
+        <option value="low">Low priority</option>
+        <option value="normal" selected>Normal priority</option>
+        <option value="high">High priority</option>
+        <option value="critical">Critical priority</option>
+      </select>
+
+      <button id="createButton">+ Create Task</button>
+      <p id="message"></p>
+    </section>
+
+    <section class="toolbar">
+      <h2>All Tasks</h2>
+      <select id="statusFilter">
+        <option value="all">All statuses</option>
+        <option value="queued">Queued</option>
+        <option value="running">Running</option>
+        <option value="paused">Paused</option>
+        <option value="completed">Completed</option>
+        <option value="failed">Failed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </section>
+
+    <section id="taskList" class="task-list"></section>
+  </main>
+
+  <script src="js/flex-ai/ai-task-manager.js"></script>
+
+  <script>
+    "use strict";
+
+    const manager = window.FlexAITaskManager;
+    const stats = document.getElementById("stats");
+    const taskList = document.getElementById("taskList");
+    const message = document.getElementById("message");
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showMessage(text, error = false) {
+      message.textContent = text;
+      message.className = error ? "error" : "success";
+    }
+
+    function refresh() {
+      if (!manager) {
+        taskList.innerHTML = "<p>Task Manager unavailable.</p>";
+        return;
+      }
+
+      manager.initialize();
+
+      const allTasks = manager.getTasks();
+      const selectedStatus =
+        document.getElementById("statusFilter").value;
+
+      const tasks = selectedStatus === "all"
+        ? allTasks
+        : allTasks.filter(task => task.status === selectedStatus);
+
+      const state = manager.getState();
+
+      stats.innerHTML = `
+        <div><strong>${state.totalTasks}</strong><span>Total</span></div>
+        <div><strong>${state.queuedTasks}</strong><span>Queued</span></div>
+        <div><strong>${state.runningTasks}</strong><span>Running</span></div>
+        <div><strong>${state.completedTasks}</strong><span>Completed</span></div>
+      `;
+
+      if (!tasks.length) {
+        taskList.innerHTML =
+          '<div class="empty">No tasks found.</div>';
+        return;
+      }
+
+      taskList.innerHTML = tasks.map(task => `
+        <article class="task-card">
+          <div class="task-top">
+            <span class="priority ${escapeHTML(task.priority)}">
+              ${escapeHTML(task.priority)}
+            </span>
+            <span class="status ${escapeHTML(task.status)}">
+              ${escapeHTML(task.status)}
+            </span>
+          </div>
+
+          <h3>${escapeHTML(task.title)}</h3>
+
+          <p class="description">
+            ${escapeHTML(task.description || "No description")}
+          </p>
+
+          <div class="progress-row">
+            <span>Progress</span>
+            <strong>${task.progress}%</strong>
+          </div>
+
+          <div class="progress">
+            <span style="width:${task.progress}%"></span>
+          </div>
+
+          <p class="date">
+            Created: ${escapeHTML(task.createdAt)}
+          </p>
+
+          <div class="actions">
+            ${
+              task.status === "queued" || task.status === "paused"
+                ? `<button data-action="start" data-id="${task.id}">
+                    ${task.status === "paused" ? "Resume" : "Start"}
+                   </button>`
+                : ""
+            }
+
+            ${
+              task.status === "running"
+                ? `<button data-action="pause" data-id="${task.id}">
+                    Pause
+                   </button>`
+                : ""
+            }
+
+            ${
+              task.status !== "completed" &&
+              task.status !== "cancelled" &&
+              task.status !== "failed"
+                ? `<button data-action="complete" data-id="${task.id}">
+                    Complete
+                   </button>`
+                : ""
+            }
+
+            ${
+              task.status !== "completed" &&
+              task.status !== "cancelled" &&
+              task.status !== "failed"
+                ? `<button class="danger"
+                    data-action="cancel" data-id="${task.id}">
+                    Cancel
+                   </button>`
+                : ""
+            }
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("createButton")
+      .addEventListener("click", () => {
+        const title = document.getElementById("taskTitle").value.trim();
+        const description =
+          document.getElementById("taskDescription").value.trim();
+        const priority =
+          document.getElementById("taskPriority").value;
+
+        if (!title) {
+          showMessage("Enter a task title.", true);
+          return;
+        }
+
+        const result = manager.createTask({
+          title,
+          description,
+          priority,
+          source: "flex_task_dashboard"
+        });
+
+        if (!result.success) {
+          showMessage(result.error || "Task creation failed.", true);
+          return;
+        }
+
+        document.getElementById("taskTitle").value = "";
+        document.getElementById("taskDescription").value = "";
+
+        showMessage("Task created successfully.");
+        refresh();
+      });
+
+    document.getElementById("statusFilter")
+      .addEventListener("change", refresh);
+
+    taskList.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
+
+      if (!button) return;
+
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+
+      let result;
+
+      if (action === "start") {
+        const task = manager.getTask(id).task;
+        result = task.status === "paused"
+          ? manager.resumeTask(id)
+          : manager.startTask(id);
+      }
+
+      if (action === "pause") {
+        result = manager.pauseTask(id);
+      }
+
+      if (action === "complete") {
+        result = manager.completeTask(id);
+      }
+
+      if (action === "cancel") {
+        result = manager.cancelTask(id);
+      }
+
+      if (result && !result.success) {
+        showMessage(result.error || "Action failed.", true);
+      } else {
+        showMessage("Task updated.");
+      }
+
+      refresh();
+    });
+
+    refresh();
+  </script>
+</body>
+</html>

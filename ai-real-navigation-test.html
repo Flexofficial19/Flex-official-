@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI — Real Navigation Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            border: 0;
+            border-radius: 12px;
+            background: #7b61ff;
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: #171717;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Real Navigation Test</h1>
+
+    <p>
+        Test command:
+        <strong>Mujhe search pe le jao</strong>
+    </p>
+
+    <button id="startTest">
+        🚀 Run Real AI Command
+    </button>
+
+    <div id="result">
+        Ready...
+    </div>
+
+    <script src="js/flex-ai/ai-intents.js?v=1"></script>
+    <script src="js/flex-ai/ai-context.js?v=1"></script>
+    <script src="js/flex-ai/ai-actions.js?v=1"></script>
+    <script src="js/flex-ai/ai-context-intelligence.js?v=1"></script>
+    <script src="js/flex-ai/ai-understanding.js?v=1"></script>
+    <script src="js/flex-ai/ai-core.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep-executor.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep-session.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep-controller.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep-navigation.js?v=1"></script>
+
+    <script>
+        "use strict";
+
+        const button =
+            document.getElementById("startTest");
+
+        const resultBox =
+            document.getElementById("result");
+
+        button.addEventListener(
+            "click",
+            () => {
+
+                const command =
+    "Mujhe search pe le jao phir profile kholo";
+
+                const plan =
+                    window.FlexAIMultiStep.buildPlan(
+                        command
+                    );
+
+                resultBox.textContent =
+                    "Command:\n" +
+                    command +
+                    "\n\nPlan:\n" +
+                    JSON.stringify(
+                        plan,
+                        null,
+                        2
+                    );
+
+                const navigationResult =
+                    window.FlexAIMultiStepNavigation
+                        .start(plan);
+
+                resultBox.textContent +=
+                    "\n\nNavigation Result:\n" +
+                    JSON.stringify(
+                        navigationResult,
+                        null,
+                        2
+                    );
+            }
+        );
+    </script>
+
+</body>
+</html>

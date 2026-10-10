@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI — Voice Output Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #0d0d0d;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+            font-size: 28px;
+        }
+
+        button {
+            padding: 14px 18px;
+            margin: 8px 5px 15px 0;
+            border: 0;
+            border-radius: 10px;
+            background: #7b61ff;
+            color: white;
+            font-size: 16px;
+        }
+
+        .test {
+            padding: 10px 12px;
+            margin: 7px 0;
+            border-radius: 8px;
+            background: #171717;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5555;
+        }
+
+        .box {
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #171717;
+            word-break: break-word;
+        }
+
+        #summary {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Voice Output Test</h1>
+
+    <div id="results"></div>
+
+    <button id="speakBtn">
+        🔊 Test Voice
+    </button>
+
+    <button id="stopBtn">
+        ⏹ Stop
+    </button>
+
+    <div id="output" class="box">
+        Voice output status...
+    </div>
+
+    <div id="summary">
+        Testing...
+    </div>
+
+
+    <!-- FLEX AI VOICE OUTPUT -->
+
+    <script
+        src="js/flex-ai/ai-voice-output.js?v=1"
+    ></script>
+
+
+    <script>
+
+        "use strict";
+
+
+        const results =
+            document.getElementById("results");
+
+        const output =
+            document.getElementById("output");
+
+        const summary =
+            document.getElementById("summary");
+
+        const speakBtn =
+            document.getElementById("speakBtn");
+
+        const stopBtn =
+            document.getElementById("stopBtn");
+
+
+        let passed = 0;
+        let failed = 0;
+
+
+        function test(name, condition) {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "test";
+
+
+            if (condition) {
+
+                passed++;
+
+                div.classList.add("pass");
+
+                div.textContent =
+                    "PASS — " + name;
+
+            } else {
+
+                failed++;
+
+                div.classList.add("fail");
+
+                div.textContent =
+                    "FAIL — " + name;
+
+            }
+
+
+            results.appendChild(div);
+
+        }
+
+
+        /*
+         * TEST 1
+         */
+
+        test(
+            "Voice Output module loaded",
+            Boolean(
+                window.FlexAIVoiceOutput
+            )
+        );
+
+
+        /*
+         * TEST 2
+         */
+
+        test(
+            "Voice Output supported",
+            window.FlexAIVoiceOutput
+                ?.isSupported() === true
+        );
+
+
+        /*
+         * TEST 3
+         */
+
+        test(
+            "Speak function available",
+            typeof window.FlexAIVoiceOutput
+                ?.speak === "function"
+        );
+
+
+        /*
+         * TEST 4
+         */
+
+        test(
+            "Stop function available",
+            typeof window.FlexAIVoiceOutput
+                ?.stop === "function"
+        );
+
+
+        /*
+         * TEST 5
+         */
+
+        test(
+            "Language configuration available",
+            typeof window.FlexAIVoiceOutput
+                ?.setLanguage === "function"
+        );
+
+
+        /*
+         * TEST 6
+         */
+
+        const language =
+            window.FlexAIVoiceOutput
+                .setLanguage("en-IN");
+
+
+        test(
+            "Language can be configured",
+            language === "en-IN"
+        );
+
+
+        /*
+         * TEST 7
+         */
+
+        const rate =
+            window.FlexAIVoiceOutput
+                .setRate(1);
+
+
+        test(
+            "Speech rate can be configured",
+            rate === 1
+        );
+
+
+        /*
+         * TEST 8
+         */
+
+        const pitch =
+            window.FlexAIVoiceOutput
+                .setPitch(1);
+
+
+        test(
+            "Speech pitch can be configured",
+            pitch === 1
+        );
+
+
+        /*
+         * TEST 9
+         */
+
+        const volume =
+            window.FlexAIVoiceOutput
+                .setVolume(1);
+
+
+        test(
+            "Speech volume can be configured",
+            volume === 1
+        );
+
+
+        /*
+         * TEST 10
+         */
+
+        const speakResult =
+            window.FlexAIVoiceOutput.speak(
+                "Hello, this is FLEX AI."
+            );
+
+
+        test(
+            "Voice speech starts successfully",
+            speakResult.success === true &&
+            speakResult.started === true
+        );
+
+
+        /*
+         * SUMMARY
+         */
+
+        summary.textContent =
+            passed + "/10 PASS";
+
+        summary.className =
+            failed === 0
+                ? "pass"
+                : "fail";
+
+
+        /*
+         * LIVE SPEAK
+         */
+
+        speakBtn.addEventListener(
+            "click",
+            function () {
+
+                const result =
+                    window.FlexAIVoiceOutput.speak(
+                        "Hello, I am FLEX AI."
+                    );
+
+
+                if (result.success) {
+
+                    output.textContent =
+                        "🔊 FLEX AI is speaking...";
+
+                } else {
+
+                    output.textContent =
+                        "❌ " + result.reason;
+
+                }
+
+            }
+        );
+
+
+        /*
+         * STOP
+         */
+
+        stopBtn.addEventListener(
+            "click",
+            function () {
+
+                const result =
+                    window.FlexAIVoiceOutput.stop();
+
+
+                if (result.success) {
+
+                    output.textContent =
+                        "⏹ Voice stopped.";
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+</body>
+</html>

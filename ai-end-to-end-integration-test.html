@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — End-to-End Integration Test</title>
+</head>
+
+<body>
+
+<h2>FLEX AI — Layer 5 Test</h2>
+<pre id="output">Running tests...</pre>
+
+<script src="js/flex-ai/ai-intents.js"></script>
+<script src="js/flex-ai/ai-context.js"></script>
+<script src="js/flex-ai/ai-actions.js"></script>
+<script src="js/flex-ai/ai-context-intelligence.js"></script>
+<script src="js/flex-ai/ai-understanding.js"></script>
+<script src="js/flex-ai/ai-safety.js"></script>
+<script src="js/flex-ai/ai-permission.js"></script>
+<script src="js/flex-ai/ai-core.js"></script>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+<script src="js/flex-ai/ai-integration.js"></script>
+
+<script src="js/flex-ai/ai-voice-input.js"></script>
+<script src="js/flex-ai/ai-voice-output.js"></script>
+<script src="js/flex-ai/ai-voice-integration.js"></script>
+
+<script src="js/flex-ai/ai-wake.js"></script>
+<script src="js/flex-ai/ai-native-wake-bridge.js"></script>
+
+<script src="js/flex-ai/ai-robot-integration.js"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js"></script>
+<script src="js/flex-ai/ai-native-wake-robot-bridge.js"></script>
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+
+let passed = 0;
+let total = 0;
+
+function test(name, condition) {
+
+    total++;
+
+    if (condition) {
+        passed++;
+        output.textContent += "\n✅ " + name;
+    } else {
+        output.textContent += "\n❌ " + name;
+    }
+}
+
+output.textContent =
+    "FLEX AI Layer 5 — End-to-End Integration\n";
+
+test(
+    "AI Core loaded",
+    !!window.FlexAICore
+);
+
+test(
+    "Learning Integration loaded",
+    !!window.FlexAILearningIntegration
+);
+
+test(
+    "Voice Integration loaded",
+    !!window.FlexAIVoiceIntegration
+);
+
+test(
+    "Wake System loaded",
+    !!window.FlexAIWake
+);
+
+test(
+    "Native Wake Bridge loaded",
+    !!window.FlexAINativeWakeBridge
+);
+
+test(
+    "Robot Integration loaded",
+    !!window.FlexAIRobotIntegration
+);
+
+test(
+    "Robot Voice Bridge loaded",
+    !!window.FlexAIRobotVoiceBridge
+);
+
+test(
+    "Native Wake Robot Bridge loaded",
+    !!window.FlexAINativeWakeRobotBridge
+);
+
+const robotVoice =
+    window.FlexAIRobotVoiceBridge?.initialize();
+
+test(
+    "Robot Voice Bridge initialized",
+    robotVoice?.success === true ||
+    robotVoice?.reason === "ALREADY_INITIALIZED"
+);
+
+const nativeRobot =
+    window.FlexAINativeWakeRobotBridge?.initialize();
+
+test(
+    "Native Wake Robot Bridge initialized",
+    nativeRobot?.success === true ||
+    nativeRobot?.reason === "ALREADY_INITIALIZED"
+);
+
+output.textContent +=
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+
+</script>
+
+</body>
+</html>

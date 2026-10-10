@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#10091b;color:white;font-family:monospace;padding:20px">
+<h2>FLEX Orchestrator Expansion API</h2>
+<button id="test">Test API</button>
+<pre id="output"></pre>
+
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-orchestrator.js?v=1"></script>
+<script>
+window.onerror = function(msg) { document.getElementById("output").textContent = "ERROR: " + msg; };
+document.getElementById("test").onclick = function () {
+  const brain = window.FlexAIBrainOrchestrator;
+  if (!brain) {
+    throw new Error("Orchestrator failed to load.");
+  }
+
+  const result = brain.createSelfExpansionPlan({
+    enableSelfExpansion: true,
+    rootNode: "brain"
+  });
+  document.getElementById("output").textContent =
+    JSON.stringify(result, null, 2);
+};
+</script>
+</body>
+</html>

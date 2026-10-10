@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Safety Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            background: #171717;
+            border-radius: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Safety Test</h1>
+
+    <div id="result">Running tests...</div>
+
+    <script src="js/flex-ai/ai-safety.js?v=1"></script>
+
+    <script>
+        "use strict";
+
+        const resultBox =
+            document.getElementById("result");
+
+        const tests = [];
+
+        function test(name, condition) {
+
+            tests.push({
+                name,
+                pass: Boolean(condition)
+            });
+
+        }
+
+        const safety =
+            window.FlexAISafety;
+
+        test(
+            "Safety module loaded",
+            Boolean(safety)
+        );
+
+        test(
+            "OPEN_SEARCH allowed",
+            safety.canExecute("OPEN_SEARCH") === true
+        );
+
+        test(
+            "OPEN_PROFILE allowed",
+            safety.canExecute("OPEN_PROFILE") === true
+        );
+
+        test(
+            "GO_BACK allowed",
+            safety.canExecute("GO_BACK") === true
+        );
+
+        test(
+            "CREATE_POST requires confirmation",
+            safety.requiresConfirmation("CREATE_POST") === true
+        );
+
+        test(
+            "CREATE_STORY requires confirmation",
+            safety.requiresConfirmation("CREATE_STORY") === true
+        );
+
+        test(
+            "UNKNOWN blocked",
+            safety.canExecute("UNKNOWN") === false
+        );
+
+        test(
+            "Invalid intent blocked",
+            safety.canExecute("") === false
+        );
+
+        const passed =
+            tests.filter(
+                test => test.pass
+            ).length;
+
+        const total =
+            tests.length;
+
+        resultBox.textContent =
+            tests
+                .map(
+                    test =>
+                        (test.pass ? "✅ " : "❌ ") +
+                        test.name
+                )
+                .join("\n") +
+                "\n\n" +
+                `RESULT: ${passed}/${total} PASS`;
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>FLEX AI — Multi-Step Executor Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        #summary {
+            margin: 20px 0;
+            padding: 16px;
+            border-radius: 12px;
+            background: #171717;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .test {
+            margin: 10px 0;
+            padding: 14px;
+            border-radius: 10px;
+            background: #171717;
+        }
+
+        .pass {
+            border-left: 4px solid #35d07f;
+        }
+
+        .fail {
+            border-left: 4px solid #ff4d4d;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Multi-Step Executor Test</h1>
+
+    <div id="summary">
+        Running tests...
+    </div>
+
+    <div id="results"></div>
+
+    <script src="js/flex-ai/ai-multistep-executor.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep-executor-test.js?v=1"></script>
+
+    <script>
+        "use strict";
+
+        const output =
+            window.FlexAIMultiStepExecutorTest
+                .runTests();
+
+        const resultsContainer =
+            document.getElementById("results");
+
+        const summary =
+            document.getElementById("summary");
+
+        const passed =
+            output.filter(
+                result => result.pass
+            ).length;
+
+        const total =
+            output.length;
+
+        summary.textContent =
+            `FLEX AI Multi-Step Executor: ${passed}/${total} PASS`;
+
+        output.forEach(result => {
+
+            const item =
+                document.createElement("div");
+
+            item.className =
+                `test ${result.pass ? "pass" : "fail"}`;
+
+            item.innerHTML = `
+                <div class="status">
+                    ${result.pass ? "✅ PASS" : "❌ FAIL"}
+                </div>
+                <div>
+                    ${result.message}
+                </div>
+            `;
+
+            resultsContainer.appendChild(item);
+        });
+    </script>
+
+</body>
+</html>

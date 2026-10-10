@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FLEX AI Robot Integration Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 24px;
+        }
+
+        #result {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5c5c;
+        }
+
+        .test {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            background: #181818;
+        }
+
+        button {
+            border: 0;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin: 5px;
+            background: #7b61ff;
+            color: white;
+            font-weight: bold;
+        }
+
+        #log {
+            margin-top: 20px;
+            padding: 15px;
+            background: #151515;
+            border-radius: 10px;
+            color: #aaa;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🤖 FLEX AI Robot Integration Test</h1>
+
+    <div class="subtitle">
+        Robot • Wake • Voice Input • AI Core • Voice Output
+    </div>
+
+    <div id="result">Testing...</div>
+
+    <div id="tests"></div>
+
+    <div>
+        <button onclick="testStart()">Start</button>
+        <button onclick="testWake()">Wake</button>
+        <button onclick="testCommand()">Command</button>
+        <button onclick="testListen()">Listen</button>
+        <button onclick="testReset()">Reset</button>
+    </div>
+
+    <div id="log"></div>
+
+
+    <!-- =====================================================
+         FLEX AI MODULES
+         IMPORTANT:
+         Test file is inside /client/
+         AI files are inside /client/js/flex-ai/
+    ====================================================== -->
+
+    <script src="js/flex-ai/ai-robot.js"></script>
+
+    <script src="js/flex-ai/ai-wake.js"></script>
+
+    <script src="js/flex-ai/ai-voice-input.js"></script>
+
+    <script src="js/flex-ai/ai-intents.js"></script>
+
+    <script src="js/flex-ai/ai-context.js"></script>
+
+    <script src="js/flex-ai/ai-actions.js"></script>
+
+    <script src="js/flex-ai/ai-context-intelligence.js"></script>
+
+    <script src="js/flex-ai/ai-understanding.js"></script>
+
+    <script src="js/flex-ai/ai-safety.js"></script>
+
+    <script src="js/flex-ai/ai-permission.js"></script>
+
+    <script src="js/flex-ai/ai-core.js"></script>
+
+    <script src="js/flex-ai/ai-voice-output.js"></script>
+
+    <script src="js/flex-ai/ai-robot-integration.js"></script>
+
+
+    <script>
+
+        const tests = [];
+
+        const testsContainer =
+            document.getElementById("tests");
+
+        const result =
+            document.getElementById("result");
+
+        const log =
+            document.getElementById("log");
+
+
+        function addTest(name, passed) {
+
+            tests.push({
+                name,
+                passed
+            });
+
+
+            const div =
+                document.createElement("div");
+
+
+            div.className =
+                "test " +
+                (passed ? "pass" : "fail");
+
+
+            div.textContent =
+                (passed ? "✅ PASS — " : "❌ FAIL — ") +
+                name;
+
+
+            testsContainer.appendChild(div);
+
+        }
+
+
+        function safeCall(fn) {
+
+            try {
+
+                return fn();
+
+            } catch (error) {
+
+                console.error(error);
+
+                return false;
+
+            }
+
+        }
+
+
+        function runTests() {
+
+            tests.length = 0;
+
+            testsContainer.innerHTML = "";
+
+
+            const integration =
+                window.FlexAIRobotIntegration;
+
+            const robot =
+                window.FlexAIRobot;
+
+            const wake =
+                window.FlexAIWake;
+
+            const voice =
+                window.FlexAIVoiceInput;
+
+            const core =
+                window.FlexAICore;
+
+            const output =
+                window.FlexAIVoiceOutput;
+
+
+            /*
+             * TEST 1
+             */
+
+            addTest(
+                "Robot Integration API available",
+                !!integration
+            );
+
+
+            /*
+             * TEST 2
+             */
+
+            addTest(
+                "Robot module available",
+                !!robot
+            );
+
+
+            /*
+             * TEST 3
+             */
+
+            addTest(
+                "Wake module available",
+                !!wake
+            );
+
+
+            /*
+             * TEST 4
+             */
+
+            addTest(
+                "Voice Input module available",
+                !!voice
+            );
+
+
+            /*
+             * TEST 5
+             */
+
+            addTest(
+                "AI Core module available",
+                !!core
+            );
+
+
+            /*
+             * TEST 6
+             */
+
+            addTest(
+                "Voice Output module available",
+                !!output
+            );
+
+
+            /*
+             * TEST 7
+             */
+
+            const started =
+                safeCall(function () {
+
+                    return integration.start();
+
+                });
+
+
+            addTest(
+                "Integration start",
+                started === true
+            );
+
+
+            /*
+             * TEST 8
+             */
+
+            const state =
+                safeCall(function () {
+
+                    return integration.getState();
+
+                });
+
+
+            addTest(
+                "Integration state available",
+                !!state &&
+                typeof state === "object" &&
+                state.running === true
+            );
+
+
+            /*
+             * TEST 9
+             *
+             * Use an intent that does not
+             * require actual navigation.
+             */
+
+            const commandResult =
+                safeCall(function () {
+
+                    return integration.processCommand(
+                        "mujhe profile kholo"
+                    );
+
+                });
+
+
+            addTest(
+                "Command → AI Core bridge",
+                commandResult === true
+            );
+
+
+            /*
+             * TEST 10
+             */
+
+            const resetResult =
+                safeCall(function () {
+
+                    return integration.reset();
+
+                });
+
+
+            addTest(
+                "Integration reset",
+                resetResult === true
+            );
+
+
+            const passed =
+                tests.filter(function (test) {
+
+                    return test.passed;
+
+                }).length;
+
+
+            const total =
+                tests.length;
+
+
+            result.textContent =
+                passed + " / " + total + " PASS";
+
+
+            result.className =
+                passed === total
+                    ? "pass"
+                    : "fail";
+
+
+            log.textContent =
+                passed === total
+                    ? "🎊 All integration tests completed successfully."
+                    : "Some integration tests failed.";
+
+
+            console.log(
+                "FLEX AI Robot Integration:",
+                passed + "/" + total
+            );
+
+        }
+
+
+        function testStart() {
+
+            const value =
+                window.FlexAIRobotIntegration.start();
+
+
+            log.textContent =
+                "Start result: " + value;
+
+        }
+
+
+        function testWake() {
+
+            window.FlexAIRobotIntegration.wakeUp();
+
+
+            log.textContent =
+                "🤖 FLEX is awake and listening.";
+
+        }
+
+
+        function testCommand() {
+
+            const value =
+                window.FlexAIRobotIntegration.processCommand(
+                    "mujhe profile kholo"
+                );
+
+
+            log.textContent =
+                "Command processed: " + value;
+
+        }
+
+
+        function testListen() {
+
+            const value =
+                window.FlexAIRobotIntegration.listen();
+
+
+            log.textContent =
+                "Voice listening started: " + value;
+
+        }
+
+
+        function testReset() {
+
+            const value =
+                window.FlexAIRobotIntegration.reset();
+
+
+            log.textContent =
+                "Reset result: " + value;
+
+        }
+
+
+        window.addEventListener(
+            "load",
+            function () {
+
+                setTimeout(
+                    runTests,
+                    200
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

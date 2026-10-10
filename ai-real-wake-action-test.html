@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>FLEX AI — Layer 8 Wake Action Test</title>
+</head>
+
+<body>
+
+<h2>FLEX AI — Layer 8 Test</h2>
+<pre id="output">Running tests...</pre>
+
+<script src="js/flex-ai/ai-intents.js"></script>
+<script src="js/flex-ai/ai-context.js"></script>
+<script src="js/flex-ai/ai-actions.js"></script>
+<script src="js/flex-ai/ai-context-intelligence.js"></script>
+<script src="js/flex-ai/ai-understanding.js"></script>
+<script src="js/flex-ai/ai-safety.js"></script>
+<script src="js/flex-ai/ai-permission.js"></script>
+<script src="js/flex-ai/ai-core.js"></script>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+
+<script src="js/flex-ai/ai-voice-input.js"></script>
+<script src="js/flex-ai/ai-voice-output.js"></script>
+<script src="js/flex-ai/ai-voice-integration.js"></script>
+
+<script src="js/flex-ai/ai-wake.js"></script>
+<script src="js/flex-ai/ai-robot-integration.js"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js"></script>
+
+<script>
+"use strict";
+
+const output = document.getElementById("output");
+
+let passed = 0;
+let total = 0;
+
+function test(name, condition) {
+
+    total++;
+
+    if (condition) {
+
+        passed++;
+
+        output.textContent +=
+            "\n✅ " + name;
+
+    } else {
+
+        output.textContent +=
+            "\n❌ " + name;
+    }
+}
+
+output.textContent =
+    "FLEX AI Layer 8 — Wake → Voice → Action\n";
+
+test(
+    "Wake System loaded",
+    !!window.FlexAIWake
+);
+
+test(
+    "Robot Integration loaded",
+    !!window.FlexAIRobotIntegration
+);
+
+test(
+    "Robot Voice Bridge loaded",
+    !!window.FlexAIRobotVoiceBridge
+);
+
+test(
+    "Voice Integration loaded",
+    !!window.FlexAIVoiceIntegration
+);
+
+test(
+    "Core loaded",
+    !!window.FlexAICore
+);
+
+test(
+    "Actions loaded",
+    !!window.FlexAIActions
+);
+
+test(
+    "Safety loaded",
+    !!window.FlexAISafety
+);
+
+/*
+ * Initialize the wake system.
+ */
+const wakeInit =
+    window.FlexAIWake?.start({
+        onWake: function () {}
+    });
+
+test(
+    "Wake System initialized",
+    wakeInit?.success === true
+);
+
+/*
+ * Simulate the real wake phrase.
+ * No microphone is started.
+ */
+const wakeResult =
+    window.FlexAIWake?.detect(
+        "hey flex"
+    );
+
+test(
+    "Wake phrase detected",
+    wakeResult?.detected === true
+);
+
+test(
+    "Wake state reached",
+    window.FlexAIWake?.getState() ===
+        "WAKE_DETECTED"
+);
+
+/*
+ * Process the command after wake.
+ */
+const commandResult =
+    window.FlexAIRobotVoiceBridge?.handleCommand(
+        "mujhe search pe le jao"
+    );
+
+test(
+    "Command handled after wake",
+    commandResult?.success === true
+);
+
+test(
+    "OPEN_SEARCH intent detected",
+    commandResult?.result?.core?.intent ===
+        "OPEN_SEARCH"
+);
+
+const safetyResult =
+    window.FlexAISafety?.check(
+        commandResult?.result?.core?.intent
+    );
+
+test(
+    "Wake command passed Safety",
+    safetyResult?.decision === "ALLOW"
+);
+
+output.textContent +=
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+</script>
+
+</body>
+</html>

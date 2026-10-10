@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI Learning Context Integration Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b0712;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #b56cff;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 14px;
+            background: #171021;
+            border: 1px solid #392452;
+        }
+
+        .pass {
+            color: #65ff9b;
+        }
+
+        .fail {
+            color: #ff6b81;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #d8c8ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Context Integration Test</h1>
+
+<div id="result" class="result">
+    Running tests...
+</div>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+<script src="js/flex-ai/ai-learning-intelligence.js"></script>
+<script src="js/flex-ai/ai-learning-context.js"></script>
+<script src="js/flex-ai/ai-context-intelligence.js"></script>
+<script src="js/flex-ai/ai-learning-context-integration.js"></script>
+
+<script>
+"use strict";
+
+const output = document.getElementById("result");
+
+let passed = 0;
+let failed = 0;
+const tests = [];
+
+function test(name, condition, details = "") {
+
+    if (condition) {
+
+        passed++;
+
+        tests.push(
+            `<div class="pass">PASS — ${name}</div>`
+        );
+
+    } else {
+
+        failed++;
+
+        tests.push(
+            `<div class="fail">
+                FAIL — ${name}
+                ${details ? `<br>${details}` : ""}
+            </div>`
+        );
+    }
+}
+
+function showResults() {
+
+    output.innerHTML = `
+        <h2>${passed}/${passed + failed} PASS</h2>
+        ${tests.join("<br>")}
+    `;
+}
+
+try {
+
+    const integration =
+        window.FlexAILearningContextIntegration;
+
+    test(
+        "Integration module exists",
+        !!integration
+    );
+
+    test(
+        "STATES available",
+        !!integration?.STATES
+    );
+
+    test(
+        "Initial state is IDLE",
+        integration.getState() === integration.STATES.IDLE
+    );
+
+    const init =
+        integration.initialize();
+
+    test(
+        "Initialize succeeds",
+        init.success === true &&
+        init.initialized === true
+    );
+
+    test(
+        "State becomes READY",
+        integration.getState() === integration.STATES.READY
+    );
+
+    test(
+        "isReady() returns true",
+        integration.isReady() === true
+    );
+
+    const learning =
+        integration.getLearningContext();
+
+    test(
+        "Learning context available",
+        learning.success === true &&
+        learning.context !== null
+    );
+
+    test(
+        "Learning context contains expected fields",
+        learning.context &&
+        Object.prototype.hasOwnProperty.call(
+            learning.context,
+            "learningAvailable"
+        ) &&
+        Object.prototype.hasOwnProperty.call(
+            learning.context,
+            "memorySize"
+        ) &&
+        Object.prototype.hasOwnProperty.call(
+            learning.context,
+            "topIntent"
+        ) &&
+        Object.prototype.hasOwnProperty.call(
+            learning.context,
+            "topLanguage"
+        ) &&
+        Object.prototype.hasOwnProperty.call(
+            learning.context,
+            "topCommand"
+        )
+    );
+
+    const existing =
+        integration.getExistingContext();
+
+    test(
+        "Existing FLEX context can be read",
+        existing.success === true &&
+        existing.context !== null
+    );
+
+    const combined =
+        integration.getCombinedContext();
+
+    test(
+        "Combined context available",
+        combined.success === true &&
+        combined.context !== null
+    );
+
+    test(
+        "Combined context contains existing context",
+        combined.context &&
+        Object.prototype.hasOwnProperty.call(
+            combined.context,
+            "existing"
+        )
+    );
+
+    test(
+        "Combined context contains learning context",
+        combined.context &&
+        Object.prototype.hasOwnProperty.call(
+            combined.context,
+            "learning"
+        )
+    );
+
+    const signal =
+        integration.getSignal();
+
+    test(
+        "Final read-only signal available",
+        signal.success === true &&
+        signal.signal !== null
+    );
+
+    test(
+        "Signal contains learning data",
+        signal.signal &&
+        signal.signal.learning &&
+        Object.prototype.hasOwnProperty.call(
+            signal.signal.learning,
+            "memorySize"
+        )
+    );
+
+    integration.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        integration.getState() === integration.STATES.IDLE
+    );
+
+} catch (error) {
+
+    failed++;
+
+    tests.push(`
+        <div class="fail">
+            FAIL — Unexpected error
+            <pre>${String(error)}</pre>
+        </div>
+    `);
+}
+
+showResults();
+
+console.log(
+    "FLEX AI Learning Context Integration Test:",
+    `${passed}/${passed + failed} PASS`
+);
+</script>
+
+</body>
+</html>

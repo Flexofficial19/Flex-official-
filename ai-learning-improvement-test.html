@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI Learning Improvement Test</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #b56cff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #1c1c1c;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #7cff9b;
+        }
+
+        .fail {
+            color: #ff7070;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Improvement Test</h1>
+
+<div id="result">Running tests...</div>
+
+<script src="js/flex-ai/ai-learning-feedback.js"></script>
+<script src="js/flex-ai/ai-learning-improvement.js"></script>
+
+<script>
+
+(function () {
+
+    const output =
+        document.getElementById("result");
+
+    let passed = 0;
+    const total = 15;
+    const lines = [];
+
+    function test(name, condition) {
+
+        if (condition) {
+
+            passed++;
+
+            lines.push(
+                '<div class="pass">✅ PASS — ' +
+                name +
+                '</div>'
+            );
+
+        } else {
+
+            lines.push(
+                '<div class="fail">❌ FAIL — ' +
+                name +
+                '</div>'
+            );
+        }
+    }
+
+    test(
+        "FlexAILearningImprovement exists",
+        !!window.FlexAILearningImprovement
+    );
+
+    test(
+        "STATES available",
+        !!window.FlexAILearningImprovement?.STATES
+    );
+
+    test(
+        "STATUS available",
+        !!window.FlexAILearningImprovement?.STATUS
+    );
+
+    test(
+        "Initial state is IDLE",
+        window.FlexAILearningImprovement
+            ?.getState() === "IDLE"
+    );
+
+    const init =
+        window.FlexAILearningImprovement
+            ?.initialize();
+
+    test(
+        "Initialize succeeds",
+        init?.success === true
+    );
+
+    test(
+        "State becomes READY",
+        window.FlexAILearningImprovement
+            ?.getState() === "READY"
+    );
+
+    test(
+        "isReady returns true",
+        window.FlexAILearningImprovement
+            ?.isReady() === true
+    );
+
+    test(
+        "Zero-data status is INSUFFICIENT_DATA",
+        window.FlexAILearningImprovement
+            ?.determineStatus({
+                total: 0,
+                success: 0,
+                failure: 0,
+                unknown: 0
+            }) === "INSUFFICIENT_DATA"
+    );
+
+    test(
+        "Success rate calculation works",
+        window.FlexAILearningImprovement
+            ?.calculateSuccessRate({
+                total: 4,
+                success: 3
+            }) === 0.75
+    );
+
+    test(
+        "Stable status is detected",
+        window.FlexAILearningImprovement
+            ?.determineStatus({
+                total: 4,
+                success: 3
+            }) === "STABLE"
+    );
+
+    test(
+        "Needs-improvement status is detected",
+        window.FlexAILearningImprovement
+            ?.determineStatus({
+                total: 4,
+                success: 1
+            }) === "NEEDS_IMPROVEMENT"
+    );
+
+    const feedback =
+        window.FlexAILearningFeedback;
+
+    feedback.record(
+        {
+            command: "open profile",
+            intent: "OPEN_PROFILE",
+            language: "en",
+            source: "LEARNING"
+        },
+        "SUCCESS"
+    );
+
+    const analysis =
+        window.FlexAILearningImprovement
+            ?.analyze();
+
+    test(
+        "Analysis succeeds",
+        analysis?.success === true
+    );
+
+    test(
+        "Analysis signal is available",
+        !!analysis?.signal
+    );
+
+    test(
+        "Analysis reports feedback data",
+        analysis?.signal?.total === 1 &&
+        analysis?.signal?.success === 1
+    );
+
+    window.FlexAILearningFeedback.clearFeedback();
+    window.FlexAILearningImprovement.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        window.FlexAILearningImprovement
+            ?.getState() === "IDLE"
+    );
+
+    output.innerHTML =
+        "<h2>" +
+        passed +
+        "/" +
+        total +
+        " PASS</h2>" +
+        lines.join("");
+
+})();
+
+</script>
+
+</body>
+</html>

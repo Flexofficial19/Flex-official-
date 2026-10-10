@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FLEX AI — Multilingual Multi-Step Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b0712;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #b56cff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: #8b3dff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #15101f;
+            border: 1px solid #2b2038;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .pass {
+            color: #72ff9a;
+        }
+
+        .fail {
+            color: #ff6f91;
+        }
+
+        .info {
+            color: #b56cff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FLEX AI</h1>
+
+    <div class="subtitle">
+        Multilingual Multi-Step Integration Test
+    </div>
+
+    <button onclick="runTests()">
+        RUN ALL TESTS
+    </button>
+
+    <div id="output">
+        Ready...
+    </div>
+
+</div>
+
+
+<!-- Language Foundation -->
+<script src="js/flex-ai/ai-language.js"></script>
+
+<!-- Existing Multi-Step Foundation -->
+<script src="js/flex-ai/ai-multistep.js"></script>
+
+<!-- New Multilingual Multi-Step Bridge -->
+<script src="js/flex-ai/ai-multilingual-multistep.js"></script>
+
+
+<script>
+
+"use strict";
+
+
+const output = document.getElementById("output");
+
+
+function pass(message) {
+
+    output.innerHTML +=
+        '<div class="pass">✓ ' + message + '</div>';
+}
+
+
+function fail(message) {
+
+    output.innerHTML +=
+        '<div class="fail">✗ ' + message + '</div>';
+}
+
+
+function info(message) {
+
+    output.innerHTML +=
+        '<div class="info">' + message + '</div>';
+}
+
+
+function runTests() {
+
+    output.innerHTML = "";
+
+    let passed = 0;
+
+    const total = 10;
+
+
+    /*
+     * TEST 1
+     * Language module
+     */
+
+    if (window.FlexAILanguage) {
+
+        pass("FlexAILanguage loaded");
+
+        passed++;
+
+    } else {
+
+        fail("FlexAILanguage not loaded");
+
+    }
+
+
+    /*
+     * TEST 2
+     * Multi-Step module
+     */
+
+    if (window.FlexAIMultiStep) {
+
+        pass("FlexAIMultiStep loaded");
+
+        passed++;
+
+    } else {
+
+        fail("FlexAIMultiStep not loaded");
+
+    }
+
+
+    /*
+     * TEST 3
+     * Bridge module
+     */
+
+    if (window.FlexAIMultilingualMultiStep) {
+
+        pass("FlexAIMultilingualMultiStep loaded");
+
+        passed++;
+
+    } else {
+
+        fail("FlexAIMultilingualMultiStep not loaded");
+
+    }
+
+
+    /*
+     * TEST 4
+     * English
+     */
+
+    if (window.FlexAILanguage) {
+
+        const result =
+            window.FlexAILanguage.detect(
+                "open my profile"
+            );
+
+        if (result.language === "en") {
+
+            pass("English detection");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "English detection returned: " +
+                result.language
+            );
+
+        }
+
+    } else {
+
+        fail("English detection skipped");
+
+    }
+
+
+    /*
+     * TEST 5
+     * Hinglish
+     */
+
+    if (window.FlexAILanguage) {
+
+        const result =
+            window.FlexAILanguage.detect(
+                "bhai mujhe profile kholo"
+            );
+
+        if (result.language === "hinglish") {
+
+            pass("Hinglish detection");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "Hinglish detection returned: " +
+                result.language
+            );
+
+        }
+
+    } else {
+
+        fail("Hinglish detection skipped");
+
+    }
+
+
+    /*
+     * TEST 6
+     * Hindi
+     */
+
+    if (window.FlexAILanguage) {
+
+        const result =
+            window.FlexAILanguage.detect(
+                "मुझे प्रोफाइल दिखाओ"
+            );
+
+        if (result.language === "hi") {
+
+            pass("Hindi detection");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "Hindi detection returned: " +
+                result.language
+            );
+
+        }
+
+    } else {
+
+        fail("Hindi detection skipped");
+
+    }
+
+
+    /*
+     * TEST 7
+     * Marathi
+     */
+
+    if (window.FlexAILanguage) {
+
+        const result =
+            window.FlexAILanguage.detect(
+                "मला माझी प्रोफाइल दाखवा"
+            );
+
+        if (result.language === "mr") {
+
+            pass("Marathi detection");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "Marathi detection returned: " +
+                result.language
+            );
+
+        }
+
+    } else {
+
+        fail("Marathi detection skipped");
+
+    }
+
+
+    /*
+     * TEST 8
+     * Normalization
+     */
+
+    if (window.FlexAIMultilingualMultiStep) {
+
+        const result =
+            window.FlexAIMultilingualMultiStep
+                .normalizeCommand(
+                    "   bhai    mujhe    profile   kholo   "
+                );
+
+        if (result === "bhai mujhe profile kholo") {
+
+            pass("Command normalization");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "Normalization returned: " +
+                result
+            );
+
+        }
+
+    } else {
+
+        fail("Normalization skipped");
+
+    }
+
+
+    /*
+     * TEST 9
+     * Multilingual preparation
+     */
+
+    if (window.FlexAIMultilingualMultiStep) {
+
+        const result =
+            window.FlexAIMultilingualMultiStep.prepare(
+                "bhai mujhe profile kholo"
+            );
+
+        if (
+            result.success === true &&
+            result.language === "hinglish" &&
+            Array.isArray(result.steps) &&
+            result.steps.length > 0
+        ) {
+
+            pass("Multilingual command preparation");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "Preparation failed"
+            );
+
+        }
+
+    } else {
+
+        fail("Preparation skipped");
+
+    }
+
+
+    /*
+     * TEST 10
+     * Empty command handling
+     */
+
+    if (window.FlexAIMultilingualMultiStep) {
+
+        const result =
+            window.FlexAIMultilingualMultiStep.prepare("");
+
+        if (
+            result.success === false &&
+            result.reason === "EMPTY_COMMAND"
+        ) {
+
+            pass("Empty command handling");
+
+            passed++;
+
+        } else {
+
+            fail(
+                "Empty command handling failed"
+            );
+
+        }
+
+    } else {
+
+        fail("Empty command test skipped");
+
+    }
+
+
+    /*
+     * FINAL RESULT
+     */
+
+    output.innerHTML += "<br>";
+
+    if (passed === total) {
+
+        pass(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        info(
+            "Multilingual Multi-Step Bridge is ready."
+        );
+
+    } else {
+
+        fail(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        fail(
+            (total - passed) +
+            " test(s) need investigation"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

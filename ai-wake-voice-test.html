@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI — Wake + Voice Test</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+            font-size: 28px;
+        }
+
+        button {
+            padding: 14px 18px;
+            margin: 8px 5px 15px 0;
+            border: 0;
+            border-radius: 10px;
+            background: #7b61ff;
+            color: white;
+            font-size: 16px;
+        }
+
+        .test {
+            padding: 10px 12px;
+            margin: 7px 0;
+            border-radius: 8px;
+            background: #171717;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5555;
+        }
+
+        .box {
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #171717;
+            word-break: break-word;
+        }
+
+        #summary {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>FLEX AI — Wake + Voice Test</h1>
+
+    <div id="results"></div>
+
+    <button id="startBtn">
+        🎙️ Start Voice
+    </button>
+
+    <button id="stopBtn">
+        ⏹ Stop
+    </button>
+
+    <div
+        id="voiceOutput"
+        class="box"
+    >
+        Voice input will appear here...
+    </div>
+
+    <div
+        id="wakeOutput"
+        class="box"
+    >
+        Wake status will appear here...
+    </div>
+
+    <div
+        id="coreOutput"
+        class="box"
+    >
+        AI Core result will appear here...
+    </div>
+
+    <div id="summary">
+        Testing...
+    </div>
+
+
+    <!-- FLEX AI WAKE -->
+
+    <script
+        src="js/flex-ai/ai-wake.js?v=1"
+    ></script>
+
+
+    <!-- FLEX AI VOICE INPUT -->
+
+    <script
+        src="js/flex-ai/ai-voice-input.js?v=1"
+    ></script>
+
+
+    <!-- FLEX AI FOUNDATION -->
+
+    <script
+        src="js/flex-ai/ai-intents.js?v=1"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-context.js?v=1"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-actions.js?v=1"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-context-intelligence.js?v=1"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-understanding.js?v=1"
+    ></script>
+
+
+    <!-- SAFETY -->
+
+    <script
+        src="js/flex-ai/ai-safety.js?v=1"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-permission.js?v=1"
+    ></script>
+
+
+    <!-- CORE -->
+
+    <script
+        src="js/flex-ai/ai-core.js?v=1"
+    ></script>
+
+
+    <script>
+
+        "use strict";
+
+
+        const results =
+            document.getElementById(
+                "results"
+            );
+
+        const voiceOutput =
+            document.getElementById(
+                "voiceOutput"
+            );
+
+        const wakeOutput =
+            document.getElementById(
+                "wakeOutput"
+            );
+
+        const coreOutput =
+            document.getElementById(
+                "coreOutput"
+            );
+
+        const summary =
+            document.getElementById(
+                "summary"
+            );
+
+        const startBtn =
+            document.getElementById(
+                "startBtn"
+            );
+
+        const stopBtn =
+            document.getElementById(
+                "stopBtn"
+            );
+
+
+        let passed = 0;
+
+        let failed = 0;
+
+
+        function test(
+            name,
+            condition
+        ) {
+
+            const div =
+                document.createElement(
+                    "div"
+                );
+
+            div.className =
+                "test";
+
+
+            if (condition) {
+
+                passed++;
+
+                div.classList.add(
+                    "pass"
+                );
+
+                div.textContent =
+                    "PASS — " + name;
+
+            } else {
+
+                failed++;
+
+                div.classList.add(
+                    "fail"
+                );
+
+                div.textContent =
+                    "FAIL — " + name;
+
+            }
+
+
+            results.appendChild(
+                div
+            );
+
+        }
+
+
+        /*
+         * TEST 1
+         */
+
+        test(
+            "Wake System loaded",
+            Boolean(
+                window.FlexAIWake
+            )
+        );
+
+
+        /*
+         * TEST 2
+         */
+
+        test(
+            "Voice Input loaded",
+            Boolean(
+                window.FlexAIVoiceInput
+            )
+        );
+
+
+        /*
+         * TEST 3
+         */
+
+        test(
+            "AI Core loaded",
+            Boolean(
+                window.FlexAICore
+            )
+        );
+
+
+        /*
+         * TEST 4
+         */
+
+        test(
+            "Wake phrase detected",
+            window.FlexAIWake
+                ?.matchesWakePhrase(
+                    "Hey FLEX"
+                ) === true
+        );
+
+
+        /*
+         * TEST 5
+         *
+         * Wake + command text.
+         */
+
+        const wakeCommand =
+            "Hey FLEX mujhe search pe le jao";
+
+
+        const wakeDetected =
+            window.FlexAIWake
+                ?.matchesWakePhrase(
+                    wakeCommand
+                );
+
+
+        test(
+            "Wake detected inside voice command",
+            wakeDetected === true
+        );
+
+
+        /*
+         * TEST 6
+         *
+         * Remove wake phrase.
+         */
+
+        function removeWakePhrase(
+            text
+        ) {
+
+            if (
+                typeof text !==
+                "string"
+            ) {
+
+                return "";
+
+            }
+
+
+            let cleaned =
+                text.trim();
+
+
+            const phrases =
+                window.FlexAIWake
+                    .getWakePhrases();
+
+
+            for (
+                const phrase of phrases
+            ) {
+
+                const index =
+                    cleaned
+                        .toLowerCase()
+                        .indexOf(
+                            phrase
+                        );
+
+
+                if (index !== -1) {
+
+                    cleaned =
+                        (
+                            cleaned.slice(
+                                0,
+                                index
+                            ) +
+                            " " +
+                            cleaned.slice(
+                                index +
+                                phrase.length
+                            )
+                        )
+                        .replace(
+                            /\s+/g,
+                            " "
+                        )
+                        .trim();
+
+                    break;
+
+                }
+
+            }
+
+
+            return cleaned;
+
+        }
+
+
+        const cleanedCommand =
+            removeWakePhrase(
+                wakeCommand
+            );
+
+
+        test(
+            "Wake phrase can be removed",
+            cleanedCommand ===
+                "mujhe search pe le jao"
+        );
+
+
+        /*
+         * TEST 7
+         *
+         * Remaining command → Core.
+         */
+
+        const coreResult =
+            window.FlexAICore.process(
+                cleanedCommand
+            );
+
+
+        test(
+            "Command reaches AI Core",
+            coreResult.success === true
+        );
+
+
+        /*
+         * TEST 8
+         */
+
+        test(
+            "Wake + command produces correct intent",
+            coreResult.intent ===
+                "OPEN_SEARCH"
+        );
+
+
+        /*
+         * TEST 9
+         *
+         * Full bridge function.
+         */
+
+        function processWakeVoice(
+            text
+        ) {
+
+            const wake =
+                window.FlexAIWake.detect(
+                    text
+                );
+
+
+            if (
+                !wake.detected
+            ) {
+
+                return Object.freeze({
+
+                    success: false,
+
+                    wakeDetected: false,
+
+                    reason:
+                        "WAKE_NOT_DETECTED"
+
+                });
+
+            }
+
+
+            const command =
+                removeWakePhrase(
+                    text
+                );
+
+
+            if (!command) {
+
+                return Object.freeze({
+
+                    success: true,
+
+                    wakeDetected: true,
+
+                    command: "",
+
+                    waitingForCommand: true
+
+                });
+
+            }
+
+
+            const result =
+                window.FlexAICore.process(
+                    command
+                );
+
+
+            return Object.freeze({
+
+                success:
+                    result.success,
+
+                wakeDetected: true,
+
+                command,
+
+                intent:
+                    result.intent,
+
+                confidence:
+                    result.confidence,
+
+                coreResult:
+                    result
+
+            });
+
+        }
+
+
+        test(
+            "Wake → Voice → Core bridge available",
+            typeof processWakeVoice ===
+                "function"
+        );
+
+
+        /*
+         * TEST 10
+         */
+
+        const fullBridge =
+            processWakeVoice(
+                "Hey FLEX mujhe profile kholo"
+            );
+
+
+        test(
+            "Full Wake → Voice → Core flow works",
+            fullBridge.success === true &&
+            fullBridge.wakeDetected === true &&
+            fullBridge.command ===
+                "mujhe profile kholo" &&
+            fullBridge.intent ===
+                "OPEN_PROFILE"
+        );
+
+
+        /*
+         * INITIAL SUMMARY
+         */
+
+        summary.textContent =
+            passed + "/10 PASS";
+
+
+        summary.className =
+            failed === 0
+                ? "pass"
+                : "fail";
+
+
+        /*
+         * LIVE VOICE TEST
+         */
+
+        startBtn.addEventListener(
+            "click",
+            function () {
+
+                const result =
+                    window.FlexAIVoiceInput
+                        .start({
+
+                            language:
+                                "en-IN",
+
+                            continuous:
+                                false,
+
+                            interimResults:
+                                true,
+
+
+                            onStart:
+                                function () {
+
+                                    voiceOutput
+                                        .textContent =
+                                        "🎙️ Listening...";
+
+                                    wakeOutput
+                                        .textContent =
+                                        "👂 Waiting for: Hey FLEX";
+
+                                    coreOutput
+                                        .textContent =
+                                        "🧠 Waiting for command...";
+
+                                },
+
+
+                            onInterim:
+                                function (
+                                    text
+                                ) {
+
+                                    voiceOutput
+                                        .textContent =
+                                        "🎙️ " +
+                                        text;
+
+                                },
+
+
+                            onResult:
+                                function (
+                                    text
+                                ) {
+
+                                    voiceOutput
+                                        .textContent =
+                                        "🎙️ Voice: " +
+                                        text;
+
+
+                                    const result =
+                                        processWakeVoice(
+                                            text
+                                        );
+
+
+                                    if (
+                                        !result
+                                            .wakeDetected
+                                    ) {
+
+                                        wakeOutput
+                                            .textContent =
+                                            "❌ Wake phrase not detected";
+
+                                        coreOutput
+                                            .textContent =
+                                            "Say: Hey FLEX + command";
+
+                                        return;
+
+                                    }
+
+
+                                    wakeOutput
+                                        .textContent =
+                                        "⚡ WAKE DETECTED";
+
+
+                                    if (
+                                        result
+                                            .waitingForCommand
+                                    ) {
+
+                                        coreOutput
+                                            .textContent =
+                                            "👂 Waiting for command...";
+
+                                        return;
+
+                                    }
+
+
+                                    coreOutput
+                                        .textContent =
+                                        "🧠 Intent: " +
+                                        result.intent +
+                                        " | Confidence: " +
+                                        result.confidence;
+
+                                },
+
+
+                            onError:
+                                function (
+                                    error
+                                ) {
+
+                                    voiceOutput
+                                        .textContent =
+                                        "❌ Voice error: " +
+                                        error;
+
+                                },
+
+
+                            onEnd:
+                                function () {
+
+                                    if (
+                                        window
+                                            .FlexAIVoiceInput
+                                            .getState() ===
+                                        window
+                                            .FlexAIVoiceInput
+                                            .STATES
+                                            .IDLE
+                                    ) {
+
+                                        return;
+
+                                    }
+
+                                }
+
+                        });
+
+
+                if (
+                    !result.success
+                ) {
+
+                    voiceOutput
+                        .textContent =
+                        "❌ " +
+                        result.reason;
+
+                }
+
+            }
+        );
+
+
+        stopBtn.addEventListener(
+            "click",
+            function () {
+
+                window.FlexAIVoiceInput
+                    .stop();
+
+                voiceOutput
+                    .textContent =
+                    "⏹ Voice stopped.";
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

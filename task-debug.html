@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEX Task Debug</title>
+<style>
+body{background:#0b0712;color:white;font-family:Arial;padding:20px}
+pre{white-space:pre-wrap;background:#1b1028;padding:15px;border-radius:12px}
+</style>
+</head>
+<body>
+<h2>FLEX Task Debug</h2>
+<pre id="output">Loading script...</pre>
+
+<script>
+const output = document.getElementById("output");
+
+window.onerror = function(message, source, line, column) {
+  output.textContent +=
+    "\n\nRUNTIME ERROR:\n" +
+    message +
+    "\nFile: " + source +
+    "\nLine: " + line;
+};
+
+const script = document.createElement("script");
+script.src = "js/flex-ai/ai-task-manager.js?v=debug20260917";
+
+script.onload = function() {
+  output.textContent +=
+    "\n\nSCRIPT LOADED" +
+    "\nManager type: " +
+    typeof window.FlexAITaskManager;
+
+  if (window.FlexAITaskManager) {
+    output.textContent +=
+      "\n\nManager keys:\n" +
+      Object.keys(window.FlexAITaskManager).join("\n");
+  }
+};
+
+script.onerror = function() {
+  output.textContent += "\n\nSCRIPT LOAD FAILED";
+};
+
+document.head.appendChild(script);
+</script>
+</body>
+</html>

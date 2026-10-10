@@ -1,45 +1,372 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLEX AI</title>
 
-<link rel="stylesheet" href="css/style.css">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta name="theme-color" content="#03050f">
+
+    <title>FLEX AI</title>
+
+    <link rel="stylesheet" href="css/ai.css">
 </head>
 
 <body>
 
-<div class="chat-page">
+    <main class="flex-ai-page">
 
-<div class="chat-header">
-<h2>🤖 FLEX AI</h2>
-</div>
+        <!-- LEFT BRAND AREA -->
+        <section class="ai-brand">
 
-<div class="chat-body" id="aiChat">
+            <div class="brand-top">
 
-<div class="message other">
-Hello Ayush! 👋 How can I help you today?
-</div>
+                <div class="flex-logo">
+                    FLEX
+                </div>
 
-</div>
+                <div class="brand-subtitle">
+                    Your AI Companion
+                </div>
 
-<div class="chat-input">
+                <div class="brand-message">
+                    Always Ready.<br>
+                    Always With You.
+                    <span>♥</span>
+                </div>
 
-<input
-type="text"
-id="aiInput"
-placeholder="Ask FLEX AI...">
+            </div>
 
-<button id="aiSend">
-Send
+
+            <div class="brand-features">
+
+                <div class="brand-feature">
+                    <div class="feature-icon">♩</div>
+
+                    <div>
+                        <strong>Wake Word</strong>
+                        <small>Just say “Hey FLEX”</small>
+                    </div>
+                </div>
+
+
+                <div class="brand-feature">
+                    <div class="feature-icon">ϟ</div>
+
+                    <div>
+                        <strong>Smart AI</strong>
+                        <small>Answers instantly</small>
+                    </div>
+                </div>
+
+
+                <div class="brand-feature">
+                    <div class="feature-icon">◷</div>
+
+                    <div>
+                        <strong>24/7 Ready</strong>
+                        <small>Always ready</small>
+                    </div>
+                </div>
+
+
+                <div class="brand-feature">
+                    <div class="feature-icon">☆</div>
+
+                    <div>
+                        <strong>Cute & Friendly</strong>
+                        <small>Your personal AI buddy</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN AI AREA -->
+        <section
+            id="aiRobotPanel"
+            class="ai-robot-panel">
+
+            <!-- STATUS -->
+            <div
+                id="aiStatus"
+                class="ai-status">
+
+                <span
+                    id="aiStatusIcon"
+                    class="status-icon">
+                    ●
+                </span>
+
+                <span id="aiStatusText">
+                    Ready
+                </span>
+
+                <span class="status-live"></span>
+
+            </div>
+
+
+            <!-- ROBOT -->
+            
+            <!-- FLEX AI ROBOT -->
+<button
+    id="aiRobotButton"
+    class="ai-robot-button"
+    type="button"
+    aria-label="Activate FLEX AI">
+
+    <div class="robot-glow"></div>
+
+    <img
+        src="assets/flex-ai-robot.svg"
+        alt="FLEX AI"
+        class="flex-ai-robot-image"
+        draggable="false"
+    >
+
 </button>
+         
 
-</div>
 
-</div>
+            <!-- MESSAGE -->
+            <div class="ai-message-box">
 
-<script src="js/ai.js"></script>
+                <div class="ai-message-header">
 
+                    <strong>FLEX AI</strong>
+
+                    <span
+                        id="aiMessageStatus">
+                        ● Ready
+                    </span>
+
+                </div>
+
+                <p id="aiMessage">
+                    Say “Hey FLEX” anytime...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATES -->
+        <section class="ai-states">
+
+            <article
+                class="state-card active"
+                data-state="idle">
+
+                <div class="state-heading">
+                    <span>●</span>
+                    <strong>Idle</strong>
+                </div>
+
+                <small>Small & Subtle</small>
+
+                <div class="mini-robot idle-robot">
+                    <div class="mini-face">
+                        <i></i>
+                        <i></i>
+                        <b></b>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article
+                class="state-card"
+                data-state="listening">
+
+                <div class="state-heading">
+                    <span>▥</span>
+                    <strong>Listening</strong>
+                </div>
+
+                <small>When you say “Hey FLEX”</small>
+
+                <div class="mini-robot listening-robot">
+                    <div class="mini-face">
+                        <i></i>
+                        <i></i>
+                        <b></b>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article
+                class="state-card"
+                data-state="thinking">
+
+                <div class="state-heading">
+                    <span>♧</span>
+                    <strong>Thinking</strong>
+                </div>
+
+                <small>Processing your request</small>
+
+                <div class="mini-robot thinking-robot">
+                    <div class="mini-face">
+                        <i></i>
+                        <i></i>
+                        <b></b>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article
+                class="state-card"
+                data-state="speaking">
+
+                <div class="state-heading">
+                    <span>◖</span>
+                    <strong>Speaking</strong>
+                </div>
+
+                <small>Voice response</small>
+
+                <div class="mini-robot speaking-robot">
+                    <div class="mini-face">
+                        <i></i>
+                        <i></i>
+                        <b></b>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article
+                class="state-card"
+                data-state="happy">
+
+                <div class="state-heading">
+                    <span>☺</span>
+                    <strong>Happy</strong>
+                </div>
+
+                <small>After response</small>
+
+                <div class="mini-robot happy-robot">
+                    <div class="mini-face">
+                        <i></i>
+                        <i></i>
+                        <b></b>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article
+                class="state-card"
+                data-state="sleeping">
+
+                <div class="state-heading">
+                    <span>☾</span>
+                    <strong>Sleeping</strong>
+                </div>
+
+                <small>Night mode</small>
+
+                <div class="mini-robot sleeping-robot">
+                    <div class="mini-face">
+                        <i></i>
+                        <i></i>
+                        <b></b>
+                    </div>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- BOTTOM CAPABILITIES -->
+        <section class="ai-capabilities">
+
+            <div class="capability">
+                <span>♩</span>
+                <strong>Wake Word</strong>
+                <small>Hey FLEX</small>
+            </div>
+
+            <div class="capability">
+                <span>▥</span>
+                <strong>Voice Input</strong>
+                <small>Anywhere, Anytime</small>
+            </div>
+
+            <div class="capability">
+                <span>♧</span>
+                <strong>AI Core</strong>
+                <small>Understands & Responds</small>
+            </div>
+
+            <div class="capability">
+                <span>◖</span>
+                <strong>Voice Output</strong>
+                <small>Natural & Clear</small>
+            </div>
+
+            <div class="capability">
+                <span>☁</span>
+                <strong>Background Ready</strong>
+                <small>App + Native</small>
+            </div>
+
+            <div class="capability">
+                <span>▯</span>
+                <strong>Web to App</strong>
+                <small>Same Code, More Power</small>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- EXISTING FLEX AI SYSTEM -->
+
+    <script src="js/flex-ai/ai-intents.js"></script>
+    <script src="js/flex-ai/ai-context.js"></script>
+    <script src="js/flex-ai/ai-actions.js"></script>
+    <script src="js/flex-ai/ai-context-intelligence.js"></script>
+    <script src="js/flex-ai/ai-understanding.js"></script>
+    <script src="js/flex-ai/ai-safety.js"></script>
+    <script src="js/flex-ai/ai-permission.js"></script>
+    <script src="js/flex-ai/ai-core.js"></script>
+
+    <script src="js/flex-ai/ai-multistep.js"></script>
+    <script src="js/flex-ai/ai-multistep-session.js"></script>
+    <script src="js/flex-ai/ai-multistep-executor.js"></script>
+    <script src="js/flex-ai/ai-multistep-controller.js"></script>
+    <script src="js/flex-ai/ai-multistep-navigation.js"></script>
+
+    <script src="js/flex-ai/ai-voice-input.js"></script>
+    <script src="js/flex-ai/ai-wake.js"></script>
+    <script src="js/flex-ai/ai-voice-output.js"></script>
+    <script src="js/flex-ai/ai-robot.js"></script>
+    <script src="js/flex-ai/ai-robot-integration.js"></script>
+    <script src="js/flex-ai/ai-voice-integration.js"></script>
+
+    <!-- AI PAGE CONTROLLER -->
+    <script src="js/ai.js"></script>
+
+<script src="js/flex-ai/ai-filesystem-approval-ui.js?v=1"></script>
 </body>
+
 </html>

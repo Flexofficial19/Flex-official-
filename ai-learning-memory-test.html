@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI Learning Memory Test</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #b56cff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #1c1c1c;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #7cff9b;
+        }
+
+        .fail {
+            color: #ff7070;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Memory Test</h1>
+
+<div id="result">Running tests...</div>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-memory.js"></script>
+
+<script>
+
+(function () {
+
+    const output =
+        document.getElementById("result");
+
+    let passed = 0;
+    const total = 15;
+    const lines = [];
+
+    function test(name, condition) {
+
+        if (condition) {
+
+            passed++;
+
+            lines.push(
+                '<div class="pass">✅ PASS — ' +
+                name +
+                '</div>'
+            );
+
+        } else {
+
+            lines.push(
+                '<div class="fail">❌ FAIL — ' +
+                name +
+                '</div>'
+            );
+        }
+    }
+
+    test(
+        "FlexAILearningMemory exists",
+        !!window.FlexAILearningMemory
+    );
+
+    test(
+        "STATES available",
+        !!window.FlexAILearningMemory?.STATES
+    );
+
+    test(
+        "Initial state is IDLE",
+        window.FlexAILearningMemory
+            ?.getState() === "IDLE"
+    );
+
+    const init =
+        window.FlexAILearningMemory
+            ?.initialize();
+
+    test(
+        "Initialize succeeds",
+        init?.success === true
+    );
+
+    test(
+        "State becomes READY",
+        window.FlexAILearningMemory
+            ?.getState() === "READY"
+    );
+
+    test(
+        "isReady returns true",
+        window.FlexAILearningMemory
+            ?.isReady() === true
+    );
+
+    const record = {
+        command: "open profile",
+        intent: "OPEN_PROFILE",
+        language: "en",
+        success: true,
+        source: "LEARNING"
+    };
+
+    const normalized =
+        window.FlexAILearningMemory
+            ?.normalizeRecord(record);
+
+    test(
+        "Valid record normalizes",
+        !!normalized &&
+        normalized.command === "open profile"
+    );
+
+    const key =
+        window.FlexAILearningMemory
+            ?.createKey(record);
+
+    test(
+        "Record key is created",
+        typeof key === "string" &&
+        key.length > 0
+    );
+
+    const records = [
+        record,
+        record,
+        {
+            command: "search reels",
+            intent: "OPEN_SEARCH",
+            language: "en",
+            success: true
+        }
+    ];
+
+    const optimized =
+        window.FlexAILearningMemory
+            ?.removeDuplicates(records);
+
+    test(
+        "Duplicate records are removed",
+        optimized?.length === 2
+    );
+
+    test(
+        "First unique record is preserved",
+        optimized?.[0]?.command === "open profile"
+    );
+
+    test(
+        "Second unique record is preserved",
+        optimized?.[1]?.command === "search reels"
+    );
+
+    const analysis =
+        window.FlexAILearningMemory
+            ?.analyze(records);
+
+    test(
+        "Memory analysis succeeds",
+        analysis?.success === true
+    );
+
+    test(
+        "Analysis detects duplicates",
+        analysis?.signal?.duplicateCount === 1
+    );
+
+    test(
+        "Optimization is recommended",
+        analysis?.signal?.optimizationNeeded === true
+    );
+
+    window.FlexAILearningMemory.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        window.FlexAILearningMemory
+            ?.getState() === "IDLE"
+    );
+
+    output.innerHTML =
+        "<h2>" +
+        passed +
+        "/" +
+        total +
+        " PASS</h2>" +
+        lines.join("");
+
+})();
+
+</script>
+
+</body>
+</html>

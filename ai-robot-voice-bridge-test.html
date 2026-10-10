@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Robot Voice Bridge Test</title>
+</head>
+
+<body>
+
+<h2>FLEX AI — Layer 3 Test</h2>
+<pre id="output">Running tests...</pre>
+
+<script src="js/flex-ai/ai-robot-integration.js"></script>
+<script src="js/flex-ai/ai-voice-integration.js"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js"></script>
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+let passed = 0;
+let total = 0;
+
+function test(name, condition) {
+
+    total++;
+
+    if (condition) {
+        passed++;
+        output.textContent += "\n✅ " + name;
+    } else {
+        output.textContent += "\n❌ " + name;
+    }
+}
+
+output.textContent = "FLEX AI Layer 3 — Robot Voice Bridge\n";
+
+test(
+    "Robot Integration loaded",
+    !!window.FlexAIRobotIntegration
+);
+
+test(
+    "Voice Integration loaded",
+    !!window.FlexAIVoiceIntegration
+);
+
+test(
+    "Robot Voice Bridge loaded",
+    !!window.FlexAIRobotVoiceBridge
+);
+
+test(
+    "Bridge initialize available",
+    typeof window.FlexAIRobotVoiceBridge?.initialize === "function"
+);
+
+const initialized =
+    window.FlexAIRobotVoiceBridge?.initialize();
+
+test(
+    "Bridge initialize successful",
+    initialized?.success === true
+);
+
+test(
+    "Bridge ready",
+    window.FlexAIRobotVoiceBridge?.isReady() === true
+);
+
+test(
+    "Wake function available",
+    typeof window.FlexAIRobotVoiceBridge?.wake === "function"
+);
+
+test(
+    "Command handler available",
+    typeof window.FlexAIRobotVoiceBridge?.handleCommand === "function"
+);
+
+test(
+    "Reset function available",
+    typeof window.FlexAIRobotVoiceBridge?.reset === "function"
+);
+
+output.textContent +=
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+
+</script>
+
+</body>
+</html>

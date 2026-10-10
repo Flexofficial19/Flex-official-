@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI Learning Evaluation Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #b56cff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #1c1c1c;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #7cff9b;
+        }
+
+        .fail {
+            color: #ff7070;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Evaluation Test</h1>
+
+<div id="result">Running tests...</div>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-evaluation.js"></script>
+
+<script>
+(function () {
+
+    const output = document.getElementById("result");
+
+    let passed = 0;
+    const total = 15;
+    const lines = [];
+
+    function test(name, condition) {
+
+        if (condition) {
+            passed++;
+
+            lines.push(
+                '<div class="pass">✅ PASS — ' +
+                name +
+                '</div>'
+            );
+
+        } else {
+
+            lines.push(
+                '<div class="fail">❌ FAIL — ' +
+                name +
+                '</div>'
+            );
+        }
+    }
+
+    test(
+        "FlexAILearningEvaluation exists",
+        !!window.FlexAILearningEvaluation
+    );
+
+    test(
+        "STATES available",
+        !!window.FlexAILearningEvaluation?.STATES
+    );
+
+    test(
+        "DECISIONS available",
+        !!window.FlexAILearningEvaluation?.DECISIONS
+    );
+
+    test(
+        "Initial state is IDLE",
+        window.FlexAILearningEvaluation?.getState() === "IDLE"
+    );
+
+    const init =
+        window.FlexAILearningEvaluation?.initialize();
+
+    test(
+        "Initialize succeeds",
+        init?.success === true
+    );
+
+    test(
+        "State becomes READY",
+        window.FlexAILearningEvaluation?.getState() === "READY"
+    );
+
+    test(
+        "isReady returns true",
+        window.FlexAILearningEvaluation?.isReady() === true
+    );
+
+    const validRecord = {
+        command: "open my profile",
+        intent: "OPEN_PROFILE",
+        language: "en",
+        success: true
+    };
+
+    const validation =
+        window.FlexAILearningEvaluation?.validateRecord(
+            validRecord
+        );
+
+    test(
+        "Valid record is accepted",
+        validation?.valid === true
+    );
+
+    const evaluation =
+        window.FlexAILearningEvaluation?.evaluate(
+            validRecord
+        );
+
+    test(
+        "Valid record evaluation succeeds",
+        evaluation?.success === true
+    );
+
+    test(
+        "Valid record is ACCEPTED",
+        evaluation?.decision === "ACCEPT"
+    );
+
+    const emptyRecord =
+        window.FlexAILearningEvaluation?.evaluate({
+            command: ""
+        });
+
+    test(
+        "Empty command is REJECTED",
+        emptyRecord?.decision === "REJECT"
+    );
+
+    const invalidRecord =
+        window.FlexAILearningEvaluation?.validateRecord(
+            null
+        );
+
+    test(
+        "Invalid record is rejected",
+        invalidRecord?.valid === false
+    );
+
+    const shouldLearn =
+        window.FlexAILearningEvaluation?.shouldLearn(
+            validRecord
+        );
+
+    test(
+        "Accepted record shouldLearn is true",
+        shouldLearn?.shouldLearn === true
+    );
+
+    const rejectedLearn =
+        window.FlexAILearningEvaluation?.shouldLearn({
+            command: ""
+        });
+
+    test(
+        "Rejected record shouldLearn is false",
+        rejectedLearn?.shouldLearn === false
+    );
+
+    window.FlexAILearningEvaluation.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        window.FlexAILearningEvaluation?.getState() === "IDLE"
+    );
+
+    output.innerHTML =
+        "<h2>" +
+        passed +
+        "/" +
+        total +
+        " PASS</h2>" +
+        lines.join("");
+
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>FLEX Self-Expanding Test</title>
+</head>
+<body style="background:#100b18;color:white;font-family:Arial;padding:20px">
+<h2>FLEX Self-Expanding Core Test</h2>
+<button id="test">Run Expansion Test</button>
+<pre id="output"></pre>
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script>
+document.getElementById("test").onclick = () => {
+  const core = window.FlexAISelfExpandingCore;
+  const result = core.createExpansionPlan("brain");
+  document.getElementById("output").textContent =
+    JSON.stringify(result, null, 2);
+};
+</script>
+</body>
+</html>

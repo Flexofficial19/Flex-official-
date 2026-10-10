@@ -3,119 +3,1174 @@
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
 
-<title>Create Story | FLEX</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no"
+  >
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta
+    name="theme-color"
+    content="#07070a"
+  >
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>FLEX Story Editor</title>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
 
-<link rel="stylesheet" href="css/create-story.css">
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/create-story.css"
+  >
 
 </head>
 
+
 <body>
 
-<div class="container">
+  <main
+    class="story-editor"
+    id="storyEditor"
+  >
 
-<div class="top-bar">
+    <section class="editor-stage-wrap">
 
-<a href="create-menu.html" class="back-btn">
-<i class="fa-solid fa-arrow-left"></i>
-</a>
+      <div
+        class="editor-stage"
+        id="storyStage"
+      >
 
-<h1>𝓕𝓵𝓮𝔁</h1>
+        <div
+          class="story-background"
+          id="storyBackground"
+        ></div>
 
+
+        <div
+          class="media-layer"
+          id="mediaLayer"
+        ></div>
+
+
+        <div
+          class="drawing-layer"
+          id="drawingLayer"
+        ></div>
+
+
+        <div
+          class="object-layer"
+          id="objectLayer"
+        ></div>
+        
+        
+        
+        <div
+  class="direct-text-editor"
+  id="directTextEditor"
+  contenteditable="true"
+  spellcheck="false"
+  role="textbox"
+  aria-label="Story text"
+  data-placeholder="Type something..."
+></div>
+
+<div class="direct-text-controls" id="directTextControls" hidden>
+  <div class="direct-text-size">
+    <i class="fa-solid fa-text-height"></i>
+    <input
+      id="directTextSize"
+      type="range"
+      min="18"
+      max="110"
+      value="48"
+      step="1"
+      aria-label="Text size"
+    >
+  </div>
+
+  <div class="direct-text-colors" id="directTextColors">
+    <button class="direct-color active" data-color="#ffffff" style="background:#ffffff"></button>
+    <button class="direct-color" data-color="#000000" style="background:#000000"></button>
+    <button class="direct-color" data-color="#ff4d6d" style="background:#ff4d6d"></button>
+    <button class="direct-color" data-color="#7b61ff" style="background:#7b61ff"></button>
+    <button class="direct-color" data-color="#00d4ff" style="background:#00d4ff"></button>
+    <button class="direct-color" data-color="#42ff88" style="background:#42ff88"></button>
+    <button class="direct-color" data-color="#ffd84d" style="background:#ffd84d"></button>
+  </div>
 </div>
+        
+        
+        
+        
+        
 
-<div class="title">
 
-<h2>Create Story</h2>
+        <!-- TOP BAR -->
 
-<p>Share your moment</p>
+        <div class="stage-topbar">
 
-</div>
+          <button
+            class="round-btn"
+            id="backBtn"
+            aria-label="Back"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
 
-<div class="story-box">
 
-    <input type="file" id="storyFile" accept="image/*,video/*" hidden>
+          <div class="top-actions">
+
+            <button
+              class="round-btn"
+              id="undoBtn"
+              aria-label="Undo"
+            >
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+
+
+            <button
+              class="round-btn"
+              id="redoBtn"
+              aria-label="Redo"
+            >
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+
+
+            <button
+              class="done-btn"
+              id="doneBtn"
+            >
+              Done
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- RIGHT TOOL RAIL -->
+
+        <aside
+          class="tool-rail"
+          id="toolRail"
+          aria-label="Story tools"
+        >
+
+          <button
+            class="tool-btn"
+            data-tool="text"
+          >
+            <i class="fa-solid fa-t"></i>
+            <span>Text</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="stickers"
+          >
+            <i class="fa-solid fa-face-smile"></i>
+            <span>Stickers</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="music"
+          >
+            <i class="fa-solid fa-music"></i>
+            <span>Music</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="effects"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Effects</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="draw"
+          >
+            <i class="fa-solid fa-pen"></i>
+            <span>Draw</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="mention"
+          >
+            <i class="fa-solid fa-at"></i>
+            <span>Mention</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="ai"
+          >
+            <i class="fa-solid fa-sparkles"></i>
+            <span>AI</span>
+          </button>
+
+
+          <button
+            class="tool-btn"
+            data-tool="more"
+          >
+            <i class="fa-solid fa-ellipsis"></i>
+            <span>More</span>
+          </button>
+
+        </aside>
+
+
+        <!-- SELECTED OBJECT CONTROLS -->
+
+        <div
+          class="floating-selection"
+          id="selectionActions"
+          hidden
+        >
+
+          <button data-selection="edit">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+
+
+          <button data-selection="duplicate">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+
+
+          <button data-selection="rotate">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+
+
+          <button data-selection="delete">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+
+        </div>
+
+
+        <!-- GESTURE HINT -->
+
+        <div
+          class="gesture-hint"
+          id="gestureHint"
+        >
+
+          <i class="fa-solid fa-hand-pointer"></i>
+
+          Drag to move • two fingers to resize & rotate
+
+        </div>
+
+
+        <!-- MEDIA THUMB STRIP -->
+
+        <div
+          class="media-strip"
+          id="mediaStrip"
+        >
+
+          <button
+            class="media-add"
+            id="addMediaBtn"
+            aria-label="Add photos or videos"
+          >
+
+            <i class="fa-solid fa-plus"></i>
+
+          </button>
+
+        </div>
+
+
+        <!-- BOTTOM SHARE BAR -->
+
+        <div class="share-bar">
+
+          <button
+            class="share-target active"
+            id="yourStoryBtn"
+          >
+
+            <span class="target-icon">
+
+              <i class="fa-solid fa-user"></i>
+
+            </span>
+
+            <span>Your Story</span>
+
+          </button>
+
+
+          <button
+            class="share-target"
+            id="closeFriendsBtn"
+          >
+
+            <span class="target-icon green">
+
+              <i class="fa-solid fa-star"></i>
+
+            </span>
+
+            <span>Close Friends</span>
+
+          </button>
+
+
+          <button
+            class="next-btn"
+            id="nextBtn"
+          >
+
+            <span>Next</span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+          </button>
+
+        </div>
+
+
+        <!-- DRAWING CANVAS -->
+
+        <canvas
+          class="drawing-canvas"
+          id="drawingCanvas"
+        ></canvas>
+
+      </div>
+
+    </section>
     
-       <label for="storyFile" class="upload-box" id="uploadBox">
-       <i class="fa-solid fa-camera"></i>
-       <h3>Create your story </h3>
-       <p>Photo or video</p>
-       </label>
-       
-           <div class="story-editor" id="storyEditor">
+    <!-- ===============================
+     FLEX STORY EDITOR
+     create-story.html
+     PART 2 / 3
+================================ -->
 
-                <div class="story-preview" id="storyPreview"></div>
+    <!-- TOOL PANELS -->
 
-                <div class="editor-tools">
+    <section
+      class="tool-panels"
+      id="toolPanels"
+    >
 
-                <button type="button" id="textTool">
-                <i class="fa-solid fa-font"></i>
-                <span>Text</span>
-                </button>
+      <!-- TEXT -->
 
-                <button type="button" id="drawTool">
-                <i class="fa-solid fa-pen"></i>
-                <span>Pen</span>
-                </button>
+      <div
+        class="tool-panel"
+        data-panel="text"
+        hidden
+      >
 
-                <button type="button" id="effectTool">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>Effects</span>
-                </button>
+        <div class="panel-header">
 
-                <button type="button" id="stickerTool">
-                <i class="fa-regular fa-face-smile"></i>
-                <span>Sticker</span>
-                </button>
+          <div>
+            <strong>Text</strong>
+            <span>Add something to your story</span>
+          </div>
 
-                <button type="button" id="musicTool">
-                <i class="fa-solid fa-music"></i>
-                <span>Music</span>
-                </button>
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
 
-                <button type="button" id="layoutTool">
-                <i class="fa-solid fa-table-cells-large"></i>
-                <span>Layout</span>
-                </button>
+        </div>
+        
+        <div class="text-styles">
+          
+          <div class="text-colors">
 
-                <button type="button" id="aiCaptionTool">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>AI</span>
-                </button>
 
-                <button type="button" id="moreTool">
-                <i class="fa-solid fa-ellipsis"></i>
-                <span>More</span>
-                </button>
+        
 
-                </div>
+  <input
+    id="textSizeSlider"
+    type="range"
+    min="18"
+    max="110"
+    value="48"
+    step="1"
+    aria-label="Text size"
+  />
+</div>
 
-                <div class="story-actions">
 
-                <button type="button" id="saveDraft">
-                Save Draft
-                </button>
+        <div class="text-styles">
 
-                <button type="button" id="uploadStory">
-                Share to Story
-                </button>
+          <button
+            class="text-style-btn active"
+            data-text-style="classic"
+          >
+            Classic
+          </button>
 
-                </div>
+          <button
+            class="text-style-btn"
+            data-text-style="bold"
+          >
+            Bold
+          </button>
 
-                </div>
-                                                                                                                                                                                                                                                                                                       
-                                                                                                                                                                                                                                                                                                       
-                                                                                                                                                                                                                                                                                                       <script src="js/create-story.js"></script>
-                                                                                                                                                                                                                                                                                                       
-                                                                                                                                                                                                                                                                                                       </body>
-                                                                                                                                                                                                                                                                                                       
-                                                                                                                                                                                                                                                                                                       </html>>
+          <button
+            class="text-style-btn"
+            data-text-style="typewriter"
+          >
+            Type
+          </button>
+
+          <button
+            class="text-style-btn"
+            data-text-style="neon"
+          >
+            Neon
+          </button>
+
+          <button
+            class="text-style-btn"
+            data-text-style="bubble"
+          >
+            Bubble
+          </button>
+
+        </div>
+
+
+        <div class="text-colors">
+
+          <button
+            class="text-color active"
+            data-color="#ffffff"
+            style="background:#ffffff"
+          ></button>
+
+          <button
+            class="text-color"
+            data-color="#000000"
+            style="background:#000000"
+          ></button>
+
+          <button
+            class="text-color"
+            data-color="#ff4d6d"
+            style="background:#ff4d6d"
+          ></button>
+
+          <button
+            class="text-color"
+            data-color="#7b61ff"
+            style="background:#7b61ff"
+          ></button>
+
+          <button
+            class="text-color"
+            data-color="#00d4ff"
+            style="background:#00d4ff"
+          ></button>
+
+          <button
+            class="text-color"
+            data-color="#42ff88"
+            style="background:#42ff88"
+          ></button>
+
+          <button
+            class="text-color"
+            data-color="#ffd84d"
+            style="background:#ffd84d"
+          ></button>
+
+        </div>
+
+
+        <div class="panel-actions">
+
+          <button
+            class="primary-action"
+            id="addTextBtn"
+          >
+            <i class="fa-solid fa-plus"></i>
+            Add Text
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- STICKERS -->
+
+      <div
+        class="tool-panel"
+        data-panel="stickers"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>Stickers</strong>
+            <span>Make your story expressive</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="panel-search">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="stickerSearch"
+            placeholder="Search stickers"
+          >
+
+        </div>
+
+
+        <div
+          class="sticker-grid"
+          id="stickerGrid"
+        ></div>
+
+      </div>
+
+
+      <!-- MUSIC -->
+
+      <div
+        class="tool-panel"
+        data-panel="music"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>Music</strong>
+            <span>Add music to your story</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="panel-search">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="musicSearch"
+            placeholder="Search music"
+          >
+
+        </div>
+
+
+        <div class="music-tabs">
+
+          <button
+            class="music-tab active"
+            data-music-tab="for-you"
+          >
+            For You
+          </button>
+
+          <button
+            class="music-tab"
+            data-music-tab="trending"
+          >
+            Trending
+          </button>
+
+          <button
+            class="music-tab"
+            data-music-tab="saved"
+          >
+            Saved
+          </button>
+
+        </div>
+
+
+        <div
+          class="music-list"
+          id="musicList"
+        ></div>
+
+      </div>
+
+
+      <!-- EFFECTS -->
+
+      <div
+        class="tool-panel"
+        data-panel="effects"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>Effects</strong>
+            <span>Give your story a FLEX look</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="effects-grid">
+
+          <button
+            class="effect-item active"
+            data-effect="none"
+          >
+            <span class="effect-preview normal"></span>
+            <strong>Original</strong>
+          </button>
+
+
+          <button
+            class="effect-item"
+            data-effect="cinematic"
+          >
+            <span class="effect-preview cinematic"></span>
+            <strong>Cinematic</strong>
+          </button>
+
+
+          <button
+            class="effect-item"
+            data-effect="vivid"
+          >
+            <span class="effect-preview vivid"></span>
+            <strong>Vivid</strong>
+          </button>
+
+
+          <button
+            class="effect-item"
+            data-effect="mono"
+          >
+            <span class="effect-preview mono"></span>
+            <strong>Mono</strong>
+          </button>
+
+
+          <button
+            class="effect-item"
+            data-effect="dream"
+          >
+            <span class="effect-preview dream"></span>
+            <strong>Dream</strong>
+          </button>
+
+
+          <button
+            class="effect-item"
+            data-effect="warm"
+          >
+            <span class="effect-preview warm"></span>
+            <strong>Warm</strong>
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- DRAW -->
+
+      <div
+        class="tool-panel"
+        data-panel="draw"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>Draw</strong>
+            <span>Draw directly on your story</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="draw-tools">
+
+          <button
+            class="draw-tool active"
+            data-draw-tool="pen"
+          >
+            <i class="fa-solid fa-pen"></i>
+            Pen
+          </button>
+
+
+          <button
+            class="draw-tool"
+            data-draw-tool="highlighter"
+          >
+            <i class="fa-solid fa-highlighter"></i>
+            Highlighter
+          </button>
+
+
+          <button
+            class="draw-tool"
+            data-draw-tool="eraser"
+          >
+            <i class="fa-solid fa-eraser"></i>
+            Eraser
+          </button>
+
+        </div>
+
+
+        <div class="draw-colors">
+
+          <button
+            class="draw-color active"
+            data-draw-color="#ffffff"
+            style="background:#ffffff"
+          ></button>
+
+          <button
+            class="draw-color"
+            data-draw-color="#ff4d6d"
+            style="background:#ff4d6d"
+          ></button>
+
+          <button
+            class="draw-color"
+            data-draw-color="#7b61ff"
+            style="background:#7b61ff"
+          ></button>
+
+          <button
+            class="draw-color"
+            data-draw-color="#00d4ff"
+            style="background:#00d4ff"
+          ></button>
+
+          <button
+            class="draw-color"
+            data-draw-color="#42ff88"
+            style="background:#42ff88"
+          ></button>
+
+          <button
+            class="draw-color"
+            data-draw-color="#ffd84d"
+            style="background:#ffd84d"
+          ></button>
+
+        </div>
+
+
+        <label class="draw-size">
+
+          <span>Brush size</span>
+
+          <input
+            type="range"
+            id="drawSize"
+            min="2"
+            max="40"
+            value="8"
+          >
+
+        </label>
+
+
+        <button
+          class="secondary-action"
+          id="clearDrawingBtn"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+          Clear Drawing
+        </button>
+
+      </div>
+
+
+      <!-- MENTION -->
+
+      <div
+        class="tool-panel"
+        data-panel="mention"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>Mention</strong>
+            <span>Tag someone in your story</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="panel-search">
+
+          <i class="fa-solid fa-at"></i>
+
+          <input
+            type="search"
+            id="mentionSearch"
+            placeholder="Search username"
+          >
+
+        </div>
+
+
+        <div
+          class="mention-list"
+          id="mentionList"
+        ></div>
+
+      </div>
+
+
+      <!-- AI -->
+
+      <div
+        class="tool-panel"
+        data-panel="ai"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>FLEX AI</strong>
+            <span>Smart tools for your story</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="ai-grid">
+
+          <button
+            class="ai-action"
+            data-ai-action="caption"
+          >
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>AI Caption</span>
+            <small>Create a caption</small>
+          </button>
+
+
+          <button
+            class="ai-action"
+            data-ai-action="background"
+          >
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>AI Background</span>
+            <small>Generate a look</small>
+          </button>
+
+
+          <button
+            class="ai-action"
+            data-ai-action="enhance"
+          >
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Enhance</span>
+            <small>Improve your media</small>
+          </button>
+
+
+          <button
+            class="ai-action"
+            data-ai-action="ideas"
+          >
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Story Ideas</span>
+            <small>Get creative ideas</small>
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- MORE -->
+
+      <div
+        class="tool-panel"
+        data-panel="more"
+        hidden
+      >
+
+        <div class="panel-header">
+
+          <div>
+            <strong>More</strong>
+            <span>Extra FLEX story tools</span>
+          </div>
+
+          <button
+            class="panel-close"
+            data-close-panel
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+
+        <div class="more-grid">
+
+          <button
+            class="more-action"
+            data-more-action="media"
+          >
+            <i class="fa-solid fa-images"></i>
+            <span>Add Media</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="background"
+          >
+            <i class="fa-solid fa-palette"></i>
+            <span>Background</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="collage"
+          >
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Collage</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="location"
+          >
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Location</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="gif"
+          >
+            <i class="fa-solid fa-film"></i>
+            <span>GIF</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="poll"
+          >
+            <i class="fa-solid fa-square-poll-vertical"></i>
+            <span>Poll</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="question"
+          >
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Questions</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="link"
+          >
+            <i class="fa-solid fa-link"></i>
+            <span>Link</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="hashtag"
+          >
+            <i class="fa-solid fa-hashtag"></i>
+            <span>Hashtag</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="countdown"
+          >
+            <i class="fa-solid fa-hourglass-half"></i>
+            <span>Countdown</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="avatar"
+          >
+            <i class="fa-solid fa-user-astronaut"></i>
+            <span>Avatar</span>
+          </button>
+
+
+          <button
+            class="more-action"
+            data-more-action="notify"
+          >
+            <i class="fa-solid fa-bell"></i>
+            <span>Notify</span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- HIDDEN MEDIA INPUT -->
+
+    <input
+      type="file"
+      id="mediaInput"
+      accept="image/*,video/*"
+      multiple
+      hidden
+    >
+
+
+    <!-- TOAST -->
+
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+
+    <!-- LOADING -->
+
+    <div
+      class="loading-overlay"
+      id="loading"
+      hidden
+    >
+
+      <div class="loading-card">
+
+        <div class="loading-spinner"></div>
+
+        <span class="loading-text">
+          Processing...
+        </span>
+
+      </div>
+
+    </div>
+
+  </main>
+  
+  <!-- ===============================
+     FLEX STORY EDITOR
+     create-story.html
+     PART 3 / 3
+================================ -->
+
+    <script type="module" src="js/create-story.js"></script>
+
+  </body>
+
+</html>

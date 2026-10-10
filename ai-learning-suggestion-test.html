@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>FLEX AI Learning Suggestion Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #b56cff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #1c1c1c;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #7cff9b;
+        }
+
+        .fail {
+            color: #ff7070;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Suggestion Test</h1>
+
+<div id="result">Running tests...</div>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-evaluation.js"></script>
+<script src="js/flex-ai/ai-learning-suggestion.js"></script>
+
+<script>
+(function () {
+
+    const output =
+        document.getElementById("result");
+
+    let passed = 0;
+    const total = 15;
+    const lines = [];
+
+    function test(name, condition) {
+
+        if (condition) {
+            passed++;
+
+            lines.push(
+                '<div class="pass">✅ PASS — ' +
+                name +
+                '</div>'
+            );
+
+        } else {
+
+            lines.push(
+                '<div class="fail">❌ FAIL — ' +
+                name +
+                '</div>'
+            );
+        }
+    }
+
+    test(
+        "FlexAILearningSuggestion exists",
+        !!window.FlexAILearningSuggestion
+    );
+
+    test(
+        "STATES available",
+        !!window.FlexAILearningSuggestion?.STATES
+    );
+
+    test(
+        "Initial state is IDLE",
+        window.FlexAILearningSuggestion
+            ?.getState() === "IDLE"
+    );
+
+    const init =
+        window.FlexAILearningSuggestion
+            ?.initialize();
+
+    test(
+        "Initialize succeeds",
+        init?.success === true
+    );
+
+    test(
+        "State becomes READY",
+        window.FlexAILearningSuggestion
+            ?.getState() === "READY"
+    );
+
+    test(
+        "isReady returns true",
+        window.FlexAILearningSuggestion
+            ?.isReady() === true
+    );
+
+    const record = {
+        command: "open my profile",
+        intent: "OPEN_PROFILE",
+        language: "en",
+        success: true
+    };
+
+    const evaluation =
+        window.FlexAILearningEvaluation
+            ?.shouldLearn(record);
+
+    test(
+        "Valid record passes evaluation",
+        evaluation?.shouldLearn === true
+    );
+
+    const suggestion =
+        window.FlexAILearningSuggestion
+            ?.suggest(record);
+
+    test(
+        "Suggestion request succeeds",
+        suggestion?.success === true
+    );
+
+    test(
+        "Suggestion is available",
+        suggestion?.available === true
+    );
+
+    test(
+        "Suggestion contains object",
+        !!suggestion?.suggestion
+    );
+
+    test(
+        "Suggestion command is preserved",
+        suggestion?.suggestion?.command ===
+        "open my profile"
+    );
+
+    test(
+        "Suggestion intent is preserved",
+        suggestion?.suggestion?.intent ===
+        "OPEN_PROFILE"
+    );
+
+    test(
+        "Suggestion source is LEARNING",
+        suggestion?.suggestion?.source ===
+        "LEARNING"
+    );
+
+    const rejected =
+        window.FlexAILearningSuggestion
+            ?.suggest({
+                command: ""
+            });
+
+    test(
+        "Invalid command produces no suggestion",
+        rejected?.available === false
+    );
+
+    window.FlexAILearningSuggestion.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        window.FlexAILearningSuggestion
+            ?.getState() === "IDLE"
+    );
+
+    output.innerHTML =
+        "<h2>" +
+        passed +
+        "/" +
+        total +
+        " PASS</h2>" +
+        lines.join("");
+
+})();
+</script>
+
+</body>
+</html>

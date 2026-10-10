@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI Native Wake Bridge Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #08050d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #b86cff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin: 7px 0;
+            border: 0;
+            border-radius: 12px;
+            background: #7c3aed;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #15101d;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        .pass {
+            color: #7cffb2;
+        }
+
+        .fail {
+            color: #ff6b8a;
+        }
+
+        .info {
+            color: #c9b6ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FLEX AI</h1>
+<div class="subtitle">Native Wake Bridge Test</div>
+
+<button id="test-load">1. Test Module Load</button>
+<button id="test-simulate">2. Simulate "Hey FLEX"</button>
+<button id="test-wrong">3. Test Wrong Wake Phrase</button>
+<button id="test-event">4. Test Native Wake Event</button>
+<button id="test-reset">5. Test Reset</button>
+<button id="run-all">RUN ALL TESTS</button>
+
+<div id="status">Waiting for test...</div>
+
+<script src="js/flex-ai/ai-wake.js"></script>
+<script src="js/flex-ai/ai-robot-integration.js"></script>
+<script src="js/flex-ai/ai-native-wake-bridge.js"></script>
+
+<script>
+"use strict";
+
+(function () {
+
+    const status = document.getElementById("status");
+
+    function log(message, type = "info") {
+        status.innerHTML +=
+            '<div class="' + type + '">' +
+            message +
+            '</div>';
+    }
+
+    function clearLog() {
+        status.innerHTML = "";
+    }
+
+    function pass(message) {
+        log("✅ " + message, "pass");
+    }
+
+    function fail(message) {
+        log("❌ " + message, "fail");
+    }
+
+    function info(message) {
+        log("ℹ️ " + message, "info");
+    }
+
+    function wait(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function testLoad() {
+        clearLog();
+
+        info("Checking FLEX AI modules...");
+
+        if (!window.FlexAIWake) {
+            fail("FlexAIWake not loaded");
+            return false;
+        }
+
+        pass("FlexAIWake loaded");
+
+        if (!window.FlexAIRobotIntegration) {
+            fail("FlexAIRobotIntegration not loaded");
+            return false;
+        }
+
+        pass("FlexAIRobotIntegration loaded");
+
+        if (!window.FlexAINativeWakeBridge) {
+            fail("FlexAINativeWakeBridge not loaded");
+            return false;
+        }
+
+        pass("FlexAINativeWakeBridge loaded");
+
+        if (typeof window.FlexAINativeWakeBridge.initialize !== "function") {
+            fail("Bridge initialize() missing");
+            return false;
+        }
+
+        pass("Bridge initialize() available");
+
+        return true;
+    }
+
+    async function testSimulate() {
+        clearLog();
+
+        if (!window.FlexAINativeWakeBridge) {
+            fail("Bridge unavailable");
+            return false;
+        }
+
+        const result =
+            window.FlexAINativeWakeBridge.simulateWake("hey flex");
+
+        info("Bridge result:");
+
+        log(JSON.stringify(result, null, 2));
+
+        if (result && result.success && result.detected) {
+            pass('"Hey FLEX" detected successfully');
+            return true;
+        }
+
+        fail('"Hey FLEX" was not detected');
+        return false;
+    }
+
+    async function testWrongPhrase() {
+        clearLog();
+
+        if (!window.FlexAINativeWakeBridge) {
+            fail("Bridge unavailable");
+            return false;
+        }
+
+        const result =
+            window.FlexAINativeWakeBridge.simulateWake("open facebook");
+
+        info("Wrong phrase result:");
+
+        log(JSON.stringify(result, null, 2));
+
+        if (result && result.success && result.detected === false) {
+            pass("Wrong wake phrase correctly rejected");
+            return true;
+        }
+
+        fail("Wrong phrase was incorrectly detected");
+        return false;
+    }
+
+    async function testNativeEvent() {
+        clearLog();
+
+        if (!window.FlexAINativeWakeBridge) {
+            fail("Bridge unavailable");
+            return false;
+        }
+
+        window.FlexAINativeWakeBridge.initialize();
+
+        info("Dispatching simulated native wake event...");
+
+        let event;
+
+        try {
+            event = new CustomEvent("flex:native-wake", {
+                detail: {
+                    text: "hey flex"
+                }
+            });
+        } catch (error) {
+            fail("CustomEvent unavailable");
+            return false;
+        }
+
+        window.dispatchEvent(event);
+
+        await wait(300);
+
+        const state =
+            window.FlexAINativeWakeBridge.getState();
+
+        info("Bridge state: " + state);
+
+        if (state === "WAKE_RECEIVED") {
+            pass("Native wake event received");
+            pass("Bridge reached WAKE_RECEIVED state");
+            return true;
+        }
+
+        fail("Native wake event was not processed correctly");
+        return false;
+    }
+
+    async function testReset() {
+        clearLog();
+
+        if (!window.FlexAINativeWakeBridge) {
+            fail("Bridge unavailable");
+            return false;
+        }
+
+        window.FlexAINativeWakeBridge.reset();
+
+        const state =
+            window.FlexAINativeWakeBridge.getState();
+
+        info("Bridge state after reset: " + state);
+
+        if (state === "IDLE") {
+            pass("Bridge reset successfully");
+            return true;
+        }
+
+        fail("Bridge did not return to IDLE");
+        return false;
+    }
+
+    async function runAll() {
+        clearLog();
+
+        info("========== FLEX AI NATIVE WAKE TEST ==========");
+
+        let passed = 0;
+        let total = 5;
+
+        if (await testLoad()) {
+            passed++;
+        }
+
+        await wait(100);
+
+        if (await testSimulate()) {
+            passed++;
+        }
+
+        await wait(100);
+
+        if (await testWrongPhrase()) {
+            passed++;
+        }
+
+        await wait(100);
+
+        if (await testNativeEvent()) {
+            passed++;
+        }
+
+        await wait(100);
+
+        if (await testReset()) {
+            passed++;
+        }
+
+        clearLog();
+
+        info("========== FINAL RESULT ==========");
+
+        if (passed === total) {
+            pass(passed + "/" + total + " TESTS PASSED");
+            pass("Native Wake Bridge foundation is working");
+        } else {
+            fail(passed + "/" + total + " TESTS PASSED");
+            fail((total - passed) + " test(s) need investigation");
+        }
+    }
+
+    document
+        .getElementById("test-load")
+        .addEventListener("click", testLoad);
+
+    document
+        .getElementById("test-simulate")
+        .addEventListener("click", testSimulate);
+
+    document
+        .getElementById("test-wrong")
+        .addEventListener("click", testWrongPhrase);
+
+    document
+        .getElementById("test-event")
+        .addEventListener("click", testNativeEvent);
+
+    document
+        .getElementById("test-reset")
+        .addEventListener("click", testReset);
+
+    document
+        .getElementById("run-all")
+        .addEventListener("click", runAll);
+
+})();
+</script>
+
+</body>
+</html>

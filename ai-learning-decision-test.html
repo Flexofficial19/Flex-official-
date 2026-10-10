@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>FLEX AI Learning Decision Test</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    padding: 20px;
+}
+
+h1 {
+    color: #b56cff;
+}
+
+.pass {
+    color: #7cff9b;
+}
+
+.fail {
+    color: #ff7070;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #1c1c1c;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Decision Test</h1>
+
+<div id="result">Running tests...</div>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+<script src="js/flex-ai/ai-learning-evaluation.js"></script>
+<script src="js/flex-ai/ai-learning-suggestion.js"></script>
+<script src="js/flex-ai/ai-learning-feedback.js"></script>
+<script src="js/flex-ai/ai-learning-improvement.js"></script>
+<script src="js/flex-ai/ai-learning-memory.js"></script>
+<script src="js/flex-ai/ai-learning-orchestrator.js"></script>
+<script src="js/flex-ai/ai-learning-decision.js"></script>
+
+<script>
+
+(function () {
+
+    const output =
+        document.getElementById("result");
+
+    let passed = 0;
+    const total = 14;
+    const lines = [];
+
+    function test(name, condition) {
+
+        if (condition) {
+
+            passed++;
+
+            lines.push(
+                '<div class="pass">✅ PASS — ' +
+                name +
+                '</div>'
+            );
+
+        } else {
+
+            lines.push(
+                '<div class="fail">❌ FAIL — ' +
+                name +
+                '</div>'
+            );
+        }
+    }
+
+    test(
+        "FlexAILearningDecision exists",
+        !!window.FlexAILearningDecision
+    );
+
+    test(
+        "STATES available",
+        !!window.FlexAILearningDecision?.STATES
+    );
+
+    test(
+        "DECISIONS available",
+        !!window.FlexAILearningDecision?.DECISIONS
+    );
+
+    test(
+        "Initial state is IDLE",
+        window.FlexAILearningDecision
+            ?.getState() === "IDLE"
+    );
+
+    const init =
+        window.FlexAILearningDecision
+            ?.initialize();
+
+    test(
+        "Initialize succeeds",
+        init?.success === true
+    );
+
+    test(
+        "State becomes READY",
+        window.FlexAILearningDecision
+            ?.getState() === "READY"
+    );
+
+    test(
+        "isReady returns true",
+        window.FlexAILearningDecision
+            ?.isReady() === true
+    );
+
+    const signals =
+        window.FlexAILearningDecision
+            ?.getSignals();
+
+    test(
+        "Signals request succeeds",
+        signals?.success === true
+    );
+
+    test(
+        "Signals object exists",
+        !!signals?.signals
+    );
+
+    const decision =
+        window.FlexAILearningDecision
+            ?.decide();
+
+    test(
+        "Decision request succeeds",
+        decision?.success === true
+    );
+
+    test(
+        "Decision is valid",
+        [
+            "INSUFFICIENT_DATA",
+            "USE_LEARNING",
+            "USE_WITH_CAUTION",
+            "DO_NOT_USE"
+        ].includes(decision?.decision)
+    );
+
+    const permission =
+        window.FlexAILearningDecision
+            ?.canUseLearning();
+
+    test(
+        "canUseLearning returns result",
+        typeof permission?.allowed === "boolean"
+    );
+
+    const second =
+        window.FlexAILearningDecision
+            ?.getDecision();
+
+    test(
+        "getDecision returns result",
+        second?.success === true
+    );
+
+    window.FlexAILearningDecision.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        window.FlexAILearningDecision
+            ?.getState() === "IDLE"
+    );
+
+    output.innerHTML =
+        "<h2>" +
+        passed +
+        "/" +
+        total +
+        " PASS</h2>" +
+        lines.join("");
+
+})();
+
+</script>
+
+</body>
+</html>

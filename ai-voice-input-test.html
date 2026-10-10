@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FLEX AI — Voice Input Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+            font-size: 30px;
+        }
+
+        button {
+            margin: 10px 5px 20px 0;
+            padding: 14px 20px;
+            border: 0;
+            border-radius: 10px;
+            background: #7b61ff;
+            color: white;
+            font-size: 16px;
+        }
+
+        .test {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: #171717;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5555;
+        }
+
+        #transcript {
+            margin-top: 20px;
+            padding: 18px;
+            min-height: 60px;
+            border-radius: 10px;
+            background: #171717;
+            font-size: 18px;
+        }
+
+        #summary {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Voice Input Test</h1>
+
+    <button id="startBtn">
+        🎙️ Start Listening
+    </button>
+
+    <button id="stopBtn">
+        ⏹ Stop
+    </button>
+
+    <div id="results"></div>
+
+    <div id="transcript">
+        Transcript will appear here...
+    </div>
+
+    <div id="summary">
+        Testing...
+    </div>
+
+
+    <!-- FLEX AI VOICE INPUT -->
+
+    <script src="js/flex-ai/ai-voice-input.js?v=1"></script>
+
+
+    <script>
+
+        "use strict";
+
+
+        const results =
+            document.getElementById("results");
+
+        const transcript =
+            document.getElementById("transcript");
+
+        const summary =
+            document.getElementById("summary");
+
+        const startBtn =
+            document.getElementById("startBtn");
+
+        const stopBtn =
+            document.getElementById("stopBtn");
+
+
+        let passed = 0;
+        let failed = 0;
+
+
+        function test(name, condition) {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "test";
+
+
+            if (condition) {
+
+                passed++;
+
+                div.classList.add("pass");
+
+                div.textContent =
+                    "PASS — " + name;
+
+            } else {
+
+                failed++;
+
+                div.classList.add("fail");
+
+                div.textContent =
+                    "FAIL — " + name;
+
+            }
+
+
+            results.appendChild(div);
+
+        }
+
+
+        /*
+         * TEST 1
+         */
+
+        test(
+            "Voice Input module loaded",
+            Boolean(
+                window.FlexAIVoiceInput
+            )
+        );
+
+
+        /*
+         * TEST 2
+         */
+
+        test(
+            "Voice Input states available",
+            Boolean(
+                window.FlexAIVoiceInput?.STATES
+            )
+        );
+
+
+        /*
+         * TEST 3
+         */
+
+        test(
+            "Language configuration available",
+            typeof window.FlexAIVoiceInput?.setLanguage ===
+                "function"
+        );
+
+
+        /*
+         * TEST 4
+         */
+
+        test(
+            "Start function available",
+            typeof window.FlexAIVoiceInput?.start ===
+                "function"
+        );
+
+
+        /*
+         * TEST 5
+         */
+
+        test(
+            "Stop function available",
+            typeof window.FlexAIVoiceInput?.stop ===
+                "function"
+        );
+
+
+        /*
+         * TEST 6
+         */
+
+        test(
+            "Abort function available",
+            typeof window.FlexAIVoiceInput?.abort ===
+                "function"
+        );
+
+
+        /*
+         * TEST 7
+         */
+
+        test(
+            "Reset function available",
+            typeof window.FlexAIVoiceInput?.reset ===
+                "function"
+        );
+
+
+        /*
+         * TEST 8
+         */
+
+        test(
+            "Initial state is IDLE",
+            window.FlexAIVoiceInput?.getState() ===
+                window.FlexAIVoiceInput?.STATES.IDLE
+        );
+
+
+        /*
+         * TEST 9
+         */
+
+        test(
+            "Default language is en-IN",
+            window.FlexAIVoiceInput?.getLanguage() ===
+                "en-IN"
+        );
+
+
+        /*
+         * TEST 10
+         */
+
+        test(
+            "Browser speech recognition support detected",
+            window.FlexAIVoiceInput?.isSupported() === true
+        );
+
+
+        /*
+         * LIVE VOICE TEST
+         */
+
+        startBtn.addEventListener(
+            "click",
+            function () {
+
+                const result =
+                    window.FlexAIVoiceInput.start({
+
+                        language: "en-IN",
+
+                        continuous: false,
+
+                        interimResults: true,
+
+                        onStart: function () {
+
+                            transcript.textContent =
+                                "🎙️ Listening...";
+
+                        },
+
+                        onInterim: function (text) {
+
+                            transcript.textContent =
+                                "Listening: " + text;
+
+                        },
+
+                        onResult: function (text) {
+
+                            transcript.textContent =
+                                "✅ Final: " + text;
+
+                        },
+
+                        onError: function (error) {
+
+                            transcript.textContent =
+                                "❌ Voice error: " +
+                                error;
+
+                        },
+
+                        onEnd: function () {
+
+                            if (
+                                transcript.textContent ===
+                                "🎙️ Listening..."
+                            ) {
+
+                                transcript.textContent =
+                                    "Listening ended.";
+
+                            }
+
+                        }
+
+                    });
+
+
+                if (!result.success) {
+
+                    transcript.textContent =
+                        "❌ " +
+                        result.reason;
+
+                }
+
+            }
+        );
+
+
+        stopBtn.addEventListener(
+            "click",
+            function () {
+
+                window.FlexAIVoiceInput.stop();
+
+            }
+        );
+
+
+        summary.textContent =
+            passed + "/10 PASS";
+
+        summary.className =
+            failed === 0
+                ? "pass"
+                : "fail";
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8"><title>FLEX Safety Test</title></head>
+<body style="background:#100b18;color:white;font-family:Arial;padding:20px">
+<h2>FLEX Approval Safety Test</h2>
+<button id="test">Test Unauthorized Approval</button>
+<pre id="output"></pre>
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script>
+document.getElementById("test").onclick = () => {
+  const result = FlexAISelfExpandingCore.approveExpansion({
+    approved: true,
+    dryRun: false
+  });
+  document.getElementById("output").textContent =
+    JSON.stringify(result, null, 2);
+};
+</script>
+</body>
+</html>

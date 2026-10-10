@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Native Wake Robot Bridge Test</title>
+</head>
+
+<body>
+
+<h2>FLEX AI — Layer 4 Test</h2>
+<pre id="output">Running tests...</pre>
+
+<script src="js/flex-ai/ai-robot-integration.js"></script>
+<script src="js/flex-ai/ai-voice-integration.js"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js"></script>
+<script src="js/flex-ai/ai-native-wake-bridge.js"></script>
+<script src="js/flex-ai/ai-native-wake-robot-bridge.js"></script>
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+
+let passed = 0;
+let total = 0;
+
+function test(name, condition) {
+
+    total++;
+
+    if (condition) {
+        passed++;
+        output.textContent += "\n✅ " + name;
+    } else {
+        output.textContent += "\n❌ " + name;
+    }
+}
+
+output.textContent =
+    "FLEX AI Layer 4 — Native Wake Robot Bridge\n";
+
+test(
+    "Native Wake Bridge loaded",
+    !!window.FlexAINativeWakeBridge
+);
+
+test(
+    "Robot Voice Bridge loaded",
+    !!window.FlexAIRobotVoiceBridge
+);
+
+test(
+    "Native Wake Robot Bridge loaded",
+    !!window.FlexAINativeWakeRobotBridge
+);
+
+test(
+    "Initialize function available",
+    typeof window.FlexAINativeWakeRobotBridge?.initialize === "function"
+);
+
+test(
+    "Native wake handler available",
+    typeof window.FlexAINativeWakeRobotBridge?.handleNativeWake === "function"
+);
+
+test(
+    "Simulation function available",
+    typeof window.FlexAINativeWakeRobotBridge?.simulateNativeWake === "function"
+);
+
+test(
+    "Reset function available",
+    typeof window.FlexAINativeWakeRobotBridge?.reset === "function"
+);
+
+const initialized =
+    window.FlexAINativeWakeRobotBridge?.initialize();
+
+test(
+    "Initialize successful",
+    initialized?.success === true
+);
+
+test(
+    "Bridge ready",
+    window.FlexAINativeWakeRobotBridge?.isReady() === true
+);
+
+output.textContent +=
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>FLEX AI Voice Integration Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+        }
+
+        .result {
+            margin: 12px 0;
+            padding: 16px;
+            border-radius: 12px;
+            background: #171717;
+        }
+
+        .pass {
+            border-left: 4px solid #35d07f;
+        }
+
+        .fail {
+            border-left: 4px solid #ff4d4d;
+        }
+
+        .value {
+            margin-top: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FLEX AI Voice Integration Test</h1>
+
+<div id="results"></div>
+
+<script src="js/flex-ai/ai-intents.js?v=1"></script>
+<script src="js/flex-ai/ai-context.js?v=1"></script>
+<script src="js/flex-ai/ai-actions.js?v=1"></script>
+<script src="js/flex-ai/ai-context-intelligence.js?v=1"></script>
+<script src="js/flex-ai/ai-understanding.js?v=1"></script>
+<script src="js/flex-ai/ai-core.js?v=1"></script>
+
+<script src="js/flex-ai/ai-learning.js?v=1"></script>
+<script src="js/flex-ai/ai-learning-integration.js?v=1"></script>
+
+<script src="js/flex-ai/ai-voice-input.js?v=1"></script>
+<script src="js/flex-ai/ai-voice-output.js?v=1"></script>
+<script src="js/flex-ai/ai-voice-integration.js?v=1"></script>
+
+<script>
+"use strict";
+
+const results =
+    document.getElementById("results");
+
+function test(name, value) {
+
+    const pass = Boolean(value);
+
+    const div =
+        document.createElement("div");
+
+    div.className =
+        `result ${pass ? "pass" : "fail"}`;
+
+    div.innerHTML = `
+        <div>
+            ${pass ? "✅" : "❌"} ${name}
+        </div>
+
+        <div class="value">
+            ${String(value)}
+        </div>
+    `;
+
+    results.appendChild(div);
+}
+
+test(
+    "Voice Input loaded",
+    Boolean(window.FlexAIVoiceInput)
+);
+
+test(
+    "Voice Output loaded",
+    Boolean(window.FlexAIVoiceOutput)
+);
+
+test(
+    "AI Core loaded",
+    Boolean(window.FlexAICore)
+);
+
+test(
+    "Learning Integration loaded",
+    Boolean(window.FlexAILearningIntegration)
+);
+
+test(
+    "Voice Integration loaded",
+    Boolean(window.FlexAIVoiceIntegration)
+);
+
+test(
+    "Voice Integration initialize",
+    window.FlexAIVoiceIntegration
+        ? window.FlexAIVoiceIntegration.initialize().success === true
+        : false
+);
+
+test(
+    "Voice Integration ready",
+    window.FlexAIVoiceIntegration
+        ? window.FlexAIVoiceIntegration.isReady()
+        : false
+);
+
+test(
+    "Process Command available",
+    typeof window.FlexAIVoiceIntegration?.processCommand
+        === "function"
+);
+
+test(
+    "Handle Voice Result available",
+    typeof window.FlexAIVoiceIntegration?.handleVoiceResult
+        === "function"
+);
+
+test(
+    "Reset available",
+    typeof window.FlexAIVoiceIntegration?.reset
+        === "function"
+);
+
+</script>
+
+</body>
+</html>

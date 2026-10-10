@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Core Safety Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 16px;
+            background: #171717;
+            border-radius: 12px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Core + Safety Test</h1>
+
+    <div id="result">Running tests...</div>
+
+    <script src="js/flex-ai/ai-intents.js?v=1"></script>
+    <script src="js/flex-ai/ai-context.js?v=1"></script>
+    <script src="js/flex-ai/ai-actions.js?v=1"></script>
+    <script src="js/flex-ai/ai-context-intelligence.js?v=1"></script>
+    <script src="js/flex-ai/ai-understanding.js?v=1"></script>
+    <script src="js/flex-ai/ai-safety.js?v=1"></script>
+    <script src="js/flex-ai/ai-core.js?v=1"></script>
+
+    <script>
+        "use strict";
+
+        const resultBox =
+            document.getElementById("result");
+
+        const tests = [];
+
+        function test(name, condition) {
+
+            tests.push({
+                name,
+                pass: Boolean(condition)
+            });
+
+        }
+
+        const core =
+            window.FlexAICore;
+
+        const safety =
+            window.FlexAISafety;
+
+        test(
+            "AI Core loaded",
+            Boolean(core)
+        );
+
+        test(
+            "Safety loaded",
+            Boolean(safety)
+        );
+
+        const searchResult =
+            core.execute(
+                "Mujhe search pe le jao"
+            );
+
+        test(
+            "Safe command checked",
+            searchResult.safetyChecked === true
+        );
+
+        test(
+            "Safe command allowed",
+            searchResult.safetyResult?.decision === "ALLOW"
+        );
+
+        test(
+            "Safe action executed",
+            searchResult.actionExecuted === true
+        );
+
+        const postResult =
+            core.execute(
+                "Create post"
+            );
+
+        test(
+            "Create post checked",
+            postResult.safetyChecked === true
+        );
+
+        test(
+            "Create post requires confirmation",
+            postResult.confirmationRequired === true
+        );
+
+        test(
+            "Create post NOT executed",
+            postResult.actionExecuted === false
+        );
+
+        const unknownResult =
+            core.execute(
+                "xyz unknown command"
+            );
+
+        test(
+            "Unknown command not executed",
+            unknownResult.actionExecuted === false
+        );
+
+        const passed =
+            tests.filter(
+                item => item.pass
+            ).length;
+
+        const total =
+            tests.length;
+
+        resultBox.textContent =
+            tests
+                .map(
+                    item =>
+                        (item.pass ? "✅ " : "❌ ") +
+                        item.name
+                )
+                .join("\n") +
+                "\n\n" +
+                `RESULT: ${passed}/${total} PASS`;
+    </script>
+
+</body>
+</html>

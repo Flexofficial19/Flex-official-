@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI — Wake Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #0d0d0d;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+            font-size: 30px;
+        }
+
+        button {
+            padding: 14px 20px;
+            margin: 8px 5px 20px 0;
+            border: 0;
+            border-radius: 10px;
+            background: #7b61ff;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #171717;
+            color: #fff;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .test {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: #171717;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5555;
+        }
+
+        #output {
+            margin-top: 15px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #171717;
+            min-height: 45px;
+        }
+
+        #summary {
+            margin-top: 25px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Wake System Test</h1>
+
+    <div id="results"></div>
+
+    <input
+        id="commandInput"
+        type="text"
+        placeholder="Type: Hey FLEX"
+    >
+
+    <button id="detectBtn">
+        🔎 Detect Wake
+    </button>
+
+    <button id="startBtn">
+        ▶ Start
+    </button>
+
+    <button id="stopBtn">
+        ⏹ Stop
+    </button>
+
+    <div id="output">
+        Wake result will appear here...
+    </div>
+
+    <div id="summary">
+        Testing...
+    </div>
+
+
+    <!-- FLEX AI WAKE SYSTEM -->
+
+    <script src="js/flex-ai/ai-wake.js?v=1"></script>
+
+
+    <script>
+
+        "use strict";
+
+
+        const results =
+            document.getElementById("results");
+
+        const commandInput =
+            document.getElementById("commandInput");
+
+        const detectBtn =
+            document.getElementById("detectBtn");
+
+        const startBtn =
+            document.getElementById("startBtn");
+
+        const stopBtn =
+            document.getElementById("stopBtn");
+
+        const output =
+            document.getElementById("output");
+
+        const summary =
+            document.getElementById("summary");
+
+
+        let passed = 0;
+        let failed = 0;
+
+
+        function test(name, condition) {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "test";
+
+
+            if (condition) {
+
+                passed++;
+
+                div.classList.add("pass");
+
+                div.textContent =
+                    "PASS — " + name;
+
+            } else {
+
+                failed++;
+
+                div.classList.add("fail");
+
+                div.textContent =
+                    "FAIL — " + name;
+
+            }
+
+
+            results.appendChild(div);
+
+        }
+
+
+        /*
+         * TEST 1
+         */
+
+        test(
+            "Wake module loaded",
+            Boolean(
+                window.FlexAIWake
+            )
+        );
+
+
+        /*
+         * TEST 2
+         */
+
+        test(
+            "Wake states available",
+            Boolean(
+                window.FlexAIWake?.STATES
+            )
+        );
+
+
+        /*
+         * TEST 3
+         */
+
+        test(
+            "Default wake phrases available",
+            Array.isArray(
+                window.FlexAIWake?.DEFAULT_WAKE_PHRASES
+            )
+        );
+
+
+        /*
+         * TEST 4
+         */
+
+        test(
+            "Hey FLEX phrase recognized",
+            window.FlexAIWake?.matchesWakePhrase(
+                "Hey FLEX"
+            ) === true
+        );
+
+
+        /*
+         * TEST 5
+         */
+
+        test(
+            "Case-insensitive wake detection",
+            window.FlexAIWake?.matchesWakePhrase(
+                "HEY flex"
+            ) === true
+        );
+
+
+        /*
+         * TEST 6
+         */
+
+        test(
+            "Wake phrase inside sentence detected",
+            window.FlexAIWake?.matchesWakePhrase(
+                "Hey FLEX mujhe search pe le jao"
+            ) === true
+        );
+
+
+        /*
+         * TEST 7
+         */
+
+        const wakeResult =
+            window.FlexAIWake?.detect(
+                "Hey FLEX"
+            );
+
+
+        test(
+            "Detect returns wake detected",
+            wakeResult?.success === true &&
+            wakeResult?.detected === true &&
+            wakeResult?.state ===
+                window.FlexAIWake.STATES.WAKE_DETECTED
+        );
+
+
+        /*
+         * Reset before start test.
+         */
+
+        window.FlexAIWake.reset();
+
+
+        /*
+         * TEST 8
+         */
+
+        const startResult =
+            window.FlexAIWake.start();
+
+
+        test(
+            "Wake listening starts",
+            startResult.success === true &&
+            startResult.started === true &&
+            window.FlexAIWake.isListening() === true
+        );
+
+
+        /*
+         * TEST 9
+         */
+
+        const stopResult =
+            window.FlexAIWake.stop();
+
+
+        test(
+            "Wake listening stops",
+            stopResult.success === true &&
+            stopResult.stopped === true &&
+            window.FlexAIWake.getState() ===
+                window.FlexAIWake.STATES.IDLE
+        );
+
+
+        /*
+         * TEST 10
+         */
+
+        const customResult =
+            window.FlexAIWake.setWakePhrases([
+                "hey flex",
+                "hello flex"
+            ]);
+
+
+        test(
+            "Custom wake phrases can be configured",
+            customResult.success === true &&
+            customResult.wakePhrases.includes(
+                "hey flex"
+            ) &&
+            customResult.wakePhrases.includes(
+                "hello flex"
+            )
+        );
+
+
+        /*
+         * LIVE DETECTION
+         */
+
+        detectBtn.addEventListener(
+            "click",
+            function () {
+
+                const text =
+                    commandInput.value;
+
+
+                const result =
+                    window.FlexAIWake.detect(
+                        text
+                    );
+
+
+                if (result.detected) {
+
+                    output.textContent =
+                        "⚡ WAKE DETECTED — " +
+                        result.text;
+
+                } else {
+
+                    output.textContent =
+                        "❌ Wake phrase not detected";
+
+                }
+
+            }
+        );
+
+
+        startBtn.addEventListener(
+            "click",
+            function () {
+
+                const result =
+                    window.FlexAIWake.start({
+
+                        onStart: function () {
+
+                            output.textContent =
+                                "👂 FLEX is listening for wake word...";
+
+                        },
+
+                        onWake: function (text) {
+
+                            output.textContent =
+                                "⚡ WAKE DETECTED — " +
+                                text;
+
+                        }
+
+                    });
+
+
+                if (!result.success) {
+
+                    output.textContent =
+                        "❌ " +
+                        result.reason;
+
+                }
+
+            }
+        );
+
+
+        stopBtn.addEventListener(
+            "click",
+            function () {
+
+                window.FlexAIWake.stop();
+
+                output.textContent =
+                    "⏹ Wake listening stopped.";
+
+            }
+        );
+
+
+        summary.textContent =
+            passed + "/10 PASS";
+
+
+        summary.className =
+            failed === 0
+                ? "pass"
+                : "fail";
+
+    </script>
+
+</body>
+</html>

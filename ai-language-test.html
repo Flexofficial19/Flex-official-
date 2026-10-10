@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FLEX AI Language Test</title>
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    background:#08050d;
+    color:#fff;
+    font-family:Arial,sans-serif;
+}
+h1{color:#b86cff}
+button{
+    width:100%;
+    padding:14px;
+    margin:6px 0;
+    border:0;
+    border-radius:12px;
+    background:#7c3aed;
+    color:#fff;
+    font-size:15px;
+}
+#result{
+    margin-top:18px;
+    padding:15px;
+    border-radius:12px;
+    background:#15101d;
+    white-space:pre-wrap;
+    line-height:1.5;
+}
+.pass{color:#7cffb2}
+.fail{color:#ff6b8a}
+</style>
+</head>
+
+<body>
+
+<h1>FLEX AI</h1>
+<p>Multilingual Foundation Test</p>
+
+<button id="run">RUN ALL TESTS</button>
+
+<div id="result">Waiting...</div>
+
+<script src="js/flex-ai/ai-language.js"></script>
+
+<script>
+"use strict";
+
+(function(){
+
+const output=document.getElementById("result");
+
+function line(text,cls=""){
+    output.innerHTML+=
+        '<div class="'+cls+'">'+text+"</div>";
+}
+
+function pass(text){
+    line("✅ "+text,"pass");
+}
+
+function fail(text){
+    line("❌ "+text,"fail");
+}
+
+function check(name,text,expected){
+
+    const result=window.FlexAILanguage.detect(text);
+
+    if(result.language===expected){
+        pass(name+" → "+result.language);
+        return true;
+    }
+
+    fail(
+        name+
+        " → expected "+expected+
+        ", got "+result.language
+    );
+
+    return false;
+}
+
+function runTests(){
+
+    output.innerHTML="";
+
+    let passed=0;
+    const total=9;
+
+    if(window.FlexAILanguage){
+        pass("FlexAILanguage loaded");
+        passed++;
+    }else{
+        fail("FlexAILanguage not loaded");
+        return;
+    }
+
+    if(check(
+        "English",
+        "open my profile",
+        "en"
+    )) passed++;
+
+    if(check(
+        "Hinglish",
+        "bhai mujhe profile kholo",
+        "hinglish"
+    )) passed++;
+
+    if(check(
+        "Hindi",
+        "मुझे मेरी प्रोफाइल दिखाओ",
+        "hi"
+    )) passed++;
+
+    if(check(
+        "Marathi",
+        "मला माझी प्रोफाइल दाखवा",
+        "mr"
+    )) passed++;
+
+    const mixed=
+        window.FlexAILanguage.detect(
+            "bhai mujhe search pe le jao"
+        );
+
+    if(mixed.script==="latin"){
+        pass("Latin script detection");
+        passed++;
+    }else{
+        fail("Latin script detection");
+    }
+
+    const devanagari=
+        window.FlexAILanguage.detect(
+            "मला प्रोफाइल दाखवा"
+        );
+
+    if(devanagari.script==="devanagari"){
+        pass("Devanagari script detection");
+        passed++;
+    }else{
+        fail("Devanagari script detection");
+    }
+
+    const normalized=
+        window.FlexAILanguage.normalize(
+            "  bhai   mujhe   profile   kholo  "
+        );
+
+    if(normalized==="bhai mujhe profile kholo"){
+        pass("Text normalization");
+        passed++;
+    }else{
+        fail("Text normalization");
+    }
+
+    const empty=
+        window.FlexAILanguage.detect("");
+
+    if(empty.language==="unknown"){
+        pass("Empty input handling");
+        passed++;
+    }else{
+        fail("Empty input handling");
+    }
+
+    line("");
+    line("========== FINAL RESULT ==========");
+
+    if(passed===total){
+        pass(passed+"/"+total+" TESTS PASSED");
+        pass("Multilingual foundation is ready");
+    }else{
+        fail(passed+"/"+total+" TESTS PASSED");
+        fail((total-passed)+" test(s) need investigation");
+    }
+}
+
+document
+    .getElementById("run")
+    .addEventListener("click",runTests);
+
+})();
+</script>
+
+</body>
+</html>

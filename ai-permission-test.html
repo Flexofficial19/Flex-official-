@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Permission Test</title>
+</head>
+
+<body style="background:#0d0d0d;color:white;padding:24px;font-family:Arial">
+
+<h1 style="color:#7b61ff">FLEX AI — Permission Test</h1>
+
+<pre id="result">Running...</pre>
+
+<script src="js/flex-ai/ai-permission.js?v=1"></script>
+
+<script>
+"use strict";
+
+const tests = [];
+
+function test(name, condition) {
+    tests.push({
+        name,
+        pass: Boolean(condition)
+    });
+}
+
+const permission = window.FlexAIPermission;
+
+test(
+    "Permission module loaded",
+    Boolean(permission)
+);
+
+const request =
+    permission.request("CREATE_POST");
+
+test(
+    "Permission request created",
+    request.success === true &&
+    request.result === "PENDING"
+);
+
+test(
+    "Permission is pending",
+    permission.isPending() === true
+);
+
+test(
+    "Pending intent is CREATE_POST",
+    permission.getPendingIntent() === "CREATE_POST"
+);
+
+const allow =
+    permission.allow();
+
+test(
+    "Allow works",
+    allow.success === true &&
+    allow.result === "ALLOW" &&
+    allow.intent === "CREATE_POST"
+);
+
+test(
+    "Permission cleared after allow",
+    permission.isPending() === false
+);
+
+permission.request("CREATE_STORY");
+
+const cancel =
+    permission.cancel();
+
+test(
+    "Cancel works",
+    cancel.success === true &&
+    cancel.result === "CANCEL" &&
+    cancel.intent === "CREATE_STORY"
+);
+
+test(
+    "Permission cleared after cancel",
+    permission.isPending() === false
+);
+
+const invalid =
+    permission.request("");
+
+test(
+    "Invalid permission blocked",
+    invalid.success === false
+);
+
+const passed =
+    tests.filter(item => item.pass).length;
+
+const total =
+    tests.length;
+
+document.getElementById("result").textContent =
+    tests.map(item =>
+        (item.pass ? "✅ " : "❌ ") +
+        item.name
+    ).join("\n") +
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+</script>
+
+</body>
+</html>

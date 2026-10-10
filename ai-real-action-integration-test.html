@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Real Action Integration Test</title>
+</head>
+
+<body>
+
+<h2>FLEX AI — Layer 6 Test</h2>
+<pre id="output">Running tests...</pre>
+
+<script src="js/flex-ai/ai-intents.js"></script>
+<script src="js/flex-ai/ai-context.js"></script>
+<script src="js/flex-ai/ai-actions.js"></script>
+<script src="js/flex-ai/ai-context-intelligence.js"></script>
+<script src="js/flex-ai/ai-understanding.js"></script>
+<script src="js/flex-ai/ai-safety.js"></script>
+<script src="js/flex-ai/ai-permission.js"></script>
+<script src="js/flex-ai/ai-core.js"></script>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+<script src="js/flex-ai/ai-integration.js"></script>
+
+<script src="js/flex-ai/ai-voice-input.js"></script>
+<script src="js/flex-ai/ai-voice-output.js"></script>
+<script src="js/flex-ai/ai-voice-integration.js"></script>
+
+<script src="js/flex-ai/ai-robot-integration.js"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js"></script>
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+
+let passed = 0;
+let total = 0;
+
+function test(name, condition) {
+
+    total++;
+
+    if (condition) {
+        passed++;
+        output.textContent += "\n✅ " + name;
+    } else {
+        output.textContent += "\n❌ " + name;
+    }
+}
+
+output.textContent =
+    "FLEX AI Layer 6 — Real Action Integration\n";
+
+/* MODULE CHECKS */
+
+test(
+    "AI Intents loaded",
+    !!window.FlexAIIntents
+);
+
+test(
+    "AI Understanding loaded",
+    !!window.FlexAIUnderstanding
+);
+
+test(
+    "AI Actions loaded",
+    !!window.FlexAIActions
+);
+
+test(
+    "AI Safety loaded",
+    !!window.FlexAISafety
+);
+
+test(
+    "AI Permission loaded",
+    !!window.FlexAIPermission
+);
+
+test(
+    "AI Core loaded",
+    !!window.FlexAICore
+);
+
+/* ACTION ENGINE API */
+
+test(
+    "Action execute available",
+    typeof window.FlexAIActions?.execute === "function"
+);
+
+test(
+    "Action routes available",
+    !!window.FlexAIActions?.ROUTES
+);
+
+/* SAFE ACTION TEST */
+
+const actionResult =
+    window.FlexAIActions?.execute("OPEN_SEARCH");
+
+test(
+    "Action Engine accepted OPEN_SEARCH",
+    actionResult?.success === true
+);
+
+test(
+    "OPEN_SEARCH route resolved",
+    actionResult?.route === "search.html"
+);
+
+/* CORE PROCESS TEST */
+
+const coreResult =
+    window.FlexAICore?.process(
+        "mujhe search pe le jao"
+    );
+
+test(
+    "Core processed command",
+    coreResult?.success === true
+);
+
+test(
+    "Core detected OPEN_SEARCH",
+    coreResult?.intent === "OPEN_SEARCH"
+);
+
+/* SAFETY TEST */
+
+const safetyResult =
+    window.FlexAISafety?.check("OPEN_SEARCH");
+
+test(
+    "Safety allowed OPEN_SEARCH",
+    safetyResult?.decision === "ALLOW"
+);
+
+/* RESULT */
+
+output.textContent +=
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+
+</script>
+
+</body>
+</html>

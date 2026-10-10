@@ -34,11 +34,16 @@
                             <i class="fa-solid fa-plus"></i>
                                         </a>
                                                 
-                                                    
-                                                    
-                                                        <h1 class="flex-logo"> 𝓕𝓵𝓮𝔁 </h1>
+                                                    <button
+    id="flexHomeAIRobot"
+    class="flex-home-ai-robot"
+    type="button"
+    aria-label="FLEX AI"
+></button>
+                                                            
                                                         
-                                                            <a href="activity.html" class="header-btn">
+                                                        
+                                                            <a href="notifications.html" class="header-btn">
                                                                         <i class="fa-regular fa-heart"></i>
                                                                                         <span class="dot"></span>
                                                                                                         </a>
@@ -131,8 +136,9 @@
                                                                                                                                                                                                                                                     </div>
                                                                                                                                                                                                                                                     
                                                                                                                                                                                                                                                     </div>
-                                                                                                                                                                                                                                                    
-                                                                                                                                                                                                                                                    </aside>
+                                                                                                                                          
+                                                                                                                                          
+                                                                                                                                                                                                                                                     </aside>
                                                                                                                                                                                                                                                             
                                                                                                                                                                                                                                                             
                                                                                                                                                                                                                                                             <!-- ================= FEED ================= -->
@@ -536,7 +542,7 @@ Reply
 
    
 
-         <a href="messages.html">
+         <a href="message.html">
     <i class="fa-regular fa-paper-plane"></i>
 </a>
          
@@ -553,8 +559,345 @@ Reply
 
 
         
+                
 
-<script src="js/script.js"></script>
+                
+                
+                
+              <script src="js/flex-ai/ai-intents.js?v=1"></script>
+<script src="js/flex-ai/ai-brain.js?v=1"></script>
+<script src="js/flex-ai/ai-memory.js?v=1"></script>
+<script src="js/flex-ai/ai-knowledge.js?v=1"></script>
+<script src="js/flex-ai/ai-research-provider.js?v=1"></script>
+<script src="js/flex-ai/ai-research.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-learning.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-integration.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-verification.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-reasoning.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-decision.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-planner.js?v=1"></script>
+                <script src="js/flex-ai/ai-task-manager.js?v=1"></script>
+                
+                
+                
+<script src="js/flex-ai/ai-task-integration.js?v=1"></script>
+
+                
+
+                
+                
+<script src="js/flex-ai/ai-task-worker.js?v=1"></script>
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-orchestrator.js?v=1"></script>
+<script src="js/flex-ai/ai-self-improving-agent.js?v=1"></script>
+<script src="js/flex-ai/ai-self-improving-learning.js?v=1"></script>
+<script src="js/flex-ai/ai-self-patch-builder.js?v=1"></script>
+<script src="js/flex-ai/ai-self-code-generator.js?v=2"></script>
+<script src="js/flex-ai/ai-self-improvement-cycle.js?v=2"></script>
+<script src="js/flex-ai/ai-self-verification-engine.js?v=1"></script>
+<script src="js/flex-ai/ai-self-development-controller.js?v=1"></script>
+<script src="js/flex-ai/ai-self-memory-audit.js?v=1"></script>
+<div id="flex-ai-diagnostic" style="position:fixed;left:12px;right:12px;bottom:80px;z-index:99999;background:#120b20;color:#fff;border:1px solid #8b5cf6;border-radius:16px;padding:14px;font:14px monospace;box-shadow:0 0 25px #6d28d9;">
+<b>🧠 FLEX AI BRAIN STATUS</b>
+<pre id="flex-ai-diagnostic-data" style="white-space:pre-wrap;margin:8px 0 0;">Checking...</pre>
+<div id="flex-ai-test-controls" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+<button id="flex-ai-auth-test" style="position:fixed;left:12px;right:12px;bottom:62px;z-index:100000;padding:12px;border:1px solid #8b5cf6;border-radius:12px;background:#1a1028;color:#fff;font-weight:700;">TEST FIREBASE TOKEN</button>
+<button id="flex-ai-research-test" style="position:fixed;left:12px;right:12px;bottom:146px;z-index:100000;padding:12px;border:1px solid #8b5cf6;border-radius:12px;background:#1a1028;color:#fff;font-weight:700;">TEST CONTROLLED RESEARCH</button>
+<button id="flex-ai-api-test" style="position:fixed;left:12px;right:12px;bottom:104px;z-index:100000;padding:12px;border:1px solid #8b5cf6;border-radius:12px;background:#1a1028;color:#fff;font-weight:700;">TEST MEMORY + AUDIT API</button>
+<button id="flex-ai-run-test" style="position:fixed;left:12px;right:12px;bottom:20px;z-index:100000;padding:12px;border:1px solid #8b5cf6;border-radius:12px;background:#1a1028;color:#fff;font-weight:700;">RUN FLEX AI TEST</button>
+</div>
+</div>
+<script type="module">
+document.getElementById("flex-ai-research-test").onclick=async function(){
+    const box=document.getElementById("flex-ai-diagnostic-data");
+    try{
+        const { auth } = await import("./js/firebase.js");
+        const user=auth.currentUser;
+        if(!user){ box.textContent="❌ Firebase user not logged in"; return; }
+
+        const token=await user.getIdToken();
+        const response=await fetch("http://127.0.0.1:5001/api/flex-ai/research/fetch",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+token
+            },
+            body:JSON.stringify({
+                url:"https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+            })
+        });
+
+        const result=await response.json();
+        box.textContent="CONTROLLED RESEARCH TEST:\n"+JSON.stringify(result,null,2);
+    }catch(error){
+        box.textContent="❌ RESEARCH TEST ERROR: "+error.message;
+    }
+};
+</script>
+<script type="module">
+document.getElementById("flex-ai-api-test").onclick=async function(){
+    const box=document.getElementById("flex-ai-diagnostic-data");
+    try{
+        const { auth } = await import("./js/firebase.js");
+        const user=auth.currentUser;
+        if(!user){ box.textContent="❌ Firebase user not logged in"; return; }
+        const token=await user.getIdToken();
+        const stamp=Date.now();
+        const headers={"Content-Type":"application/json","Authorization":"Bearer "+token};
+        const memoryId="api_test_memory_"+stamp;
+        const auditId="api_test_audit_"+stamp;
+
+        const memory=await fetch("http://127.0.0.1:5001/api/flex-ai/memory",{
+            method:"POST",headers,
+            body:JSON.stringify({
+                memoryId,
+                type:"integration-test",
+                content:{message:"FLEX AI Memory API test",passed:true},
+                metadata:{source:"real-firebase-auth-test"}
+            })
+        }).then(r=>r.json());
+
+        const audit=await fetch("http://127.0.0.1:5001/api/flex-ai/audit",{
+            method:"POST",headers,
+            body:JSON.stringify({
+                auditId,
+                event:"memory-audit-api-test",
+                details:{memoryId,passed:true}
+            })
+        }).then(r=>r.json());
+
+        box.textContent=JSON.stringify({
+            memorySuccess:memory.success||false,
+            auditSuccess:audit.success||false,
+            memoryId,
+            auditId,
+            memory,
+            audit
+        },null,2);
+    }catch(e){
+        box.textContent="❌ API TEST ERROR: "+(e?.message||e);
+        console.error("[FLEX MEMORY AUDIT API TEST]",e);
+    }
+};
+</script>
+<script type="module">
+document.getElementById("flex-ai-auth-test").onclick=async function(){
+    const box=document.getElementById("flex-ai-diagnostic-data");
+    try{
+        const { auth } = await import("./js/firebase.js");
+        const user=auth.currentUser;
+        if(!user){
+            box.textContent="❌ No Firebase user is currently logged in.";
+            return;
+        }
+        const token=await user.getIdToken();
+        box.textContent=JSON.stringify({
+            success:true,
+            uid:user.uid,
+            email:user.email || null,
+            tokenReceived:!!token,
+            tokenLength:token ? token.length : 0
+        },null,2);
+    }catch(e){
+        box.textContent="❌ AUTH TEST ERROR: "+(e?.message||e);
+        console.error("[FLEX AUTH TEST]",e);
+    }
+};
+</script>
+<script>
+document.getElementById("flex-ai-run-test").onclick=async function(){
+    const box=document.getElementById("flex-ai-diagnostic-data");
+    try{
+        if(!window.FlexAISelfImprovementCycle){
+            throw new Error("Self-Improvement Cycle not available.");
+        }
+
+        const cycle=window.FlexAISelfImprovementCycle;
+        const status=cycle.getStatus();
+
+        if(status.running){
+            box.textContent=JSON.stringify({
+                success:true,
+                status:"cycle_already_running",
+                message:"FLEX AI Self-Improvement Cycle is already running.",
+                cycleId:status.cycleId,
+                currentStatus:status
+            },null,2);
+            window.__FLEX_AI_RUN_TEST__=status;
+            return;
+        }
+
+        box.textContent="Running FLEX AI Self-Improvement Cycle...";
+        const result=await cycle.run("FLEX AI autonomous self-improvement");
+        box.textContent=JSON.stringify(result,null,2);
+        window.__FLEX_AI_RUN_TEST__=result;
+    }catch(e){
+        box.textContent="❌ SELF-IMPROVEMENT RUN ERROR: "+(e?.message||e);
+        console.error("[FLEX AI SELF-IMPROVEMENT TEST]",e);
+    }
+};
+</script>
+<script>
+setTimeout(function () {
+    const box=document.getElementById("flex-ai-diagnostic-data");
+    try {
+        const s=window.FlexAIBrainOrchestrator?.getState?.();
+        if(!s){box.textContent="❌ Brain Orchestrator not available";return;}
+        const m=s.modules||{};
+        box.textContent=
+            "Brain: "+(s.initialized?"✅ Initialized":"❌ Not initialized")+"\n"+
+            "Integration: "+(m.integration?.available?"✅":"❌")+"\n"+
+            "Reasoning: "+(m.reasoning?.available?"✅":"❌")+"\n"+
+            "Decision: "+(m.decision?.available?"✅":"❌")+"\n"+
+            "Planner: "+(m.planner?.available?"✅":"❌")+"\n"+
+            "Verification: "+(m.verification?.available?"✅":"❌")+"\n"+
+            "Learning: "+(m.learning?.available?"✅":"❌")+"\n"+
+            "Memory: "+(m.memory?.available?"✅":"❌")+"\n"+
+            "Knowledge: "+(m.knowledge?.available?"✅":"❌")+"\n"+
+            "Research: "+(m.research?.available?"✅":"❌")+"\n"+
+            "Self-Expanding: "+(m.selfExpanding?.available?"✅":"❌");
+    } catch(e) {
+        box.textContent="❌ ERROR: "+e.message;
+    }
+},3000);
+</script>\n<script>
+setTimeout(function () {
+    try {
+        const s = window.FlexAIBrainOrchestrator?.getState?.();
+        console.log("[FLEX AI DIAGNOSTIC]", s);
+        window.__FLEX_AI_DIAGNOSTIC__ = s;
+    } catch (e) {
+        console.error("[FLEX AI DIAGNOSTIC ERROR]", e);
+    }
+}, 3000);
+</script>
+<script src="js/flex-ai/ai-coding-bridge.js?v=1"></script>
+<script src="js/flex-ai/ai-approval-manager.js?v=1"></script>
+<script src="js/flex-ai/ai-task-coding-executor.js?v=1"></script>
+<script src="js/flex-ai/ai-task-pipeline.js?v=1"></script>
+
+
+
+
+<script src="js/flex-ai/ai-context.js?v=1"></script>
+<script src="js/flex-ai/ai-actions.js?v=1"></script>
+<script>
+    if (window.FlexAITaskManager) {
+        window.FlexAITaskManager.initialize();
+    }
+
+    if (window.FlexAITaskIntegration) {
+        window.FlexAITaskIntegration.initialize();
+    }
+
+    if (window.FlexAIBrainOrchestrator) {
+        window.FlexAIBrainOrchestrator.initialize();
+    }
+</script>
+
+
+                
+                <!-- FLEX AI INITIALIZATION -->
+                
+                
+                
+                
+                
+                
+                
+<script src="js/flex-ai/ai-context-intelligence.js?v=1"></script>
+<script src="js/flex-ai/ai-understanding.js?v=1"></script>
+<script src="js/flex-ai/ai-core.js?v=1"></script>
+<script src="js/flex-ai/ai-multistep.js?v=1"></script>
+<script src="js/flex-ai/ai-multistep-executor.js?v=1"></script>
+<script src="js/flex-ai/ai-multistep-session.js?v=1"></script>
+<script src="js/flex-ai/ai-multistep-controller.js?v=1"></script>
+<script src="js/flex-ai/ai-multistep-navigation.js?v=1"></script>
+                <script>
+    window.FlexAIMultiStepNavigation.initialize();
+</script>
+
+                
+                
+                <!-- ================= FLEX AI PRODUCTION ================= -->
+
+<script src="js/flex-ai/ai-voice-input.js?v=1"></script>
+<script src="js/flex-ai/ai-wake.js?v=1"></script>
+<script src="js/flex-ai/ai-voice-output.js?v=1"></script>
+<script src="js/flex-ai/ai-robot.js?v=1"></script>
+<script src="js/flex-ai/ai-robot-integration.js?v=1"></script>
+                
+                <script src="js/flex-ai/ai-voice-integration.js?v=1"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js?v=1"></script>
+<script src="js/flex-ai/ai-native-wake-bridge.js?v=1"></script>
+<script src="js/flex-ai/ai-native-wake-robot-bridge.js?v=1"></script>
+                
+                
+                
+         <script>
+    if (window.FlexAINativeWakeBridge) {
+        window.FlexAINativeWakeBridge.initialize();
+    }
+
+    if (window.FlexAINativeWakeRobotBridge) {
+        window.FlexAINativeWakeRobotBridge.initialize();
+    }
+</script>       
+                
+                
+                
+                
+<script>
+    if (window.FlexAIRobotIntegration) {
+        window.FlexAIRobotIntegration.start();
+    }
+</script>
+
+<!-- ================= END FLEX AI PRODUCTION ================= -->
+
+                
+                
+                
+                <script type="module" src="js/home_new.js"></script>
+
+
+
+<script>
+window.addEventListener("load", () => {
+  if (window.FlexAISelfImprovingAgent) {
+    window.FlexAISelfImprovingAgent.initialize();
+    window.FlexAISelfImprovingAgent.runSelfAssessment();
+    console.log("[FLEX] Self-Improving Agent assessment:", window.FlexAISelfImprovingAgent.getStatus());
+  }
+});
+</script>
+
+<style id="flex-ai-diagnostic-layout-fix">
+#flex-ai-diagnostic{
+  position:fixed !important;
+  left:12px !important;
+  right:12px !important;
+  bottom:80px !important;
+  max-height:calc(100vh - 120px) !important;
+  overflow:auto !important;
+  z-index:99999 !important;
+}
+#flex-ai-diagnostic-data{
+  max-height:300px !important;
+  overflow:auto !important;
+  white-space:pre-wrap !important;
+  box-sizing:border-box !important;
+}
+#flex-ai-test-controls button{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  width:100% !important;
+  z-index:100000 !important;
+}
+</style>
 
 </body>
-</html>
+</html>                                                                                                   

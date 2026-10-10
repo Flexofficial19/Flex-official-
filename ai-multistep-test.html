@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI — Multi-Step Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 24px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            text-align: center;
+            color: #7b61ff;
+        }
+
+        .subtitle {
+            margin: 0 0 24px;
+            text-align: center;
+            color: #aaaaaa;
+        }
+
+        .summary {
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            background: #121212;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .test-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .test {
+            padding: 18px;
+            border: 1px solid #292929;
+            border-radius: 14px;
+            background: #121212;
+        }
+
+        .test.pass {
+            border-color: #2e7d32;
+        }
+
+        .test.fail {
+            border-color: #c62828;
+        }
+
+        .test-title {
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .command {
+            margin-bottom: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #1b1b1b;
+            color: #dddddd;
+            word-break: break-word;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .pass .status {
+            color: #66bb6a;
+        }
+
+        .fail .status {
+            color: #ef5350;
+        }
+
+        .details {
+            margin-top: 10px;
+            color: #aaaaaa;
+            font-size: 14px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 20px 0;
+            padding: 14px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: #7b61ff;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 14px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .summary {
+                font-size: 19px;
+            }
+
+            .test {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>FLEX AI</h1>
+
+        <p class="subtitle">
+            Multi-Step Command Test
+        </p>
+
+        <div
+            id="summary"
+            class="summary"
+        >
+            Running tests...
+        </div>
+
+        <button
+            id="runTests"
+            type="button"
+        >
+            Run Tests Again
+        </button>
+
+        <section
+            id="testList"
+            class="test-list"
+        ></section>
+
+    </main>
+
+    <!-- FLEX AI Core Dependencies -->
+    <script src="js/flex-ai/ai-intents.js?v=4"></script>
+    <script src="js/flex-ai/ai-context.js?v=4"></script>
+    <script src="js/flex-ai/ai-actions.js?v=4"></script>
+    <script src="js/flex-ai/ai-core.js?v=4"></script>
+    <script src="js/flex-ai/ai-context-intelligence.js?v=2"></script>
+    <script src="js/flex-ai/ai-understanding.js?v=3"></script>
+
+    <!-- Multi-Step System -->
+    <script src="js/flex-ai/ai-multistep.js?v=1"></script>
+    <script src="js/flex-ai/ai-multistep-test.js?v=1"></script>
+
+    <script>
+        "use strict";
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function renderTests() {
+
+            const summary =
+                document.getElementById("summary");
+
+            const testList =
+                document.getElementById("testList");
+
+            if (!window.FlexAIMultiStepTest) {
+
+                summary.textContent =
+                    "❌ Multi-Step Test System not loaded.";
+
+                testList.innerHTML = "";
+
+                return;
+            }
+
+            const results =
+                window.FlexAIMultiStepTest
+                    .runTests();
+
+            const passed =
+                results.filter(
+                    result => result.pass
+                ).length;
+
+            const total =
+                results.length;
+
+            summary.textContent =
+                `${passed}/${total} PASS`;
+
+            testList.innerHTML =
+                results.map(result => {
+
+                    const intents =
+                        result.plan &&
+                        Array.isArray(result.plan.steps)
+                            ? result.plan.steps.map(
+                                step => step.intent
+                            ).join(" → ")
+                            : "N/A";
+
+                    const stepCount =
+                        result.plan &&
+                        typeof result.plan.stepCount === "number"
+                            ? result.plan.stepCount
+                            : 0;
+
+                    return `
+                        <article
+                            class="test ${result.pass ? "pass" : "fail"}"
+                        >
+                            <div class="test-title">
+                                ${result.pass ? "✅" : "❌"}
+                                ${escapeHTML(result.name)}
+                            </div>
+
+                            <div class="command">
+                                ${escapeHTML(
+                                    result.command || ""
+                                )}
+                            </div>
+
+                            <div class="status">
+                                ${result.pass
+                                    ? "PASS"
+                                    : "FAIL"}
+                            </div>
+
+                            <div class="details">
+                                Steps:
+                                ${stepCount}
+                                <br>
+                                Intents:
+                                ${escapeHTML(intents)}
+                                ${
+                                    result.error
+                                        ? `<br>Error: ${escapeHTML(
+                                            result.error
+                                        )}`
+                                        : ""
+                                }
+                            </div>
+                        </article>
+                    `;
+
+                }).join("");
+        }
+
+        document
+            .getElementById("runTests")
+            .addEventListener(
+                "click",
+                renderTests
+            );
+
+        window.addEventListener(
+            "load",
+            renderTests
+        );
+    </script>
+
+</body>
+</html>

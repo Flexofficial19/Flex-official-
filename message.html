@@ -1,54 +1,1171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLEX Messages</title>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <meta name="theme-color" content="#08050d">
+
+  <title>FLEX — Messages</title>
+
+  <link rel="stylesheet" href="css/message.css">
 </head>
 
 <body>
 
-    <header class="chat-header">
-            <h2>Messages</h2>
+  <div
+    class="flex-message-app"
+    id="flex-message-app"
+    data-page="messages"
+  >
 
-                <div class="chat-search">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                                <input type="text" placeholder="Search chats...">
-                                    </div>
-                                    </header>
+    <!-- Background -->
+    <div class="message-bg" aria-hidden="true">
+      <div class="message-bg-glow message-bg-glow-one"></div>
+      <div class="message-bg-glow message-bg-glow-two"></div>
+      <div class="message-bg-grid"></div>
+    </div>
 
-                                    <section class="chat-list">
 
-                                    <a href="chat.html" class="chat-item">
-                                        <img src="assets/profile.jpg" alt="">
-                                            <div>
-                                                    <h4>Ayush</h4>
-                                                            <p>Hey! Welcome to FLEX 🚀</p>
-                                                                </div>
-                                    </a>
+    <!-- Header -->
+    <header class="message-header">
 
-                                                                <a href="chat.html" class="chat-item">
-                                                                    <img src="assets/profile.jpg" alt="">
-                                                                        <div>
-                                                                                <h4>AI Assistant</h4>
-                                                                                        <p>How can I help you today?</p>
-                                                                                            </div>
-                                                                </a>
+      <div class="message-header-top">
 
-                                                                                            <a href="chat.html" class="chat-item">
-                                                                                                <img src="assets/profile.jpg" alt="">
-                                                                                                    <div>
-                                                                                                            <h4>FLEX Team</h4>
-                                                                                                                    <p>Your account is ready.</p>
-                                                                                                                        </div>
-                                                                                            </a>
+        <div class="message-brand">
+          <span class="message-brand-name">FLEX</span>
+          <span class="message-brand-title">Messages</span>
+        </div>
 
-                                                                                                                        </section>
+        <div class="message-header-actions">
 
-<script src="js/messages.js"></script>
+          <button
+            type="button"
+            class="message-icon-button"
+            id="message-search-button"
+            aria-label="Search messages"
+          >
+            <span class="message-icon message-icon-search"></span>
+          </button>
+
+          <button
+            type="button"
+            class="message-icon-button message-icon-button-primary"
+            id="new-message-button"
+            aria-label="New message"
+          >
+            <span class="message-icon message-icon-plus"></span>
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Search -->
+      <div
+        class="message-search-bar"
+        id="message-search-bar"
+        role="search"
+      >
+
+        <span
+          class="message-icon message-icon-search"
+          aria-hidden="true"
+        ></span>
+
+        <input
+          id="global-message-search"
+          class="message-search-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Search people, messages or media"
+          aria-label="Search messages"
+        >
+
+        <button
+          type="button"
+          class="message-search-clear"
+          id="clear-message-search"
+          aria-label="Clear search"
+          hidden
+        >
+          ×
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="message-main">
+
+
+      <!-- =====================================================
+           CONNECTION STRIP
+           ===================================================== -->
+
+      <section
+        class="connections-section"
+        aria-labelledby="connections-title"
+      >
+
+        <div class="section-heading">
+
+          <div>
+            <span class="section-eyebrow">Your people</span>
+
+            <h1
+              class="section-title"
+              id="connections-title"
+            >
+              Connections
+            </h1>
+          </div>
+
+          <button
+            type="button"
+            class="section-action"
+            id="view-connections-button"
+          >
+            View all
+          </button>
+
+        </div>
+
+
+        <div
+          class="connection-scroller"
+          id="connection-scroller"
+          aria-label="Your connections"
+        >
+
+          <!-- YOU -->
+          <button
+            type="button"
+            class="connection-item connection-item-self"
+            data-user-id="current-user"
+            data-user-name="You"
+            data-action="profile"
+          >
+
+            <span class="connection-avatar-wrap">
+
+              <img
+                class="connection-avatar"
+                src="assets/profile.jpg"
+                alt="Your profile"
+                loading="eager"
+              >
+
+              <span
+                class="connection-note-button"
+                data-action="add-note"
+                aria-label="Add Note"
+              >
+                +
+              </span>
+
+            </span>
+
+            <span class="connection-name">
+              You
+            </span>
+
+            <span class="connection-status">
+              Add Note
+            </span>
+
+          </button>
+
+
+          <!-- RIYA -->
+          <button
+            type="button"
+            class="connection-item"
+            data-user-id="user-001"
+            data-user-name="Riya Sharma"
+            data-action="connection"
+          >
+
+            <span class="connection-avatar-wrap">
+
+              <img
+                class="connection-avatar"
+                src="assets/profile.jpg"
+                alt="Riya Sharma"
+                loading="lazy"
+              >
+
+              <span
+                class="connection-online"
+                aria-label="Online"
+              ></span>
+
+            </span>
+
+            <span class="connection-name">
+              Riya
+            </span>
+
+            <span class="connection-status">
+              Online
+            </span>
+
+          </button>
+
+
+          <!-- ARYAN -->
+          <button
+            type="button"
+            class="connection-item"
+            data-user-id="user-002"
+            data-user-name="Aryan"
+            data-action="connection"
+          >
+
+            <span class="connection-avatar-wrap">
+
+              <img
+                class="connection-avatar"
+                src="assets/profile.jpg"
+                alt="Aryan"
+                loading="lazy"
+              >
+
+              <span
+                class="connection-online"
+                aria-label="Online"
+              ></span>
+
+            </span>
+
+            <span class="connection-name">
+              Aryan
+            </span>
+
+            <span class="connection-status connection-status-unread">
+              2 new
+            </span>
+
+          </button>
+
+
+          <!-- SNEHA -->
+          <button
+            type="button"
+            class="connection-item"
+            data-user-id="user-003"
+            data-user-name="Sneha Patel"
+            data-action="connection"
+          >
+
+            <span class="connection-avatar-wrap">
+
+              <img
+                class="connection-avatar"
+                src="assets/profile.jpg"
+                alt="Sneha Patel"
+                loading="lazy"
+              >
+
+              <span class="connection-note-indicator"></span>
+
+            </span>
+
+            <span class="connection-name">
+              Sneha
+            </span>
+
+            <span class="connection-status">
+              Note
+            </span>
+
+          </button>
+
+
+          <!-- KARAN -->
+          <button
+            type="button"
+            class="connection-item"
+            data-user-id="user-004"
+            data-user-name="Karan"
+            data-action="connection"
+          >
+
+            <span class="connection-avatar-wrap">
+
+              <img
+                class="connection-avatar"
+                src="assets/profile.jpg"
+                alt="Karan"
+                loading="lazy"
+              >
+
+            </span>
+
+            <span class="connection-name">
+              Karan
+            </span>
+
+            <span class="connection-status">
+              Active
+            </span>
+
+          </button>
+
+
+          <!-- TANYA -->
+          <button
+            type="button"
+            class="connection-item"
+            data-user-id="user-005"
+            data-user-name="Tanya"
+            data-action="connection"
+          >
+
+            <span class="connection-avatar-wrap">
+
+              <img
+                class="connection-avatar"
+                src="assets/profile.jpg"
+                alt="Tanya"
+                loading="lazy"
+              >
+
+            </span>
+
+            <span class="connection-name">
+              Tanya
+            </span>
+
+            <span class="connection-status">
+              Recently
+            </span>
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================================
+           CONVERSATIONS
+           ===================================================== -->
+
+      <section
+        class="conversation-section"
+        aria-labelledby="conversation-title"
+      >
+
+        <div class="conversation-heading">
+
+          <div>
+            <span class="section-eyebrow">
+              Stay connected
+            </span>
+
+            <h2
+              class="section-title"
+              id="conversation-title"
+            >
+              Messages
+            </h2>
+          </div>
+
+          <span
+            class="conversation-count"
+            id="conversation-count"
+          >
+            2 unread
+          </span>
+
+        </div>
+
+
+        <div
+          class="conversation-list"
+          id="conversation-list"
+        >
+
+
+          <!-- Conversation 1 -->
+          <article
+            class="conversation-card is-unread"
+            data-conversation="user-001"
+            data-user-id="user-001"
+            data-user-name="Riya Sharma"
+            tabindex="0"
+          >
+
+            <button
+              type="button"
+              class="conversation-main"
+              data-action="open-conversation"
+            >
+
+              <span class="conversation-avatar-wrap">
+
+                <img
+                  class="conversation-avatar"
+                  src="assets/profile.jpg"
+                  alt="Riya Sharma"
+                  loading="lazy"
+                >
+
+                <span
+                  class="conversation-online"
+                  aria-label="Online"
+                ></span>
+
+              </span>
+
+
+              <span class="conversation-content">
+
+                <span class="conversation-topline">
+
+                  <strong class="conversation-name">
+                    Riya Sharma
+                  </strong>
+
+                  <time
+                    class="conversation-time"
+                    datetime=""
+                  >
+                    2m
+                  </time>
+
+                </span>
+
+
+                <span class="conversation-preview-row">
+
+                  <span class="conversation-preview">
+                    Sent you a message
+                  </span>
+
+                  <span class="conversation-unread">
+                    2
+                  </span>
+
+                </span>
+
+              </span>
+
+            </button>
+
+
+            <button
+              type="button"
+              class="conversation-more"
+              data-action="conversation-menu"
+              aria-label="Conversation options"
+            >
+              •••
+            </button>
+
+          </article>
+
+
+          <!-- Conversation 2 -->
+          <article
+            class="conversation-card is-unread"
+            data-conversation="user-002"
+            data-user-id="user-002"
+            data-user-name="Aryan"
+            tabindex="0"
+          >
+
+            <button
+              type="button"
+              class="conversation-main"
+              data-action="open-conversation"
+            >
+
+              <span class="conversation-avatar-wrap">
+
+                <img
+                  class="conversation-avatar"
+                  src="assets/profile.jpg"
+                  alt="Aryan"
+                  loading="lazy"
+                >
+
+                <span
+                  class="conversation-online"
+                  aria-label="Online"
+                ></span>
+
+              </span>
+
+
+              <span class="conversation-content">
+
+                <span class="conversation-topline">
+
+                  <strong class="conversation-name">
+                    Aryan
+                  </strong>
+
+                  <time class="conversation-time">
+                    18m
+                  </time>
+
+                </span>
+
+
+                <span class="conversation-preview-row">
+
+                  <span class="conversation-preview">
+                    Shared a FLEX Reel
+                  </span>
+
+                  <span class="conversation-unread">
+                    1
+                  </span>
+
+                </span>
+
+              </span>
+
+            </button>
+
+
+            <button
+              type="button"
+              class="conversation-more"
+              data-action="conversation-menu"
+              aria-label="Conversation options"
+            >
+              •••
+            </button>
+
+          </article>
+
+
+          <!-- Conversation 3 -->
+          <article
+            class="conversation-card"
+            data-conversation="user-003"
+            data-user-id="user-003"
+            data-user-name="Sneha Patel"
+            tabindex="0"
+          >
+
+            <button
+              type="button"
+              class="conversation-main"
+              data-action="open-conversation"
+            >
+
+              <span class="conversation-avatar-wrap">
+
+                <img
+                  class="conversation-avatar"
+                  src="assets/profile.jpg"
+                  alt="Sneha Patel"
+                  loading="lazy"
+                >
+
+              </span>
+
+
+              <span class="conversation-content">
+
+                <span class="conversation-topline">
+
+                  <strong class="conversation-name">
+                    Sneha Patel
+                  </strong>
+
+                  <time class="conversation-time">
+                    1h
+                  </time>
+
+                </span>
+
+
+                <span class="conversation-preview-row">
+
+                  <span class="conversation-preview">
+                    Your note was liked ❤️
+                  </span>
+
+                </span>
+
+              </span>
+
+            </button>
+
+
+            <button
+              type="button"
+              class="conversation-more"
+              data-action="conversation-menu"
+              aria-label="Conversation options"
+            >
+              •••
+            </button>
+
+          </article>
+
+
+          <!-- Conversation 4 -->
+          <article
+            class="conversation-card"
+            data-conversation="user-004"
+            data-user-id="user-004"
+            data-user-name="Karan"
+            tabindex="0"
+          >
+
+            <button
+              type="button"
+              class="conversation-main"
+              data-action="open-conversation"
+            >
+
+              <span class="conversation-avatar-wrap">
+
+                <img
+                  class="conversation-avatar"
+                  src="assets/profile.jpg"
+                  alt="Karan"
+                  loading="lazy"
+                >
+
+              </span>
+
+
+              <span class="conversation-content">
+
+                <span class="conversation-topline">
+
+                  <strong class="conversation-name">
+                    Karan
+                  </strong>
+
+                  <time class="conversation-time">
+                    3h
+                  </time>
+
+                </span>
+
+
+                <span class="conversation-preview-row">
+
+                  <span class="conversation-preview">
+                    F Drop profile shared
+                  </span>
+
+                </span>
+
+              </span>
+
+            </button>
+
+
+            <button
+              type="button"
+              class="conversation-more"
+              data-action="conversation-menu"
+              aria-label="Conversation options"
+            >
+              •••
+            </button>
+
+          </article>
+
+
+          <!-- Conversation 5 -->
+          <article
+            class="conversation-card"
+            data-conversation="user-005"
+            data-user-id="user-005"
+            data-user-name="Tanya"
+            tabindex="0"
+          >
+
+            <button
+              type="button"
+              class="conversation-main"
+              data-action="open-conversation"
+            >
+
+              <span class="conversation-avatar-wrap">
+
+                <img
+                  class="conversation-avatar"
+                  src="assets/profile.jpg"
+                  alt="Tanya"
+                  loading="lazy"
+                >
+
+              </span>
+
+
+              <span class="conversation-content">
+
+                <span class="conversation-topline">
+
+                  <strong class="conversation-name">
+                    Tanya
+                  </strong>
+
+                  <time class="conversation-time">
+                    Yesterday
+                  </time>
+
+                </span>
+
+
+                <span class="conversation-preview-row">
+
+                  <span class="conversation-preview">
+                    Music shared with you
+                  </span>
+
+                </span>
+
+              </span>
+
+            </button>
+
+
+            <button
+              type="button"
+              class="conversation-more"
+              data-action="conversation-menu"
+              aria-label="Conversation options"
+            >
+              •••
+            </button>
+
+          </article>
+
+
+          <!-- Empty search state -->
+          <div
+            class="message-empty-state"
+            id="message-empty-state"
+            hidden
+          >
+            <span class="empty-icon">⌕</span>
+            <strong>No conversations found</strong>
+            <p>Try another name or message.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         NOTE COMPOSER
+         ===================================================== -->
+
+    <div
+      class="message-modal-backdrop"
+      id="flex-note-backdrop"
+      hidden
+    ></div>
+
+    <section
+      class="message-modal note-modal"
+      id="flex-note-modal"
+      aria-labelledby="flex-note-title"
+      aria-hidden="true"
+      hidden
+    >
+
+      <div class="message-modal-handle"></div>
+
+      <div class="message-modal-header">
+
+        <div>
+          <span class="section-eyebrow">
+            Share a little
+          </span>
+
+          <h2 id="flex-note-title">
+            Add Note
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          data-note-close
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="note-preview">
+
+        <img
+          src="assets/profile.jpg"
+          alt="Your profile"
+          class="note-preview-avatar"
+        >
+
+        <div class="note-preview-content">
+
+          <strong>You</strong>
+
+          <span id="flex-note-preview-text">
+            What's on your mind?
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <label
+        class="note-input-wrap"
+        for="flex-note-text"
+      >
+
+        <textarea
+          id="flex-note-text"
+          maxlength="180"
+          rows="4"
+          placeholder="Write a note..."
+          autocomplete="off"
+        ></textarea>
+
+        <span
+          class="note-counter"
+          id="flex-note-counter"
+        >
+          0 / 180
+        </span>
+
+      </label>
+
+
+      <div class="note-tools">
+
+        <button
+          type="button"
+          class="note-tool"
+          data-note-tool="emoji"
+        >
+          <span>☺</span>
+          Mood
+        </button>
+
+        <label
+          class="note-tool"
+          for="flex-note-music-input"
+        >
+          <span>♫</span>
+          Music
+        </label>
+
+        <input
+          type="file"
+          id="flex-note-music-input"
+          accept="audio/*"
+          hidden
+        >
+
+      </div>
+
+
+      <div
+        class="note-music-preview"
+        id="flex-note-music-preview"
+        hidden
+      >
+
+        <span class="note-music-icon">♫</span>
+
+        <span
+          class="note-music-name"
+          id="flex-note-music-name"
+        ></span>
+
+        <button
+          type="button"
+          class="note-music-remove"
+          id="flex-note-music-remove"
+          aria-label="Remove music"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="note-save-button"
+        id="flex-note-save"
+      >
+        Save Note
+      </button>
+
+    </section>
+    
+     <!-- =====================================================
+         NEW MESSAGE SHEET
+         ===================================================== -->
+
+    <div
+      class="message-modal-backdrop"
+      id="new-conversation-backdrop"
+      hidden
+    ></div>
+
+    <section
+      class="message-modal new-message-modal"
+      id="new-conversation-sheet"
+      aria-labelledby="new-conversation-title"
+      aria-hidden="true"
+      hidden
+    >
+
+      <div class="message-modal-handle"></div>
+
+      <div class="message-modal-header">
+
+        <div>
+          <span class="section-eyebrow">
+            Start something new
+          </span>
+
+          <h2 id="new-conversation-title">
+            New Message
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          id="close-new-conversation"
+          aria-label="Close"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div class="new-message-search">
+
+        <span class="message-icon message-icon-search"></span>
+
+        <input
+          type="search"
+          id="new-conversation-search"
+          placeholder="Search people..."
+          autocomplete="off"
+          aria-label="Search people"
+        >
+
+      </div>
+
+
+      <div
+        class="new-message-results"
+        id="new-conversation-results"
+      >
+
+        <button
+          type="button"
+          class="new-message-person"
+          data-user-id="user-001"
+          data-user-name="Riya Sharma"
+        >
+
+          <img
+            src="assets/profile.jpg"
+            alt="Riya Sharma"
+          >
+
+          <span>
+            <strong>Riya Sharma</strong>
+            <small>@riya</small>
+          </span>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="new-message-person"
+          data-user-id="user-002"
+          data-user-name="Aryan"
+        >
+
+          <img
+            src="assets/profile.jpg"
+            alt="Aryan"
+          >
+
+          <span>
+            <strong>Aryan</strong>
+            <small>@aryan</small>
+          </span>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="new-message-person"
+          data-user-id="user-003"
+          data-user-name="Sneha Patel"
+        >
+
+          <img
+            src="assets/profile.jpg"
+            alt="Sneha Patel"
+          >
+
+          <span>
+            <strong>Sneha Patel</strong>
+            <small>@sneha</small>
+          </span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONVERSATION ACTION SHEET
+         ===================================================== -->
+
+    <div
+      class="message-action-sheet"
+      id="conversation-action-sheet"
+      hidden
+      aria-hidden="true"
+    >
+
+      <button
+        type="button"
+        data-action="mark-unread"
+      >
+        Mark as unread
+      </button>
+
+      <button
+        type="button"
+        data-action="mute-conversation"
+      >
+        Mute
+      </button>
+
+      <button
+        type="button"
+        data-action="close-action-sheet"
+      >
+        Cancel
+      </button>
+
+    </div>
+
+
+    <!-- =====================================================
+         BOTTOM NAVIGATION
+         ===================================================== -->
+
+    <nav
+      class="bottom-navigation"
+      aria-label="Main navigation"
+    >
+
+      <a
+        class="bottom-nav-item"
+        href="index.html"
+        data-nav="home"
+        aria-label="Home"
+      >
+        <span class="bottom-nav-icon icon-home"></span>
+        <span class="bottom-nav-label">Home</span>
+      </a>
+
+
+      <a
+        class="bottom-nav-item"
+        href="search.html"
+        data-nav="search"
+        aria-label="Search"
+      >
+        <span class="bottom-nav-icon icon-search"></span>
+        <span class="bottom-nav-label">Search</span>
+      </a>
+
+
+      <a
+        class="bottom-nav-item is-active"
+        href="message.html"
+        data-nav="message"
+        aria-current="page"
+        aria-label="Messages"
+      >
+        <span class="bottom-nav-icon icon-message"></span>
+        <span class="bottom-nav-label">Message</span>
+
+        <span
+          class="bottom-nav-notification"
+          id="message-nav-count"
+          aria-label="2 unread messages"
+        >
+          2
+        </span>
+
+      </a>
+
+
+      <a
+        class="bottom-nav-item"
+        href="reels.html"
+        data-nav="reels"
+        aria-label="Reels"
+      >
+        <span class="bottom-nav-icon icon-reels"></span>
+        <span class="bottom-nav-label">Reels</span>
+      </a>
+
+
+      <a
+        class="bottom-nav-item"
+        href="profile.html"
+        data-nav="profile"
+        aria-label="Profile"
+      >
+        <span class="bottom-nav-icon icon-profile"></span>
+        <span class="bottom-nav-label">Profile</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+
+  <!-- Message page controller -->
+  <script src="js/message.js"></script>
 
 </body>
 </html>
+
+
+    

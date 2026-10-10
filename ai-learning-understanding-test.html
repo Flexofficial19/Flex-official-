@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI Learning Understanding Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #b56cff;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #1c1c1c;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #7cff9b;
+        }
+
+        .fail {
+            color: #ff7070;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>FLEX AI — Learning Understanding Test</h1>
+
+<div id="result">Running tests...</div>
+
+<script src="js/flex-ai/ai-learning.js"></script>
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+<script src="js/flex-ai/ai-learning-intelligence.js"></script>
+<script src="js/flex-ai/ai-context-intelligence.js"></script>
+<script src="js/flex-ai/ai-learning-context.js"></script>
+<script src="js/flex-ai/ai-learning-context-integration.js"></script>
+<script src="js/flex-ai/ai-learning-understanding.js"></script>
+
+<script>
+(function () {
+
+    const output = document.getElementById("result");
+
+    let passed = 0;
+    let total = 15;
+    let lines = [];
+
+    function test(name, condition) {
+
+        if (condition) {
+            passed++;
+            lines.push(
+                '<div class="pass">✅ PASS — ' +
+                name +
+                '</div>'
+            );
+        } else {
+            lines.push(
+                '<div class="fail">❌ FAIL — ' +
+                name +
+                '</div>'
+            );
+        }
+    }
+
+    test(
+        "FlexAILearningUnderstanding exists",
+        !!window.FlexAILearningUnderstanding
+    );
+
+    test(
+        "STATES available",
+        !!window.FlexAILearningUnderstanding?.STATES
+    );
+
+    test(
+        "Initial state is IDLE",
+        window.FlexAILearningUnderstanding?.getState() === "IDLE"
+    );
+
+    const init =
+        window.FlexAILearningUnderstanding?.initialize();
+
+    test(
+        "Initialize succeeds",
+        init?.success === true
+    );
+
+    test(
+        "State becomes READY",
+        window.FlexAILearningUnderstanding?.getState() === "READY"
+    );
+
+    test(
+        "isReady returns true",
+        window.FlexAILearningUnderstanding?.isReady() === true
+    );
+
+    const learning =
+        window.FlexAILearningUnderstanding?.getLearningSignal();
+
+    test(
+        "Learning signal is available",
+        learning?.success === true
+    );
+
+    test(
+        "Learning signal contains signal object",
+        !!learning?.signal
+    );
+
+    const understanding =
+        window.FlexAILearningUnderstanding?.getUnderstandingSignal();
+
+    test(
+        "Understanding signal is available",
+        understanding?.success === true
+    );
+
+    test(
+        "Understanding signal contains understanding object",
+        !!understanding?.understanding
+    );
+
+    const data = understanding?.understanding || {};
+
+    test(
+        "learningAvailable field exists",
+        typeof data.learningAvailable === "boolean"
+    );
+
+    test(
+        "memorySize field is numeric",
+        typeof data.memorySize === "number"
+    );
+
+    test(
+        "topIntent field is valid",
+        data.topIntent === null ||
+        typeof data.topIntent === "string"
+    );
+
+    test(
+        "topLanguage field is valid",
+        data.topLanguage === null ||
+        typeof data.topLanguage === "string"
+    );
+
+    window.FlexAILearningUnderstanding.reset();
+
+    test(
+        "Reset returns state to IDLE",
+        window.FlexAILearningUnderstanding?.getState() === "IDLE"
+    );
+
+    output.innerHTML =
+        "<h2>" +
+        passed +
+        "/" +
+        total +
+        " PASS</h2>" +
+        lines.join("");
+
+})();
+</script>
+
+</body>
+</html>

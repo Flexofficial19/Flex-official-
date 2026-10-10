@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FLEX AI — Core + Permission Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        #status {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .test {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: #171717;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5555;
+        }
+
+        #summary {
+            margin-top: 30px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #171717;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Core + Permission Test</h1>
+
+    <div id="status">Running...</div>
+
+    <div id="results"></div>
+
+    <div id="summary"></div>
+
+
+    <!-- FLEX AI FOUNDATION -->
+
+    <script src="js/flex-ai/ai-intents.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-context.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-actions.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-context-intelligence.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-understanding.js?v=1"></script>
+
+
+    <!-- SAFETY + PERMISSION -->
+
+    <script src="js/flex-ai/ai-safety.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-permission.js?v=1"></script>
+
+
+    <!-- CORE -->
+
+    <script src="js/flex-ai/ai-core.js?v=1"></script>
+
+
+    <script>
+
+        "use strict";
+
+
+        const results =
+            document.getElementById("results");
+
+        const status =
+            document.getElementById("status");
+
+        const summary =
+            document.getElementById("summary");
+
+
+        let passed = 0;
+        let failed = 0;
+
+
+        function test(name, condition) {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "test";
+
+            if (condition) {
+
+                passed++;
+
+                div.classList.add("pass");
+
+                div.textContent =
+                    "PASS — " + name;
+
+            } else {
+
+                failed++;
+
+                div.classList.add("fail");
+
+                div.textContent =
+                    "FAIL — " + name;
+
+            }
+
+            results.appendChild(div);
+        }
+
+
+       /*
+ * IMPORTANT
+ *
+ * Real navigation is temporarily mocked
+ * so the test page itself does not unload.
+ *
+ * Core / Safety / Permission logic remains real.
+ */
+
+const originalActions =
+    window.FlexAIActions;
+
+
+window.FlexAIActions = Object.freeze({
+
+    ...originalActions,
+
+    execute: function (intent) {
+
+        return Object.freeze({
+
+            success: true,
+
+            intent,
+
+            mocked: true
+
+        });
+
+    }
+
+});
+
+
+        try {
+
+            /*
+             * TEST 1
+             * Core loaded
+             */
+
+            test(
+                "AI Core loaded",
+                Boolean(
+                    window.FlexAICore
+                )
+            );
+
+
+            /*
+             * TEST 2
+             * Permission loaded
+             */
+
+            test(
+                "Permission module loaded",
+                Boolean(
+                    window.FlexAIPermission
+                )
+            );
+
+
+            /*
+             * TEST 3
+             * Safety loaded
+             */
+
+            test(
+                "Safety module loaded",
+                Boolean(
+                    window.FlexAISafety
+                )
+            );
+
+
+            /*
+             * TEST 4
+             * Create Post requires permission
+             */
+
+            const createPostResult =
+                window.FlexAICore.execute(
+                    "Create post"
+                );
+
+
+            test(
+                "Create post requires confirmation",
+                createPostResult.success === true &&
+                createPostResult.confirmationRequired === true &&
+                createPostResult.actionExecuted === false
+            );
+
+
+            /*
+             * TEST 5
+             * Pending permission exists
+             */
+
+            test(
+                "Create post permission is pending",
+                window.FlexAIPermission.isPending() === true &&
+                window.FlexAIPermission
+                    .getPendingIntent() ===
+                    "CREATE_POST"
+            );
+
+
+            /*
+             * TEST 6
+             * Allow permission
+             */
+
+            const allowResult =
+                window.FlexAICore
+                    .confirmPermission();
+
+
+            test(
+                "Create post permission allowed",
+                allowResult.success === true &&
+                allowResult.actionExecuted === true &&
+                allowResult.intent ===
+                    "CREATE_POST"
+            );
+
+
+            /*
+             * TEST 7
+             * Pending permission cleared
+             */
+
+            test(
+                "Permission cleared after allow",
+                window.FlexAIPermission
+                    .isPending() === false
+            );
+
+
+            /*
+             * TEST 8
+             * Create Story requires permission
+             */
+
+            const createStoryResult =
+                window.FlexAICore.execute(
+                    "Create story"
+                );
+
+
+            test(
+                "Create story requires confirmation",
+                createStoryResult.success === true &&
+                createStoryResult.confirmationRequired === true &&
+                createStoryResult.actionExecuted === false
+            );
+
+
+            /*
+             * TEST 9
+             * Story permission pending
+             */
+
+            test(
+                "Create story permission is pending",
+                window.FlexAIPermission.isPending() === true &&
+                window.FlexAIPermission
+                    .getPendingIntent() ===
+                    "CREATE_STORY"
+            );
+
+
+            /*
+             * TEST 10
+             * Cancel permission
+             */
+
+            const cancelResult =
+                window.FlexAICore
+                    .cancelPermission();
+
+
+            test(
+                "Create story permission cancelled",
+                cancelResult.success === true &&
+                cancelResult.actionExecuted === false &&
+                cancelResult.permissionResult.result ===
+                    window.FlexAIPermission.RESULTS.CANCEL &&
+                window.FlexAIPermission
+                    .isPending() === false
+            );
+
+
+        } catch (error) {
+
+            failed++;
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "test fail";
+
+            div.textContent =
+                "FAIL — Test crashed: " +
+                error.message;
+
+            results.appendChild(div);
+
+        } finally {
+
+            /*
+             * Restore real action engine.
+             */
+
+            window.FlexAIActions.execute =
+                originalExecute;
+
+        }
+
+
+        status.textContent =
+            "Test completed";
+
+
+        summary.textContent =
+            passed + "/10 PASS";
+
+
+        if (failed === 0) {
+
+            summary.className = "pass";
+
+        } else {
+
+            summary.className = "fail";
+
+        }
+
+    </script>
+
+</body>
+</html>

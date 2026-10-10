@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEX Task Check</title>
+<style>
+body{background:#0b0712;color:white;font-family:Arial;padding:20px}
+button{background:#8b5cf6;color:white;border:0;border-radius:10px;padding:12px 18px}
+pre{white-space:pre-wrap;background:#181022;padding:15px;border-radius:12px;margin-top:15px}
+</style>
+</head>
+<body>
+<h2>FLEX Task Manager Check</h2>
+<button onclick="checkTasks()">Refresh Tasks</button>
+<pre id="output">Loading...</pre>
+
+<script src="js/flex-ai/ai-task-manager.js"></script>
+<script>
+function checkTasks(){
+  const manager = window.FlexAITaskManager;
+  const integration = window.FlexAITaskIntegration;
+  const output = document.getElementById("output");
+
+  if(!manager || !integration){
+    output.textContent = "ERROR: Task Manager not loaded";
+    return;
+  }
+
+  try{
+    const state = manager.getState();
+    const tasks = integration.getAll();
+
+    output.textContent = JSON.stringify({
+      success: true,
+      totalTasks: Array.isArray(tasks) ? tasks.length : "unknown",
+      tasks: tasks,
+      state: state
+    }, null, 2);
+  }catch(error){
+    output.textContent = "ERROR: " + error.message;
+  }
+}
+
+checkTasks();
+</script>
+</body>
+</html>

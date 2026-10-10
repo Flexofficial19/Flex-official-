@@ -50,5 +50,70 @@
 
 <script src="js/reels.js"></script>
 
+
+<!-- FLEX AI SHARED INTEGRATION -->
+<script src="js/flex-ai/ai-intents.js?v=integration1"></script>
+<script src="js/flex-ai/ai-context.js?v=integration1"></script>
+<script src="js/flex-ai/ai-actions.js?v=integration1"></script>
+<script src="js/flex-ai/ai-context-intelligence.js?v=integration1"></script>
+<script src="js/flex-ai/ai-understanding.js?v=integration1"></script>
+<script src="js/flex-ai/ai-core.js?v=integration1"></script>
+<script src="js/flex-ai/ai-task-manager.js?v=integration1"></script>
+<script src="js/flex-ai/ai-task-integration.js?v=integration1"></script>
+<script src="js/flex-ai/ai-brain-reasoning.js?v=integration1"></script>
+<script src="js/flex-ai/ai-brain-verification.js?v=integration1"></script>
+<script src="js/flex-ai/ai-brain-decision.js?v=integration1"></script>
+<script src="js/flex-ai/ai-brain-planner.js?v=integration1"></script>
+<script src="js/flex-ai/ai-brain-integration.js?v=integration1"></script>
+<script src="js/flex-ai/ai-task-worker.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-orchestrator.js?v=integration1"></script>
+<script src="js/flex-ai/ai-multistep.js?v=integration1"></script>
+<script src="js/flex-ai/ai-multistep-executor.js?v=integration1"></script>
+<script src="js/flex-ai/ai-multistep-session.js?v=integration1"></script>
+<script src="js/flex-ai/ai-multistep-controller.js?v=integration1"></script>
+<script src="js/flex-ai/ai-multistep-navigation.js?v=integration1"></script>
+<script src="js/flex-ai/ai-voice-input.js?v=integration1"></script>
+<script src="js/flex-ai/ai-wake.js?v=integration1"></script>
+<script src="js/flex-ai/ai-voice-output.js?v=integration1"></script>
+<script src="js/flex-ai/ai-robot.js?v=integration1"></script>
+<script src="js/flex-ai/ai-robot-integration.js?v=integration1"></script>
+<script src="js/flex-ai/ai-voice-integration.js?v=integration1"></script>
+<script src="js/flex-ai/ai-robot-voice-bridge.js?v=integration1"></script>
+<script src="js/flex-ai/ai-native-wake-bridge.js?v=integration1"></script>
+<script src="js/flex-ai/ai-native-wake-robot-bridge.js?v=integration1"></script>
+
+<!-- FLEX AI PAGE INITIALIZATION -->
+<script>
+(function () {
+    "use strict";
+
+    try {
+        if (window.FlexAITaskManager) {
+            window.FlexAITaskManager.initialize();
+        }
+
+        if (window.FlexAITaskIntegration) {
+            window.FlexAITaskIntegration.initialize();
+        }
+
+        if (window.FlexAIBrainOrchestrator) {
+            window.FlexAIBrainOrchestrator.initialize();
+        }
+
+        if (window.FlexAIMultiStepNavigation) {
+            window.FlexAIMultiStepNavigation.initialize();
+        }
+
+        if (window.FlexAINativeWakeBridge) {
+            window.FlexAINativeWakeBridge.initialize();
+        }
+    } catch (error) {
+        console.error("[FLEX AI] Initialization error:", error);
+    }
+})();
+</script>
+<script src="js/flex-ai/ai-task-coding-executor.js?v=1"></script>
+<script src="js/flex-ai/ai-task-pipeline.js?v=1"></script>
+<script src="js/flex-ai/ai-coding-bridge.js?v=1"></script>
 </body>
 </html>

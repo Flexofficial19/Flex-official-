@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Post • FLEX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/create-post.css">
+
+</head>
+
+<body>
+
+<!-- ==============================
+     FLEX CREATE POST PAGE
+     ============================== -->
+
+<div class="create-page">
+
+
+<!-- ==============================
+     HEADER
+     ============================== -->
+
+<header class="create-header">
+
+<a href="create-menu.html" class="back-btn">
+<i class="fa-solid fa-arrow-left"></i>
+</a>
+
+<h1><center>Create Post</center></h1>
+
+
+
+</header>
+
+
+<!-- ==============================
+     MAIN CREATE CONTENT
+     ============================== -->
+
+<main class="create-content">
+
+
+<!-- ==============================
+     MEDIA SECTION
+     ============================== -->
+
+<section class="media-section" id="mediaSection">
+
+<div class="media-placeholder" id="mediaPlaceholder">
+
+<div class="upload-icon">
+<i class="fa-regular fa-images"></i>
+</div>
+
+<h2>Add photos or videos</h2>
+
+<p>
+Select media from your device to create your post.
+</p>
+
+     <!-- =====================================================
+     FLEX MEDIA PICKER
+     Native device gallery/file picker
+     ===================================================== -->
+
+<button
+    type="button"
+    class="select-btn"
+    id="selectMediaBtn">
+
+    Select from gallery
+
+</button>
+
+<input
+    type="file"
+    id="mediaInput"
+    accept="image/*,video/*"
+    multiple
+    style="display:none;">
+</div>
+
+
+
+
+
+<!-- ==============================
+     MEDIA PREVIEW
+     ============================== -->
+
+<div
+class="media-preview"
+id="mediaPreview">
+</div>
+
+</section>
+
+
+<!-- ==============================
+     POST DETAILS
+     ============================== -->
+
+<section
+class="details-section"
+id="detailsSection">
+
+<div class="section-title">
+
+<h2>Post details</h2>
+
+<span id="mediaCount">
+0 items
+</span>
+
+</div>
+
+
+<!-- ==============================
+     CAPTION
+     ============================== -->
+
+<div class="caption-box">
+
+<textarea
+id="captionInput"
+maxlength="2200"
+placeholder="Write a caption..."></textarea>
+
+<div class="caption-footer">
+
+<span>
+0 / 2200
+</span>
+
+<button
+type="button"
+id="emojiBtn">
+
+<i class="fa-regular fa-face-smile"></i>
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ==============================
+     ADD LOCATION
+     ============================== -->
+
+<div class="detail-option">
+
+<div class="option-left">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<div>
+
+<strong>
+Add location
+</strong>
+
+<p>
+Share where this post was created
+</p>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right"></i>
+
+</div>
+
+
+<!-- ==============================
+     TAG PEOPLE
+     ============================== -->
+
+<div class="detail-option">
+
+<div class="option-left">
+
+<i class="fa-solid fa-user-tag"></i>
+
+<div>
+
+<strong>
+Tag people
+</strong>
+
+<p>
+Tag friends in your post
+</p>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right"></i>
+
+</div>
+
+
+<!-- ==============================
+     AUDIENCE
+     ============================== -->
+
+<div class="detail-option">
+
+<div class="option-left">
+
+<i class="fa-solid fa-users"></i>
+
+<div>
+
+<strong>
+Audience
+</strong>
+
+<p>
+Everyone can see this post
+</p>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-chevron-right"></i>
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     FLEX AI
+     ============================== -->
+
+<section class="publish-section">
+
+<div class="publish-card">
+
+<div class="publish-icon">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+</div>
+
+<div>
+
+<h3>
+FLEX AI
+</h3>
+
+<p>
+Enhance your caption and discover better hashtags.
+</p>
+
+</div>
+
+<button
+type="button"
+id="aiBtn">
+
+Try AI
+
+</button>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<!-- ==============================
+     CREATE POST FOOTER
+     ============================== -->
+
+<footer class="create-footer">
+
+<button
+type="button"
+class="draft-btn"
+id="draftBtn">
+
+<i class="fa-regular fa-bookmark"></i>
+
+Save draft
+
+</button>
+
+<button
+type="button"
+class="publish-btn"
+id="publishBtn">
+
+<i class="fa-solid fa-paper-plane"></i>
+
+Publish
+
+</button>
+
+</footer>
+
+
+<!-- ==============================
+     TOAST
+     ============================== -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+</div>
+
+
+<!-- ==============================
+     CREATE POST JAVASCRIPT
+     ============================== -->
+<script type="module" src="js/create-post.js"></script>
+
+</body>
+
+</html>

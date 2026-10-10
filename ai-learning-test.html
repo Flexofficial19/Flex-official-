@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Learning Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b0712;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #b56cff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: #8b3dff;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #15101f;
+            border: 1px solid #2b2038;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #72ff9a;
+        }
+
+        .fail {
+            color: #ff6f91;
+        }
+
+        .info {
+            color: #b56cff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FLEX AI</h1>
+
+    <div class="subtitle">
+        Learning Foundation Test
+    </div>
+
+    <button onclick="runTests()">
+        RUN ALL TESTS
+    </button>
+
+    <div id="output">
+        Ready...
+    </div>
+
+</div>
+
+
+<script src="js/flex-ai/ai-learning.js"></script>
+
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+
+
+function pass(message) {
+    output.innerHTML +=
+        '<div class="pass">✓ ' + message + '</div>';
+}
+
+
+function fail(message) {
+    output.innerHTML +=
+        '<div class="fail">✗ ' + message + '</div>';
+}
+
+
+function info(message) {
+    output.innerHTML +=
+        '<div class="info">' + message + '</div>';
+}
+
+
+function runTests() {
+
+    output.innerHTML = "";
+
+    let passed = 0;
+
+    const total = 10;
+
+
+    /*
+     * TEST 1
+     * Module loaded
+     */
+
+    if (window.FlexAILearning) {
+
+        pass("FlexAILearning loaded");
+        passed++;
+
+    } else {
+
+        fail("FlexAILearning not loaded");
+
+    }
+
+
+    /*
+     * TEST 2
+     * Initialization
+     */
+
+    if (window.FlexAILearning) {
+
+        const result =
+            window.FlexAILearning.initialize();
+
+        if (
+            result.success === true &&
+            result.initialized === true &&
+            result.state === "READY"
+        ) {
+
+            pass("Learning system initialization");
+            passed++;
+
+        } else {
+
+            fail("Learning system initialization failed");
+
+        }
+
+    } else {
+
+        fail("Initialization skipped");
+
+    }
+
+
+    /*
+     * TEST 3
+     * Text normalization
+     */
+
+    if (window.FlexAILearning) {
+
+        const result =
+            window.FlexAILearning.normalizeText(
+                "   bhai    mujhe    profile   kholo   "
+            );
+
+        if (result === "bhai mujhe profile kholo") {
+
+            pass("Text normalization");
+            passed++;
+
+        } else {
+
+            fail("Text normalization failed");
+
+        }
+
+    } else {
+
+        fail("Normalization skipped");
+
+    }
+
+
+    /*
+     * TEST 4
+     * Learning record creation
+     */
+
+    if (window.FlexAILearning) {
+
+        const record =
+            window.FlexAILearning.createLearningRecord({
+                command: "bhai mujhe profile kholo",
+                language: "hinglish",
+                intent: "OPEN_PROFILE",
+                success: true,
+                source: "test"
+            });
+
+        if (
+            record &&
+            record.command === "bhai mujhe profile kholo" &&
+            record.language === "hinglish" &&
+            record.intent === "OPEN_PROFILE" &&
+            record.success === true
+        ) {
+
+            pass("Learning record creation");
+            passed++;
+
+        } else {
+
+            fail("Learning record creation failed");
+
+        }
+
+    } else {
+
+        fail("Record creation skipped");
+
+    }
+
+
+    /*
+     * TEST 5
+     * Observe
+     */
+
+    if (window.FlexAILearning) {
+
+        const result =
+            window.FlexAILearning.observe({
+                command: "open my profile",
+                language: "en",
+                intent: "OPEN_PROFILE",
+                success: true,
+                source: "test"
+            });
+
+        if (
+            result.success === true &&
+            result.observed === true
+        ) {
+
+            pass("Observe stage");
+            passed++;
+
+        } else {
+
+            fail("Observe stage failed");
+
+        }
+
+    } else {
+
+        fail("Observe skipped");
+
+    }
+
+
+    /*
+     * TEST 6
+     * Verify
+     */
+
+    if (window.FlexAILearning) {
+
+        const record =
+            window.FlexAILearning.createLearningRecord({
+                command: "settings open karo",
+                language: "hinglish",
+                intent: "OPEN_SETTINGS",
+                success: true,
+                source: "test"
+            });
+
+        const result =
+            window.FlexAILearning.verify(record);
+
+        if (
+            result.success === true &&
+            result.verified === true
+        ) {
+
+            pass("Verification stage");
+            passed++;
+
+        } else {
+
+            fail("Verification stage failed");
+
+        }
+
+    } else {
+
+        fail("Verification skipped");
+
+    }
+
+
+    /*
+     * TEST 7
+     * Learn
+     */
+
+    if (window.FlexAILearning) {
+
+        const record =
+            window.FlexAILearning.createLearningRecord({
+                command: "meri profile dikhao",
+                language: "hinglish",
+                intent: "OPEN_PROFILE",
+                success: true,
+                source: "test"
+            });
+
+        const result =
+            window.FlexAILearning.learn(record);
+
+        if (
+            result.success === true &&
+            result.learned === true &&
+            result.memorySize > 0
+        ) {
+
+            pass("Learn stage");
+            passed++;
+
+        } else {
+
+            fail("Learn stage failed");
+
+        }
+
+    } else {
+
+        fail("Learn skipped");
+
+    }
+
+
+    /*
+     * TEST 8
+     * Store
+     */
+
+    if (window.FlexAILearning) {
+
+        const result =
+            window.FlexAILearning.store({
+                command: "notifications dikhao",
+                language: "hinglish",
+                intent: "OPEN_NOTIFICATIONS",
+                success: true,
+                source: "test"
+            });
+
+        if (
+            result.success === true &&
+            result.learned === true
+        ) {
+
+            pass("Store stage");
+            passed++;
+
+        } else {
+
+            fail("Store stage failed");
+
+        }
+
+    } else {
+
+        fail("Store skipped");
+
+    }
+
+
+    /*
+     * TEST 9
+     * Memory retrieval
+     */
+
+    if (window.FlexAILearning) {
+
+        const memory =
+            window.FlexAILearning.getMemory();
+
+        if (
+            Array.isArray(memory) &&
+            memory.length >= 2
+        ) {
+
+            pass("Learning memory retrieval");
+            passed++;
+
+        } else {
+
+            fail("Learning memory retrieval failed");
+
+        }
+
+    } else {
+
+        fail("Memory retrieval skipped");
+
+    }
+
+
+    /*
+     * TEST 10
+     * Invalid record protection
+     */
+
+    if (window.FlexAILearning) {
+
+        const result =
+            window.FlexAILearning.store({
+                command: "",
+                language: "unknown",
+                intent: "unknown",
+                success: false,
+                source: "test"
+            });
+
+        if (
+            result.success === false &&
+            result.observed === false
+        ) {
+
+            pass("Invalid record protection");
+            passed++;
+
+        } else {
+
+            fail("Invalid record protection failed");
+
+        }
+
+    } else {
+
+        fail("Invalid record test skipped");
+
+    }
+
+
+    /*
+     * FINAL RESULT
+     */
+
+    output.innerHTML += "<br>";
+
+    if (passed === total) {
+
+        pass(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        info(
+            "FLEX AI Learning Foundation is ready."
+        );
+
+    } else {
+
+        fail(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        fail(
+            (total - passed) +
+            " test(s) need investigation"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

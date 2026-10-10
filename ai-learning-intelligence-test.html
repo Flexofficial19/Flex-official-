@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Learning Intelligence Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b0712;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #b56cff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: #8b3dff;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #15101f;
+            border: 1px solid #2b2038;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #72ff9a;
+        }
+
+        .fail {
+            color: #ff6f91;
+        }
+
+        .info {
+            color: #b56cff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FLEX AI</h1>
+
+    <div class="subtitle">
+        Learning Memory Intelligence Test
+    </div>
+
+    <button onclick="runTests()">
+        RUN ALL TESTS
+    </button>
+
+    <div id="output">
+        Ready...
+    </div>
+
+</div>
+
+
+<!-- Learning Foundation -->
+<script src="js/flex-ai/ai-learning.js"></script>
+
+<!-- Learning Intelligence -->
+<script src="js/flex-ai/ai-learning-intelligence.js"></script>
+
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+
+
+function pass(message) {
+    output.innerHTML +=
+        '<div class="pass">✓ ' + message + '</div>';
+}
+
+
+function fail(message) {
+    output.innerHTML +=
+        '<div class="fail">✗ ' + message + '</div>';
+}
+
+
+function info(message) {
+    output.innerHTML +=
+        '<div class="info">' + message + '</div>';
+}
+
+
+function runTests() {
+
+    output.innerHTML = "";
+
+    let passed = 0;
+
+    const total = 10;
+
+
+    /*
+     * TEST 1
+     * Learning Foundation loaded
+     */
+
+    if (window.FlexAILearning) {
+
+        pass("FlexAILearning loaded");
+        passed++;
+
+    } else {
+
+        fail("FlexAILearning not loaded");
+
+    }
+
+
+    /*
+     * TEST 2
+     * Intelligence loaded
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        pass("FlexAILearningIntelligence loaded");
+        passed++;
+
+    } else {
+
+        fail("FlexAILearningIntelligence not loaded");
+
+    }
+
+
+    /*
+     * TEST 3
+     * Initialization
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const result =
+            window.FlexAILearningIntelligence.initialize();
+
+        if (
+            result.success === true &&
+            result.initialized === true &&
+            result.state === "READY"
+        ) {
+
+            pass("Intelligence initialization");
+            passed++;
+
+        } else {
+
+            fail("Intelligence initialization failed");
+
+        }
+
+    } else {
+
+        fail("Initialization skipped");
+
+    }
+
+
+    /*
+     * TEST 4
+     * Add learning records
+     */
+
+    if (
+        window.FlexAILearning &&
+        window.FlexAILearningIntelligence
+    ) {
+
+        window.FlexAILearning.clearMemory();
+
+        window.FlexAILearning.store({
+            command: "open my profile",
+            language: "en",
+            intent: "OPEN_PROFILE",
+            success: true,
+            source: "test"
+        });
+
+        window.FlexAILearning.store({
+            command: "open my profile",
+            language: "en",
+            intent: "OPEN_PROFILE",
+            success: true,
+            source: "test"
+        });
+
+        window.FlexAILearning.store({
+            command: "mujhe search pe le jao",
+            language: "hinglish",
+            intent: "OPEN_SEARCH",
+            success: true,
+            source: "test"
+        });
+
+        if (
+            window.FlexAILearning.getMemorySize() === 3
+        ) {
+
+            pass("Learning records prepared");
+            passed++;
+
+        } else {
+
+            fail("Learning records preparation failed");
+
+        }
+
+    } else {
+
+        fail("Record preparation skipped");
+
+    }
+
+
+    /*
+     * TEST 5
+     * Intent patterns
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const patterns =
+            window.FlexAILearningIntelligence
+                .getIntentPatterns();
+
+        if (
+            patterns.OPEN_PROFILE === 2 &&
+            patterns.OPEN_SEARCH === 1
+        ) {
+
+            pass("Intent pattern analysis");
+            passed++;
+
+        } else {
+
+            fail("Intent pattern analysis failed");
+
+        }
+
+    } else {
+
+        fail("Intent pattern test skipped");
+
+    }
+
+
+    /*
+     * TEST 6
+     * Language patterns
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const patterns =
+            window.FlexAILearningIntelligence
+                .getLanguagePatterns();
+
+        if (
+            patterns.en === 2 &&
+            patterns.hinglish === 1
+        ) {
+
+            pass("Language pattern analysis");
+            passed++;
+
+        } else {
+
+            fail("Language pattern analysis failed");
+
+        }
+
+    } else {
+
+        fail("Language pattern test skipped");
+
+    }
+
+
+    /*
+     * TEST 7
+     * Command patterns
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const patterns =
+            window.FlexAILearningIntelligence
+                .getCommandPatterns();
+
+        if (
+            patterns["open my profile"] === 2 &&
+            patterns["mujhe search pe le jao"] === 1
+        ) {
+
+            pass("Command pattern analysis");
+            passed++;
+
+        } else {
+
+            fail("Command pattern analysis failed");
+
+        }
+
+    } else {
+
+        fail("Command pattern test skipped");
+
+    }
+
+
+    /*
+     * TEST 8
+     * Most frequent pattern
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const result =
+            window.FlexAILearningIntelligence
+                .getMostFrequent({
+                    OPEN_PROFILE: 2,
+                    OPEN_SEARCH: 1
+                });
+
+        if (
+            result.value === "OPEN_PROFILE" &&
+            result.count === 2
+        ) {
+
+            pass("Most frequent pattern detection");
+            passed++;
+
+        } else {
+
+            fail("Most frequent pattern detection failed");
+
+        }
+
+    } else {
+
+        fail("Frequency test skipped");
+
+    }
+
+
+    /*
+     * TEST 9
+     * Full analysis
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const result =
+            window.FlexAILearningIntelligence.analyze();
+
+        if (
+            result.success === true &&
+            result.analyzed === true &&
+            result.memorySize === 3 &&
+            result.mostFrequentIntent.value === "OPEN_PROFILE"
+        ) {
+
+            pass("Learning memory analysis");
+            passed++;
+
+        } else {
+
+            fail("Learning memory analysis failed");
+
+        }
+
+    } else {
+
+        fail("Analysis skipped");
+
+    }
+
+
+    /*
+     * TEST 10
+     * Learning signal
+     */
+
+    if (window.FlexAILearningIntelligence) {
+
+        const result =
+            window.FlexAILearningIntelligence.getSignal();
+
+        if (
+            result.success === true &&
+            result.signal &&
+            result.signal.memorySize === 3 &&
+            result.signal.topIntent === "OPEN_PROFILE" &&
+            result.signal.topLanguage === "en"
+        ) {
+
+            pass("Learning signal generation");
+            passed++;
+
+        } else {
+
+            fail("Learning signal generation failed");
+
+        }
+
+    } else {
+
+        fail("Signal test skipped");
+
+    }
+
+
+    /*
+     * FINAL RESULT
+     */
+
+    output.innerHTML += "<br>";
+
+    if (passed === total) {
+
+        pass(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        info(
+            "FLEX AI Learning Intelligence is ready."
+        );
+
+    } else {
+
+        fail(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        fail(
+            (total - passed) +
+            " test(s) need investigation"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

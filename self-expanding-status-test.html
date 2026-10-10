@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#10091b;color:white;font-family:monospace;padding:20px">
+<h2>FLEX Self-Expansion Status</h2>
+<button id="test">Check Status</button>
+<pre id="output"></pre>
+
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script>
+document.getElementById("test").onclick = function () {
+  const core = window.FlexAISelfExpandingCore;
+
+  core.initialize();
+  document.getElementById("output").textContent =
+    JSON.stringify(core.getStatus(), null, 2);
+};
+</script>
+</body>
+</html>

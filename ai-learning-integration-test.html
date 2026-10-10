@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLEX AI — Learning Integration Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #0b0712;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #b56cff;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            border-radius: 12px;
+            background: #8b3dff;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #output {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #15101f;
+            border: 1px solid #2b2038;
+            line-height: 1.7;
+        }
+
+        .pass {
+            color: #72ff9a;
+        }
+
+        .fail {
+            color: #ff6f91;
+        }
+
+        .info {
+            color: #b56cff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FLEX AI</h1>
+
+    <div class="subtitle">
+        Learning Integration Test
+    </div>
+
+    <button onclick="runTests()">
+        RUN ALL TESTS
+    </button>
+
+    <div id="output">
+        Ready...
+    </div>
+
+</div>
+
+
+<!-- Learning Foundation -->
+<script src="js/flex-ai/ai-learning.js"></script>
+
+<!-- Learning Integration -->
+<script src="js/flex-ai/ai-learning-integration.js"></script>
+
+
+<script>
+
+"use strict";
+
+const output = document.getElementById("output");
+
+
+function pass(message) {
+    output.innerHTML +=
+        '<div class="pass">✓ ' + message + '</div>';
+}
+
+
+function fail(message) {
+    output.innerHTML +=
+        '<div class="fail">✗ ' + message + '</div>';
+}
+
+
+function info(message) {
+    output.innerHTML +=
+        '<div class="info">' + message + '</div>';
+}
+
+
+function runTests() {
+
+    output.innerHTML = "";
+
+    let passed = 0;
+
+    const total = 10;
+
+
+    /*
+     * TEST 1
+     * Learning Foundation
+     */
+
+    if (window.FlexAILearning) {
+
+        pass("FlexAILearning loaded");
+        passed++;
+
+    } else {
+
+        fail("FlexAILearning not loaded");
+
+    }
+
+
+    /*
+     * TEST 2
+     * Integration module
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        pass("FlexAILearningIntegration loaded");
+        passed++;
+
+    } else {
+
+        fail("FlexAILearningIntegration not loaded");
+
+    }
+
+
+    /*
+     * TEST 3
+     * Initialization
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const result =
+            window.FlexAILearningIntegration.initialize();
+
+        if (
+            result.success === true &&
+            result.initialized === true &&
+            result.state === "READY"
+        ) {
+
+            pass("Integration initialization");
+            passed++;
+
+        } else {
+
+            fail("Integration initialization failed");
+
+        }
+
+    } else {
+
+        fail("Initialization skipped");
+
+    }
+
+
+    /*
+     * TEST 4
+     * Result normalization
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const result =
+            window.FlexAILearningIntegration.normalizeResult({
+                command: "bhai mujhe profile kholo",
+                intent: "OPEN_PROFILE",
+                language: "hinglish",
+                success: true
+            });
+
+        if (
+            result &&
+            result.command === "bhai mujhe profile kholo" &&
+            result.intent === "OPEN_PROFILE" &&
+            result.language === "hinglish" &&
+            result.success === true
+        ) {
+
+            pass("AI result normalization");
+            passed++;
+
+        } else {
+
+            fail("AI result normalization failed");
+
+        }
+
+    } else {
+
+        fail("Normalization skipped");
+
+    }
+
+
+    /*
+     * TEST 5
+     * Successful result eligibility
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const result =
+            window.FlexAILearningIntegration.shouldLearn({
+                command: "open my profile",
+                success: true
+            });
+
+        if (result === true) {
+
+            pass("Successful command eligibility");
+            passed++;
+
+        } else {
+
+            fail("Successful command eligibility failed");
+
+        }
+
+    } else {
+
+        fail("Eligibility skipped");
+
+    }
+
+
+    /*
+     * TEST 6
+     * Failed result protection
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const result =
+            window.FlexAILearningIntegration.shouldLearn({
+                command: "open my profile",
+                success: false
+            });
+
+        if (result === false) {
+
+            pass("Failed command protection");
+            passed++;
+
+        } else {
+
+            fail("Failed command protection failed");
+
+        }
+
+    } else {
+
+        fail("Protection skipped");
+
+    }
+
+
+    /*
+     * TEST 7
+     * Record successful result
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const result =
+            window.FlexAILearningIntegration.recordResult({
+                command: "open my profile",
+                intent: "OPEN_PROFILE",
+                language: "en",
+                success: true
+            });
+
+        if (
+            result.success === true &&
+            result.learned === true
+        ) {
+
+            pass("Successful result learned");
+            passed++;
+
+        } else {
+
+            fail("Successful result learning failed");
+
+        }
+
+    } else {
+
+        fail("Record result skipped");
+
+    }
+
+
+    /*
+     * TEST 8
+     * Failed result must not learn
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const before =
+            window.FlexAILearningIntegration.getMemorySize();
+
+        const result =
+            window.FlexAILearningIntegration.recordResult({
+                command: "unknown command",
+                intent: "unknown",
+                language: "unknown",
+                success: false
+            });
+
+        const after =
+            window.FlexAILearningIntegration.getMemorySize();
+
+        if (
+            result.success === true &&
+            result.learned === false &&
+            before === after
+        ) {
+
+            pass("Failed result not learned");
+            passed++;
+
+        } else {
+
+            fail("Failed result protection failed");
+
+        }
+
+    } else {
+
+        fail("Failed result test skipped");
+
+    }
+
+
+    /*
+     * TEST 9
+     * Memory integration
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const memory =
+            window.FlexAILearningIntegration.getMemory();
+
+        if (
+            Array.isArray(memory) &&
+            memory.length > 0
+        ) {
+
+            pass("Learning memory integration");
+            passed++;
+
+        } else {
+
+            fail("Learning memory integration failed");
+
+        }
+
+    } else {
+
+        fail("Memory test skipped");
+
+    }
+
+
+    /*
+     * TEST 10
+     * Invalid result protection
+     */
+
+    if (window.FlexAILearningIntegration) {
+
+        const result =
+            window.FlexAILearningIntegration.recordResult(null);
+
+        if (
+            result.success === false &&
+            result.learned === false
+        ) {
+
+            pass("Invalid result protection");
+            passed++;
+
+        } else {
+
+            fail("Invalid result protection failed");
+
+        }
+
+    } else {
+
+        fail("Invalid result test skipped");
+
+    }
+
+
+    /*
+     * FINAL RESULT
+     */
+
+    output.innerHTML += "<br>";
+
+    if (passed === total) {
+
+        pass(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        info(
+            "Learning Integration is ready."
+        );
+
+    } else {
+
+        fail(
+            passed + "/" + total + " TESTS PASSED"
+        );
+
+        fail(
+            (total - passed) +
+            " test(s) need investigation"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

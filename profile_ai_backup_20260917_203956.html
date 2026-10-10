@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FLEX • Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+
+<div class="profile-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="profile-sidebar">
+
+        <div class="profile-brand">FLEX</div>
+
+        <nav>
+
+            <a href="home.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="search.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search</span>
+            </a>
+
+            <a href="create-menu.html">
+                <i class="fa-solid fa-plus"></i>
+                <span>Create</span>
+            </a>
+
+            <a href="reels.html">
+                <i class="fa-solid fa-film"></i>
+                <span>Reels</span>
+            </a>
+
+            <a href="message.html">
+                <i class="fa-regular fa-message"></i>
+                <span>Messages</span>
+            </a>
+
+            <a href="activity.html">
+                <i class="fa-regular fa-heart"></i>
+                <span>Notifications</span>
+            </a>
+
+            <a href="profile.html" class="active">
+                <i class="fa-regular fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="#">
+                <i class="fa-regular fa-bookmark"></i>
+                <span>Saved</span>
+            </a>
+
+            <a href="ai.html">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI Studio</span>
+            </a>
+
+            <a href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-user">
+
+            <img
+                src="assets/profile.jpg"
+                class="sidebar-avatar"
+                alt="Profile"
+            >
+
+            <div>
+                <strong>Ayush</strong>
+                <span>@ayush</span>
+            </div>
+
+            <i class="fa-solid fa-ellipsis"></i>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="profile-main">
+
+        <header class="profile-topbar">
+
+            <button class="mobile-back" onclick="history.back()">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <h1>Profile</h1>
+
+            <button class="profile-more">
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+
+        </header>
+
+
+        <!-- PROFILE HEADER -->
+
+        <section class="profile-hero">
+
+            <div class="profile-cover"></div>
+
+            <div class="profile-info">
+
+                <div class="avatar-wrap">
+
+                    <img
+                        src="assets/profile.jpg"
+                        class="profile-avatar"
+                        alt="Profile"
+                    >
+
+                    <button class="edit-photo" type="button">
+                        <i class="fa-solid fa-camera"></i>
+                    </button>
+
+                    <input
+                        type="file"
+                        id="profileImage"
+                        accept="image/*"
+                        hidden
+                    >
+
+                </div>
+
+
+                <div class="profile-details">
+
+                    <div class="profile-name-row">
+
+                        <h2>Ayush</h2>
+
+                        <span class="verified">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+
+                        <span class="creator-badge">
+                            FLEX Creator
+                        </span>
+
+                    </div>
+
+                    <p class="username">@ayush</p>
+
+                    <p class="bio" id="bio">
+                        Full Stack Developer • Building FLEX
+                        <br>
+                        Turning ideas into reality 🚀
+                    </p>
+
+                    <div class="profile-meta">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            India
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-link"></i>
+                            flex.app
+                        </span>
+
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            Joined May 2024
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="profile-actions">
+
+                    <button class="edit-profile" type="button">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+
+                    <button class="share-profile" type="button">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+
+                    <button class="profile-settings" type="button">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="profile-stats">
+
+                <div>
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <strong>12</strong>
+                    <span>Posts</span>
+                </div>
+
+                <div id="followersBtn">
+                    <i class="fa-solid fa-users"></i>
+                    <strong>1.2K</strong>
+                    <span>Followers</span>
+                </div>
+
+                <div id="followingBtn">
+                    <i class="fa-solid fa-user"></i>
+                    <strong>350</strong>
+                    <span>Following</span>
+                </div>
+
+                <div>
+                    <i class="fa-regular fa-bookmark"></i>
+                    <strong>18</strong>
+                    <span>Saved</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABS -->
+
+        <div class="profile-tabs">
+
+            <button class="active">
+                <i class="fa-solid fa-table-cells-large"></i>
+                <span>Posts</span>
+            </button>
+
+            <button>
+                <i class="fa-solid fa-film"></i>
+                <span>Reels</span>
+            </button>
+
+            <button>
+                <i class="fa-regular fa-bookmark"></i>
+                <span>Saved</span>
+            </button>
+
+            <button>
+                <i class="fa-regular fa-user"></i>
+                <span>Tagged</span>
+            </button>
+
+        </div>
+
+
+        <!-- POSTS -->
+
+        <section class="profile-grid">
+
+            <article>
+                <img src="assets/post1.jpg" alt="Post">
+                <span><i class="fa-solid fa-layer-group"></i></span>
+            </article>
+
+            <article>
+                <img src="assets/post2.jpg" alt="Post">
+            </article>
+
+            <article>
+                <img src="assets/story1.jpg" alt="Post">
+            </article>
+
+            <article>
+                <img src="assets/story2.jpg" alt="Post">
+            </article>
+
+            <article>
+                <img src="assets/story3.jpg" alt="Post">
+            </article>
+
+            <article>
+                <img src="assets/story4.jpg" alt="Post">
+            </article>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- FOLLOWERS -->
+
+<div class="popup" id="followersPopup">
+
+    <div class="popup-box">
+
+        <button class="popup-close" id="closePopup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h3>Followers</h3>
+
+        <div class="user-item">
+            <img src="assets/story1.jpg" alt="">
+            <span>Alex</span>
+        </div>
+
+        <div class="user-item">
+            <img src="assets/story2.jpg" alt="">
+            <span>Emma</span>
+        </div>
+
+        <div class="user-item">
+            <img src="assets/story3.jpg" alt="">
+            <span>James</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOLLOWING -->
+
+<div class="popup" id="followingPopup">
+
+    <div class="popup-box">
+
+        <button class="popup-close" id="closeFollowingPopup">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h3>Following</h3>
+
+        <div class="user-item">
+            <img src="assets/story4.jpg" alt="">
+            <span>Sophia</span>
+        </div>
+
+        <div class="user-item">
+            <img src="assets/story2.jpg" alt="">
+            <span>Emma</span>
+        </div>
+
+        <div class="user-item">
+            <img src="assets/story1.jpg" alt="">
+            <span>Alex</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MOBILE NAV -->
+
+<nav class="profile-mobile-nav">
+
+    <a href="home.html">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="search.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </a>
+
+    <a href="message.html">
+    <i class="fa-regular fa-paper-plane"></i>
+</a>
+
+    <a href="reels.html">
+        <i class="fa-solid fa-film"></i>
+    </a>
+
+    <a href="profile.html" class="active">
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+</nav>
+
+
+<script type="module" src="js/profile.js"></script>
+
+</body>
+</html>

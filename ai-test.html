@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI Voice Test Lab</title>
+
+    <meta
+        name="theme-color"
+        content="#0d0a12"
+    >
+
+    <!-- PART 2 CSS YAHAN AAYEGA -->
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+
+            <div class="brand">
+                <div class="brand-icon">F</div>
+
+                <div>
+                    <h1>FLEX AI</h1>
+
+                    <p>
+                        Voice & Wake Test Lab
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="systemStatus"
+                class="system-status"
+            >
+                INITIALIZING
+            </div>
+
+        </header>
+
+
+        <section class="robot-section">
+
+            <div
+                id="flexRobot"
+                class="flex-robot"
+            >
+                <div class="robot-face">
+
+                    <span class="robot-eye"></span>
+                    <span class="robot-eye"></span>
+
+                </div>
+            </div>
+
+            <h2 id="voiceStatus">
+                Waiting for Hey FLEX
+            </h2>
+
+            <p id="voiceSubStatus">
+                FLEX AI is ready
+            </p>
+
+        </section>
+
+
+        <section class="control-card">
+
+            <button
+                id="testWake"
+                class="primary-button"
+                type="button"
+            >
+                🎙️ Test Hey FLEX
+            </button>
+
+            <button
+                id="startListening"
+                class="secondary-button"
+                type="button"
+            >
+                Start Microphone Test
+            </button>
+
+            <button
+                id="stopListening"
+                class="secondary-button danger"
+                type="button"
+            >
+                Stop Microphone
+            </button>
+
+        </section>
+
+
+        <section class="result-card">
+
+            <h3>Voice Input</h3>
+
+            <div class="result-row">
+
+                <span>Recognized</span>
+
+                <strong id="recognizedText">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <span>Wake Word</span>
+
+                <strong id="wakeResult">
+                    Waiting
+                </strong>
+
+            </div>
+
+
+            <div class="result-row">
+
+                <span>Source</span>
+
+                <strong id="wakeSource">
+                    —
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <section class="result-card">
+
+            <h3>FLEX Response</h3>
+
+            <div
+                id="flexResponse"
+                class="response-text"
+            >
+                —
+            </div>
+
+        </section>
+
+
+        <section class="result-card">
+
+            <h3>System Tests</h3>
+
+            <div
+                id="testResults"
+                class="test-results"
+            >
+
+                <div class="test-item">
+                    <span>Page</span>
+                    <strong id="pageTest">
+                        WAITING
+                    </strong>
+                </div>
+
+                <div class="test-item">
+                    <span>FLEX AI Modules</span>
+                    <strong id="moduleTest">
+                        WAITING
+                    </strong>
+                </div>
+
+                <div class="test-item">
+                    <span>Speech Synthesis</span>
+                    <strong id="ttsTest">
+                        WAITING
+                    </strong>
+                </div>
+
+                <div class="test-item">
+                    <span>Native Wake Event</span>
+                    <strong id="nativeTest">
+                        WAITING
+                    </strong>
+                </div>
+
+                <div class="test-item">
+                    <span>Microphone</span>
+                    <strong id="micTest">
+                        WAITING
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="log-card">
+
+            <div class="log-header">
+
+                <h3>Live Debug Log</h3>
+
+                <button
+                    id="clearLog"
+                    type="button"
+                >
+                    Clear
+                </button>
+
+            </div>
+
+            <div
+                id="debugLog"
+                class="debug-log"
+            ></div>
+
+        </section>
+
+
+        <section class="command-card">
+
+            <h3>Test Commands</h3>
+
+            <p>
+                Say or simulate commands such as:
+            </p>
+
+            <div class="command-list">
+
+                <span>Hey FLEX</span>
+                <span>Open home</span>
+                <span>Open profile</span>
+                <span>Open messages</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!--
+        FLEX AI MODULES
+        Existing production modules are loaded.
+    -->
+
+    <script
+        src="js/flex-ai/ai-intents.js?v=5"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-context.js?v=4"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-actions.js?v=4"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-core.js?v=4"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-understanding.js?v=4"
+    ></script>
+
+    <script
+        src="js/flex-ai/ai-test.js?v=4"
+    ></script>
+
+
+    <!-- PART 3 JAVASCRIPT YAHAN AAYEGA -->
+    <!-- =========================================
+         FLEX CENTRAL BRAIN TEST MODULES
+         ========================================= -->
+
+    <script src="js/flex-ai/ai-brain.js?v=1"></script>
+    <script src="js/flex-ai/ai-memory.js?v=1"></script>
+    <script src="js/flex-ai/ai-knowledge.js?v=1"></script>
+    <script src="js/flex-ai/ai-research.js?v=1"></script>
+    <script src="js/flex-ai/ai-brain-reasoning.js?v=1"></script>
+    <script src="js/flex-ai/ai-brain-decision.js?v=1"></script>
+    <script src="js/flex-ai/ai-brain-planner.js?v=1"></script>
+    <script src="js/flex-ai/ai-brain-verification.js?v=1"></script>
+    <script src="js/flex-ai/ai-brain-integration.js?v=1"></script>
+    <script src="js/flex-ai/ai-task-manager.js?v=1"></script>
+    <script src="js/flex-ai/ai-task-integration.js?v=1"></script>
+    <script src="js/flex-ai/ai-task-worker.js?v=1"></script>
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script src="js/flex-ai/ai-brain-orchestrator.js?v=1"></script>
+
+    <!-- =========================================
+         CENTRAL BRAIN TEST LAB
+         ========================================= -->
+
+    <script>
+    "use strict";
+
+    (function () {
+
+        function brainLog(message) {
+            console.log("[FLEX BRAIN]", message);
+
+            const box =
+                document.getElementById("debugLog");
+
+            if (!box) return;
+
+            const line =
+                document.createElement("div");
+
+            line.className = "log-info";
+            line.textContent =
+                "[BRAIN] " +
+                new Date().toLocaleTimeString() +
+                " " +
+                message;
+
+            box.appendChild(line);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function checkBrainModules() {
+
+            const names = [
+                "FlexAIBrain",
+                "FlexAIBrainMemory",
+                "FlexAIBrainKnowledge",
+                "FlexAIBrainResearch",
+                "FlexAIBrainReasoning",
+                "FlexAIBrainDecision",
+                "FlexAIBrainPlanner",
+                "FlexAIBrainVerification",
+                "FlexAIBrainIntegration",
+                "FlexAIBrainOrchestrator"
+            ];
+
+            const found = [];
+            const missing = [];
+
+            names.forEach(function (name) {
+                if (
+                    window[name] &&
+                    typeof window[name] === "object"
+                ) {
+                    found.push(name);
+                } else {
+                    missing.push(name);
+                }
+            });
+
+            brainLog(
+                "Brain modules loaded: " +
+                found.length +
+                "/" +
+                names.length
+            );
+
+            if (missing.length) {
+                brainLog(
+                    "Missing: " +
+                    missing.join(", ")
+                );
+            }
+
+            return missing.length === 0;
+        }
+
+        async function runBrainTest() {
+
+            brainLog(
+                "Starting Central Brain pipeline test..."
+            );
+
+            const orchestrator =
+                window.FlexAIBrainOrchestrator;
+
+            if (
+                !orchestrator ||
+                typeof orchestrator.run !== "function"
+            ) {
+                brainLog(
+                    "ERROR: Brain Orchestrator unavailable."
+                );
+                return;
+            }
+
+            try {
+
+                const command = window.prompt(
+                    "Enter FLEX Brain command:",
+                    "create a task"
+                );
+
+                if (
+                    typeof command !== "string" ||
+                    command.trim().length === 0
+                ) {
+                    brainLog("Task test cancelled.");
+                    return;
+                }
+
+                const result = await orchestrator.run(command.trim(), { enableSelfExpansion: true });
+
+                const execution =
+                    result.execution || {};
+
+                const finalResult =
+                    execution.final || {};
+
+                brainLog(
+                    "Pipeline status: " +
+                    (result.status || "unknown")
+                );
+
+                brainLog(
+                    "Decision action: " +
+                    (execution.action || "none")
+                );
+
+                brainLog(
+                    "Action delegated: " +
+                    String(
+                        execution.delegated
+                    )
+                );
+
+                brainLog(
+                    "Final execution success: " +
+                    String(
+                        finalResult.success
+                    )
+                );
+
+                brainLog(
+                    "Retry attempted: " +
+                    String(
+                        execution.retry &&
+                        execution.retry.attempted
+                    )
+                );
+
+                brainLog("Self-Expansion: " + JSON.stringify(result.pipeline && result.pipeline.selfExpansion));
+
+                console.log(
+                    "[FLEX BRAIN] Full result:",
+                    result
+                );
+
+            } catch (error) {
+
+                brainLog(
+                    "Brain test error: " +
+                    (
+                        error &&
+                        error.message
+                            ? error.message
+                            : String(error)
+                    )
+                );
+            }
+        }
+
+        function initializeBrainLab() {
+
+            const ready =
+                checkBrainModules();
+
+            if (!ready) {
+                return;
+            }
+
+            const orchestrator =
+                window.FlexAIBrainOrchestrator;
+
+            if (
+                orchestrator &&
+                typeof orchestrator.initialize ===
+                    "function"
+            ) {
+
+                const result =
+                    orchestrator.initialize();
+
+                brainLog(
+                    "Orchestrator initialized: " +
+                    String(
+                        !!(
+                            result &&
+                            result.success
+                        )
+                    )
+                );
+            }
+
+            const bridge =
+                window.FlexAIBrainWorkflowBridge;
+
+            if (
+                bridge &&
+                typeof bridge.initialize === "function"
+            ) {
+                bridge.initialize({
+                    dryRun: true
+                }).then(function (result) {
+                    brainLog(
+                        "Central Workflow: " +
+                        String(result.status)
+                    );
+                }).catch(function (error) {
+                    brainLog(
+                        "Central Workflow error: " +
+                        String(error.message || error)
+                    );
+                });
+            }
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+            button.textContent =
+                "🧠 Test Central FLEX Brain";
+
+            button.style.cssText =
+                [
+                    "display:block",
+                    "width:calc(100% - 44px)",
+                    "margin:18px 22px",
+                    "padding:18px",
+                    "border-radius:18px",
+                    "border:1px solid #8b5cff",
+                    "background:#24133d",
+                    "color:white",
+                    "font-size:17px",
+                    "font-weight:700",
+                    "cursor:pointer"
+                ].join(";");
+
+            button.addEventListener(
+                "click",
+                runBrainTest
+            );
+
+            const logBox =
+                document.getElementById(
+                    "debugLog"
+                );
+
+            if (
+                logBox &&
+                logBox.parentElement
+            ) {
+
+                logBox.parentElement
+                    .insertBefore(
+                        button,
+                        logBox
+                    );
+
+            } else {
+
+                document.body
+                    .insertBefore(
+                        button,
+                        document.body.firstChild
+                    );
+            }
+
+            brainLog(
+                "Central Brain Test Lab ready."
+            );
+        }
+
+        window.addEventListener(
+            "load",
+            initializeBrainLab
+        );
+
+    })();
+    </script>
+
+    <!-- PART 4 JAVASCRIPT YAHAN AAYEGA -->
+
+<script src="js/flex-ai/ai-task-coding-executor.js?v=1"></script>
+<script src="js/flex-ai/ai-task-pipeline.js?v=1"></script>
+<script src="js/flex-ai/ai-coding-bridge.js?v=1"></script>
+  <script src="js/flex-ai/ai-learning-context.js"></script>
+  <script src="js/flex-ai/ai-learning-evaluation.js"></script>
+  <script src="js/flex-ai/ai-learning-feedback.js"></script>
+  <script src="js/flex-ai/ai-learning-improvement.js"></script>
+  <script src="js/flex-ai/ai-learning-memory.js"></script>
+  <script src="js/flex-ai/ai-learning-suggestion.js"></script>
+  <script src="js/flex-ai/ai-learning-integration.js"></script>
+  <script src="js/flex-ai/ai-learning-orchestrator.js"></script>
+  <script src="js/flex-ai/ai-self-setup.js"></script>
+  <script src="js/flex-ai/ai-self-setup-test.js"></script>
+  <script src="js/flex-ai/ai-dependency-resolver.js"></script>
+  <script src="js/flex-ai/ai-module-loader.js"></script>
+  <script src="js/flex-ai/ai-setup-planner.js"></script>
+  <script src="js/flex-ai/ai-safe-repair.js"></script>
+  <script src="js/flex-ai/ai-self-setup-brain.js"></script>
+  <script src="js/flex-ai/ai-unified-setup.js"></script>
+  <script src="js/flex-ai/ai-setup-integration.js"></script>
+  <script src="js/flex-ai/ai-final-integration.js"></script>
+  <script src="js/flex-ai/ai-initialization-manager.js"></script>
+  <script src="js/flex-ai/ai-central-workflow.js"></script>
+  <script src="js/flex-ai/ai-brain-workflow-bridge.js"></script>
+
+</body>
+
+</html>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    padding: 18px;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(
+            circle at top,
+            #24133d 0%,
+            #100b18 42%,
+            #080808 100%
+        );
+    color: #ffffff;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #191022;
+    border: 1px solid #8b5cff;
+    color: #b58cff;
+    font-size: 25px;
+    font-weight: bold;
+    box-shadow:
+        0 0 20px rgba(139, 92, 255, 0.3);
+}
+
+.brand h1 {
+    font-size: 22px;
+}
+
+.brand p {
+    margin-top: 3px;
+    color: #999;
+    font-size: 13px;
+}
+
+.system-status {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #17131d;
+    border: 1px solid #49385e;
+    color: #bfa9dc;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+
+/* ROBOT */
+
+.robot-section {
+    padding: 28px 15px;
+    text-align: center;
+}
+
+.flex-robot {
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            circle,
+            #302052,
+            #171020 65%,
+            #0d0d0d
+        );
+    border: 2px solid #8b5cff;
+    box-shadow:
+        0 0 25px rgba(139, 92, 255, 0.25);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.flex-robot.active {
+    transform: scale(1.18);
+    box-shadow:
+        0 0 25px #8b5cff,
+        0 0 55px rgba(139, 92, 255, 0.55);
+}
+
+.flex-robot.listening {
+    animation: flexPulse 1.2s infinite;
+}
+
+.robot-face {
+    width: 62px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 18px;
+    background: #0b0b0b;
+    border: 1px solid #9b70ff;
+}
+
+.robot-eye {
+    width: 9px;
+    height: 14px;
+    border-radius: 50%;
+    background: #b58cff;
+    box-shadow:
+        0 0 10px #9b70ff;
+}
+
+.voice-test-panel h2 {
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+#voiceStatus {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#voiceSubStatus {
+    margin-top: 6px;
+    color: #999;
+    font-size: 13px;
+}
+
+
+/* BUTTONS */
+
+.control-card {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.primary-button,
+.secondary-button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: bold;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.primary-button {
+    border: 1px solid #a982ff;
+    background: #7b4ee8;
+    color: #ffffff;
+    box-shadow:
+        0 0 18px rgba(123, 78, 232, 0.25);
+}
+
+.secondary-button {
+    border: 1px solid #49385e;
+    background: #17121f;
+    color: #ddd;
+}
+
+.secondary-button.danger {
+    border-color: #63333d;
+    color: #ff9da8;
+}
+
+.primary-button:active,
+.secondary-button:active {
+    transform: scale(0.98);
+}
+
+
+/* CARDS */
+
+.result-card,
+.log-card,
+.command-card {
+    margin-bottom: 16px;
+    padding: 17px;
+    border-radius: 17px;
+    background: rgba(20, 16, 26, 0.94);
+    border: 1px solid #30263b;
+}
+
+.result-card h3,
+.log-card h3,
+.command-card h3 {
+    margin-bottom: 14px;
+    font-size: 16px;
+}
+
+.result-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid #29232f;
+}
+
+.result-row:last-child {
+    border-bottom: 0;
+}
+
+.result-row span {
+    color: #999;
+    font-size: 13px;
+}
+
+.result-row strong {
+    max-width: 60%;
+    color: #ffffff;
+    font-size: 13px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.response-text {
+    min-height: 45px;
+    padding: 13px;
+    border-radius: 11px;
+    background: #0c0c0c;
+    color: #eee;
+    line-height: 1.5;
+}
+
+
+/* TEST RESULTS */
+
+.test-results {
+    display: grid;
+    gap: 9px;
+}
+
+.test-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px;
+    border-radius: 10px;
+    background: #0d0d0d;
+}
+
+.test-item span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.test-item strong {
+    font-size: 11px;
+    color: #b58cff;
+}
+
+
+/* DEBUG LOG */
+
+.log-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.log-header h3 {
+    margin: 0;
+}
+
+#clearLog {
+    padding: 6px 10px;
+    border: 1px solid #443650;
+    border-radius: 8px;
+    background: #17121f;
+    color: #bbb;
+}
+
+.debug-log {
+    height: 150px;
+    overflow-y: auto;
+    padding: 11px;
+    border-radius: 11px;
+    background: #080808;
+    color: #aaa;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.log-success {
+    color: #8be09a;
+}
+
+.log-error {
+    color: #ff8585;
+}
+
+.log-info {
+    color: #bca2ff;
+}
+
+
+/* COMMANDS */
+
+.command-card p {
+    margin-bottom: 12px;
+    color: #999;
+    font-size: 13px;
+}
+
+.command-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.command-list span {
+    padding: 8px 11px;
+    border-radius: 20px;
+    background: #21172d;
+    border: 1px solid #49385e;
+    color: #cbb8e7;
+    font-size: 12px;
+}
+
+
+/* ANIMATION */
+
+@keyframes flexPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .system-status {
+        font-size: 9px;
+    }
+
+    .flex-robot {
+        width: 95px;
+        height: 95px;
+    }
+
+    .voice-test-panel h2 {
+        font-size: 21px;
+        
+        
+        
+    }
+
+}
+
+</style>
+
+
+<script>
+"use strict";
+
+/* =========================================
+   FLEX AI VOICE TEST CORE
+   ========================================= */
+
+const flexRobot =
+    document.getElementById("flexRobot");
+
+const voiceStatus =
+    document.getElementById("voiceStatus");
+
+const voiceSubStatus =
+    document.getElementById("voiceSubStatus");
+
+const recognizedText =
+    document.getElementById("recognizedText");
+
+const wakeResult =
+    document.getElementById("wakeResult");
+
+const wakeSource =
+    document.getElementById("wakeSource");
+
+const flexResponse =
+    document.getElementById("flexResponse");
+
+const systemStatus =
+    document.getElementById("systemStatus");
+
+const debugLog =
+    document.getElementById("debugLog");
+
+const testWake =
+    document.getElementById("testWake");
+
+const startListening =
+    document.getElementById("startListening");
+
+const stopListening =
+    document.getElementById("stopListening");
+
+const clearLog =
+    document.getElementById("clearLog");
+
+const pageTest =
+    document.getElementById("pageTest");
+
+const moduleTest =
+    document.getElementById("moduleTest");
+
+const ttsTest =
+    document.getElementById("ttsTest");
+
+const nativeTest =
+    document.getElementById("nativeTest");
+
+const micTest =
+    document.getElementById("micTest");
+
+
+/* =========================================
+   STATE
+   ========================================= */
+
+let recognition = null;
+
+let microphoneRunning = false;
+
+let wakeLocked = false;
+
+let lastWakeTime = 0;
+
+const WAKE_COOLDOWN = 2500;
+
+
+/* =========================================
+   DEBUG LOG
+   ========================================= */
+
+function log(message, type = "info") {
+
+    if (!debugLog) {
+        return;
+    }
+
+    const line =
+        document.createElement("div");
+
+    line.className =
+        "log-" + type;
+
+    const time =
+        new Date().toLocaleTimeString();
+
+    line.textContent =
+        "[" + time + "] " + message;
+
+    debugLog.appendChild(line);
+
+    debugLog.scrollTop =
+        debugLog.scrollHeight;
+
+    console.log(
+        "[FLEX AI]",
+        message
+    );
+}
+
+
+clearLog.addEventListener(
+    "click",
+    () => {
+        debugLog.innerHTML = "";
+        log("Debug log cleared");
+    }
+);
+
+
+/* =========================================
+   STATUS
+   ========================================= */
+
+function setStatus(
+    main,
+    sub = ""
+) {
+
+    voiceStatus.textContent =
+        main;
+
+    voiceSubStatus.textContent =
+        sub;
+}
+
+
+function setTest(
+    element,
+    value,
+    success = false
+) {
+
+    if (!element) {
+        return;
+    }
+
+    element.textContent =
+        value;
+
+    element.className =
+        success
+            ? "log-success"
+            : "log-error";
+}
+
+
+/* =========================================
+   ROBOT
+   ========================================= */
+
+function activateRobot() {
+
+    flexRobot.classList.add(
+        "active"
+    );
+}
+
+
+function deactivateRobot() {
+
+    flexRobot.classList.remove(
+        "active"
+    );
+}
+
+
+function startRobotListening() {
+
+    flexRobot.classList.add(
+        "listening"
+    );
+
+    setStatus(
+        "Listening...",
+        "FLEX AI is waiting for your voice"
+    );
+}
+
+
+function stopRobotListening() {
+
+    flexRobot.classList.remove(
+        "listening"
+    );
+}
+
+
+/* =========================================
+   TEXT NORMALIZATION
+   ========================================= */
+
+function normalizeText(text) {
+
+    return String(text || "")
+        .toLowerCase()
+        .trim()
+        .replace(
+            /[^\p{L}\p{N}\s]/gu,
+            " "
+        )
+        .replace(
+            /\s+/g,
+            " "
+        );
+}
+
+
+/* =========================================
+   WAKE WORD DETECTION
+   ========================================= */
+
+function containsFlexWakeWord(text) {
+
+    const normalized =
+        normalizeText(text);
+
+    if (!normalized) {
+        return false;
+    }
+
+    const words =
+        normalized.split(" ");
+
+    const flexVariants = [
+        "flex",
+        "flix",
+        "flicks",
+        "flick",
+        "flax",
+        "flecks",
+        "fleck",
+        "flexi",
+        "fliks"
+    ];
+
+    const hasFlex =
+        words.some(
+            word =>
+                flexVariants.includes(word)
+        );
+
+    if (!hasFlex) {
+        return false;
+    }
+
+    const wakePhrases = [
+        "hey",
+        "hi",
+        "hello",
+        "okay",
+        "ok"
+    ];
+
+    const hasWake =
+        words.some(
+            word =>
+                wakePhrases.includes(word)
+        );
+
+    return (
+        hasWake ||
+        normalized === "flex" ||
+        normalized.startsWith("flex ")
+    );
+}
+
+
+/* =========================================
+   FLEX RESPONSE
+   ========================================= */
+
+function speakFlex(text) {
+
+    flexResponse.textContent =
+        text;
+
+    log(
+        "FLEX response: " + text
+    );
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+        log(
+            "Speech synthesis unavailable",
+            "error"
+        );
+
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+    utterance.lang =
+        "en-US";
+
+    utterance.rate =
+        0.95;
+
+    utterance.pitch =
+        1.05;
+
+    utterance.volume =
+        1;
+
+    utterance.onstart =
+        () => {
+            log(
+                "FLEX voice started",
+                "success"
+            );
+        };
+
+    utterance.onend =
+        () => {
+            log(
+                "FLEX voice finished",
+                "success"
+            );
+
+            setStatus(
+                "Hey FLEX",
+                "I'm ready for your command"
+            );
+        };
+
+    utterance.onerror =
+        event => {
+            log(
+                "TTS error: " +
+                event.error,
+                "error"
+            );
+        };
+
+    window.speechSynthesis.speak(
+        utterance
+    );
+}
+
+
+/* =========================================
+   WAKE HANDLER
+   ========================================= */
+
+function handleFlexWake(
+    source = "test",
+    text = "Hey FLEX"
+) {
+
+    const now =
+        Date.now();
+
+    if (
+        now - lastWakeTime <
+        WAKE_COOLDOWN
+    ) {
+
+        log(
+            "Wake ignored: cooldown"
+        );
+
+        return;
+    }
+
+    lastWakeTime =
+        now;
+
+    wakeLocked =
+        true;
+
+    recognizedText.textContent =
+        text;
+
+    wakeResult.textContent =
+        "DETECTED";
+
+    wakeSource.textContent =
+        source.toUpperCase();
+
+    activateRobot();
+
+    stopRobotListening();
+
+    setStatus(
+        "Hey FLEX detected",
+        "FLEX AI is responding..."
+    );
+
+    log(
+        "WAKE DETECTED | source=" +
+        source +
+        " | text=" +
+        text,
+        "success"
+    );
+
+    speakFlex(
+        "Yes, I'm listening. What can I do for you?"
+    );
+
+    setTimeout(
+        () => {
+
+            deactivateRobot();
+
+            wakeLocked =
+                false;
+
+        },
+        1800
+    );
+}
+
+
+/* =========================================
+   TEST WAKE BUTTON
+   ========================================= */
+testWake.addEventListener(
+    "click",
+    async () => {
+
+        log(
+            "Hey FLEX voice test started"
+        );
+
+        recognizedText.textContent =
+            "Listening...";
+
+        wakeResult.textContent =
+            "WAITING";
+
+        wakeSource.textContent =
+            "MICROPHONE";
+
+        setStatus(
+            "Listening for Hey FLEX",
+            "Say only: Hey FLEX"
+        );
+
+        startRobotListening();
+
+        await startMic();
+
+    }
+);
+
+
+
+/* =========================================
+   BROWSER SPEECH RECOGNITION
+   ========================================= */
+
+function createRecognition() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+
+        log(
+            "Browser speech recognition is unavailable",
+            "error"
+        );
+
+        setTest(
+            micTest,
+            "UNAVAILABLE",
+            false
+        );
+
+        return null;
+    }
+
+    const recognizer =
+        new SpeechRecognition();
+
+    recognizer.lang =
+        "en-US";
+
+    recognizer.continuous =
+        true;
+
+    recognizer.interimResults =
+        true;
+
+    recognizer.maxAlternatives =
+        5;
+
+
+    recognizer.onstart =
+        () => {
+
+            microphoneRunning =
+                true;
+
+            startRobotListening();
+
+            setTest(
+                micTest,
+                "RUNNING",
+                true
+            );
+
+            log(
+                "Browser microphone recognition started",
+                "success"
+            );
+        };
+
+
+    recognizer.onresult =
+        event => {
+
+            let finalText =
+                "";
+
+            let interimText =
+                "";
+
+            for (
+                let i = event.resultIndex;
+                i < event.results.length;
+                i++
+            ) {
+
+                const result =
+                    event.results[i];
+
+                const text =
+                    result[0].transcript;
+
+                if (
+                    result.isFinal
+                ) {
+
+                    finalText +=
+                        text + " ";
+
+                } else {
+
+                    interimText +=
+                        text + " ";
+
+                }
+            }
+
+            const visibleText =
+                (
+                    finalText ||
+                    interimText
+                ).trim();
+
+            if (!visibleText) {
+                return;
+            }
+
+            recognizedText.textContent =
+                visibleText;
+
+            log(
+                "Recognized: " +
+                visibleText
+            );
+
+            if (
+                finalText &&
+                containsFlexWakeWord(
+                    finalText
+                )
+            ) {
+
+                handleFlexWake(
+                    "browser-microphone",
+                    finalText.trim()
+                );
+            }
+        };
+
+
+    recognizer.onerror =
+        event => {
+
+            log(
+                "Speech recognition error: " +
+                event.error,
+                "error"
+            );
+
+            if (
+                event.error ===
+                "not-allowed"
+            ) {
+
+                setTest(
+                    micTest,
+                    "PERMISSION DENIED",
+                    false
+                );
+
+                setStatus(
+                    "Microphone permission denied",
+                    "Allow microphone access and try again"
+                );
+            }
+        };
+
+
+    recognizer.onend =
+        () => {
+
+            microphoneRunning =
+                false;
+
+            stopRobotListening();
+
+            log(
+                "Browser speech recognition stopped"
+            );
+
+            if (!wakeLocked) {
+
+                setStatus(
+                    "Waiting for Hey FLEX",
+                    "FLEX AI is ready"
+                );
+            }
+        };
+
+
+    return recognizer;
+}
+
+
+/* =========================================
+   START MICROPHONE
+   ========================================= */
+
+async function startMic() {
+
+    if (microphoneRunning) {
+
+        log(
+            "Microphone is already running"
+        );
+
+        return;
+    }
+
+    log(
+        "Requesting microphone access..."
+    );
+
+    if (
+        !navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia
+    ) {
+
+        log(
+            "getUserMedia unavailable",
+            "error"
+        );
+
+        setTest(
+            micTest,
+            "UNAVAILABLE",
+            false
+        );
+
+        return;
+    }
+
+    try {
+
+        const stream =
+            await navigator.mediaDevices
+                .getUserMedia({
+                    audio: true
+                });
+
+        stream
+            .getTracks()
+            .forEach(
+                track =>
+                    track.stop()
+            );
+
+        log(
+            "Microphone permission granted",
+            "success"
+        );
+
+        setTest(
+            micTest,
+            "PERMISSION OK",
+            true
+        );
+
+        if (!recognition) {
+
+            recognition =
+                createRecognition();
+        }
+
+        if (!recognition) {
+            return;
+        }
+
+        recognition.start();
+
+    } catch (error) {
+
+        log(
+            "Microphone error: " +
+            error.message,
+            "error"
+        );
+
+        setTest(
+            micTest,
+            "ERROR",
+            false
+        );
+
+        setStatus(
+            "Microphone unavailable",
+            error.message
+        );
+    }
+}
+
+
+/* =========================================
+   STOP MICROPHONE
+   ========================================= */
+
+function stopMic() {
+
+    if (!recognition) {
+
+        log(
+            "Microphone is not running"
+        );
+
+        return;
+    }
+
+    try {
+
+        recognition.stop();
+
+    } catch (error) {
+
+        log(
+            "Stop microphone error: " +
+            error.message,
+            "error"
+        );
+    }
+
+    microphoneRunning =
+        false;
+
+    stopRobotListening();
+
+    setStatus(
+        "Microphone stopped",
+        "Press Start Microphone Test to restart"
+    );
+}
+
+
+/* =========================================
+   BUTTON EVENTS
+   ========================================= */
+
+startListening.addEventListener(
+    "click",
+    startMic
+);
+
+stopListening.addEventListener(
+    "click",
+    stopMic
+);
+
+
+/* =========================================
+   NATIVE ANDROID WAKE EVENT
+   ========================================= */
+
+window.addEventListener(
+    "flex:native-wake",
+    event => {
+
+        log(
+            "Native Android wake event received",
+            "success"
+        );
+
+        setTest(
+            nativeTest,
+            "RECEIVED",
+            true
+        );
+
+        const detail =
+            event.detail || {};
+
+        const text =
+            detail.text ||
+            "Hey FLEX";
+
+        handleFlexWake(
+            "native-android",
+            text
+        );
+    }
+);
+
+
+/* =========================================
+   INITIAL SYSTEM TEST
+   ========================================= */
+
+function runSystemChecks() {
+
+    setTest(
+        pageTest,
+        "PASS",
+        true
+    );
+
+    log(
+        "AI test page loaded",
+        "success"
+    );
+
+
+    const modulesLoaded =
+        !!window.FlexAI ||
+        !!window.FlexAITest ||
+        !!window.FlexAIUnderstanding;
+
+    if (modulesLoaded) {
+
+        setTest(
+            moduleTest,
+            "LOADED",
+            true
+        );
+
+        log(
+            "FLEX AI module detected",
+            "success"
+        );
+
+    } else {
+
+        setTest(
+            moduleTest,
+            "CHECK",
+            false
+        );
+
+        log(
+            "FLEX AI global not detected; page voice test can still run",
+            "error"
+        );
+    }
+
+
+    if (
+        "speechSynthesis" in window
+    ) {
+
+        setTest(
+            ttsTest,
+            "AVAILABLE",
+            true
+        );
+
+        log(
+            "Speech synthesis available",
+            "success"
+        );
+
+    } else {
+
+        setTest(
+            ttsTest,
+            "UNAVAILABLE",
+            false
+        );
+    }
+
+
+    setTest(
+        nativeTest,
+        "WAITING",
+        false
+    );
+
+
+    systemStatus.textContent =
+        "READY";
+
+    setStatus(
+        "Waiting for Hey FLEX",
+        "Use the test button or microphone test"
+    );
+}
+
+
+/* =========================================
+   START
+   ========================================= */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        runSystemChecks();
+
+        log(
+            "FLEX AI Voice Test Core initialized",
+            "success"
+        );
+
+    }
+);
+
+</script>
+
+<script>
+"use strict";
+
+/* =========================================
+   FLEX AI FINAL TEST INTEGRATION
+   ========================================= */
+
+(function () {
+
+    const logBox =
+        document.getElementById("debugLog");
+
+    const responseBox =
+        document.getElementById("flexResponse");
+
+    const statusBox =
+        document.getElementById("voiceStatus");
+
+    const subStatusBox =
+        document.getElementById("voiceSubStatus");
+
+    const robot =
+        document.getElementById("flexRobot");
+
+
+    function finalLog(message) {
+
+        if (!logBox) {
+            return;
+        }
+
+        const line =
+            document.createElement("div");
+
+        line.className =
+            "log-info";
+
+        line.textContent =
+            "[FLEX FINAL] " +
+            new Date().toLocaleTimeString() +
+            " " +
+            message;
+
+        logBox.appendChild(line);
+
+        logBox.scrollTop =
+            logBox.scrollHeight;
+
+        console.log(
+            "[FLEX FINAL]",
+            message
+        );
+    }
+
+
+    /* =====================================
+       FLEX AI CUSTOM EVENT
+       ===================================== */
+
+    window.addEventListener(
+        "flex:native-wake",
+        function (event) {
+
+            finalLog(
+                "Native Android wake received."
+            );
+
+            if (robot) {
+                robot.classList.add("active");
+
+                setTimeout(function () {
+                    robot.classList.remove("active");
+                }, 1800);
+            }
+
+            if (statusBox) {
+                statusBox.textContent =
+                    "Yes, I'm listening";
+            }
+
+            if (subStatusBox) {
+                subStatusBox.textContent =
+                    "Native FLEX wake signal received";
+            }
+
+            if (responseBox) {
+                responseBox.textContent =
+                    "Yes, I'm listening. What can I do for you?";
+            }
+
+        }
+    );
+
+
+    /* =====================================
+       FLEX AI TEST MODULE CHECK
+       ===================================== */
+
+    function checkFlexModules() {
+
+        const names = [
+            "FlexAI",
+            "FlexAITest",
+            "FlexAIContext",
+            "FlexAIActions",
+            "FlexAIIntents",
+            "FlexAIUnderstanding"
+        ];
+
+        let found = [];
+
+        names.forEach(function (name) {
+
+            if (
+                typeof window[name] !==
+                "undefined"
+            ) {
+                found.push(name);
+            }
+
+        });
+
+        if (found.length > 0) {
+
+            finalLog(
+                "Available AI modules: " +
+                found.join(", ")
+            );
+
+        } else {
+
+            finalLog(
+                "No known FLEX AI global found. Voice test remains available."
+            );
+        }
+    }
+
+
+    /* =====================================
+       SPEECH SYNTHESIS VOICE LIST
+       ===================================== */
+
+    function checkVoices() {
+
+        if (
+            !("speechSynthesis" in window)
+        ) {
+
+            finalLog(
+                "Speech synthesis is not available."
+            );
+
+            return;
+        }
+
+        const voices =
+            window.speechSynthesis
+                .getVoices();
+
+        finalLog(
+            "TTS voices available: " +
+            voices.length
+        );
+    }
+
+
+    if (
+        "speechSynthesis" in window
+    ) {
+
+        window.speechSynthesis
+            .addEventListener(
+                "voiceschanged",
+                checkVoices
+            );
+    }
+
+
+    /* =====================================
+       PAGE READY
+       ===================================== */
+
+    window.addEventListener(
+        "load",
+        function () {
+
+            checkFlexModules();
+            checkVoices();
+
+            finalLog(
+                "FLEX AI Voice Test Lab ready."
+            );
+
+        }
+    );
+
+})();
+</script>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>FLEX · message</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/message.css" />
+</head>
+<body>
+
+  <div class="app" id="app">
+    <!-- ===== FEED VIEW (contact list) ===== -->
+    <div id="feedView" class="view active">
+      <!-- Header -->
+      <div class="feed-header">
+        <h1>𝓕𝓵𝓮𝔁</h1>
+        <div class="feed-actions">
+          <i class="fas fa-search"></i>
+          <i class="fas fa-ellipsis-v"></i>
+        </div>
+      </div>
+
+      
+
+      <!-- Contact list -->
+      <div class="contact-list" id="contactList">
+        <!-- injected by JS -->
+      </div>
+    </div>
+
+    <!-- ===== CHAT VIEW ===== -->
+    <div id="chatView" class="view">
+      <!-- Chat header -->
+      <div class="chat-header">
+        <button id="backBtn" class="back-btn"><i class="fas fa-arrow-left"></i></button>
+        <div class="chat-user-info">
+          <div class="chat-avatar" id="chatAvatar">A</div>
+          <div>
+            <h3 id="chatUserName">Alex</h3>
+            <span class="status"><i class="fas fa-circle"></i> online</span>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <i class="fas fa-phone-alt"></i>
+          <i class="fas fa-video"></i>
+        </div>
+      </div>
+
+      <!-- Messages area -->
+      <div class="message-feed" id="messageFeed">
+        <!-- messages injected by JS -->
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-bar">
+        <button class="emoji-btn"><i class="far fa-smile"></i></button>
+        <input type="text" id="messageInput" placeholder="Type a message..." />
+        <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+
+<!-- MOBILE NAV -->
+
+<nav class="message-mobile-nav">
+
+    <a href="home.html">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <a href="search.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </a>
+
+    <a href="message.html">
+    <i class="fa-regular fa-paper-plane"></i>
+</a>
+
+    <a href="reels.html">
+        <i class="fa-solid fa-film"></i>
+    </a>
+
+    <a href="profile.html" class="active">
+        <i class="fa-regular fa-user"></i>
+    </a>
+
+</nav>
+
+  <!-- External JavaScript -->
+  <script src="js/message.js"></script>
+</body>
+</html>

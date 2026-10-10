@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FLEX AI Robot V2 Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top, #24204b 0%, #0d0d18 45%, #07070d 100%);
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 25px;
+        }
+
+        .box {
+            width: min(600px, 100%);
+            margin: auto;
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(20, 20, 38, .9);
+            border: 1px solid rgba(139, 118, 255, .35);
+            box-shadow: 0 20px 50px rgba(0,0,0,.35);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        #status {
+            text-align: center;
+            opacity: .75;
+            margin-bottom: 20px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin: 5px;
+            color: white;
+            background: #5e4bd8;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(.96);
+        }
+
+        #tests {
+            margin-top: 20px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .pass {
+            color: #79e6a8;
+        }
+
+        .fail {
+            color: #ff7d7d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🤖 FLEX AI Robot V2</h1>
+
+    <div id="result">Testing...</div>
+
+    <div id="status">
+        Running automated tests...
+    </div>
+
+    <div id="tests"></div>
+
+    <hr>
+
+    <button onclick="FlexAIRobot.show()">Show</button>
+    <button onclick="FlexAIRobot.open()">Open</button>
+    <button onclick="FlexAIRobot.wake()">Wake</button>
+    <button onclick="FlexAIRobot.setState(FlexAIRobot.STATES.THINKING)">
+        Thinking
+    </button>
+    <button onclick="FlexAIRobot.setState(FlexAIRobot.STATES.SPEAKING)">
+        Speaking
+    </button>
+    <button onclick="FlexAIRobot.setState(FlexAIRobot.STATES.HAPPY)">
+        Happy
+    </button>
+    <button onclick="FlexAIRobot.setMessage('Hello! I am FLEX AI 🤖💜')">
+        Message
+    </button>
+    <button onclick="FlexAIRobot.reset()">Reset</button>
+    <button onclick="FlexAIRobot.hide()">Hide</button>
+
+</div>
+
+<script src="js/flex-ai/ai-robot.js"></script>
+
+<script>
+(function () {
+
+    const tests = [
+        {
+            name: "API available",
+            run: () => !!window.FlexAIRobot
+        },
+
+        {
+            name: "Required states",
+            run: () => {
+                const s = FlexAIRobot.STATES;
+
+                return (
+                    s.IDLE === "idle" &&
+                    s.LISTENING === "listening" &&
+                    s.THINKING === "thinking" &&
+                    s.SPEAKING === "speaking"
+                );
+            }
+        },
+
+        {
+            name: "Show robot",
+            run: () => FlexAIRobot.show() === true
+        },
+
+        {
+            name: "Open panel",
+            run: () => FlexAIRobot.open() === true &&
+                FlexAIRobot.isOpen() === true
+        },
+
+        {
+            name: "Wake state",
+            run: () => FlexAIRobot.wake() === true &&
+                FlexAIRobot.getState() === "listening"
+        },
+
+        {
+            name: "Thinking state",
+            run: () =>
+                FlexAIRobot.setState(FlexAIRobot.STATES.THINKING) === true &&
+                FlexAIRobot.getState() === "thinking"
+        },
+
+        {
+            name: "Speaking state",
+            run: () =>
+                FlexAIRobot.setState(FlexAIRobot.STATES.SPEAKING) === true &&
+                FlexAIRobot.getState() === "speaking"
+        },
+
+        {
+            name: "Message",
+            run: () =>
+                FlexAIRobot.setMessage("Test message") === true
+        },
+
+        {
+            name: "Reset",
+            run: () =>
+                FlexAIRobot.reset() === true &&
+                FlexAIRobot.getState() === "idle"
+        },
+
+        {
+            name: "Hide robot",
+            run: () =>
+                FlexAIRobot.hide() === true &&
+                FlexAIRobot.isVisible() === false
+        }
+    ];
+
+    function runTests() {
+
+        const testsBox = document.getElementById("tests");
+        const result = document.getElementById("result");
+        const status = document.getElementById("status");
+
+        let passed = 0;
+
+        testsBox.innerHTML = "";
+
+        tests.forEach((test, index) => {
+
+            let ok = false;
+
+            try {
+                ok = test.run();
+            } catch (error) {
+                ok = false;
+            }
+
+            if (ok) {
+                passed++;
+            }
+
+            const row = document.createElement("div");
+
+            row.className = ok ? "pass" : "fail";
+
+            row.textContent =
+                (index + 1) +
+                ". " +
+                test.name +
+                " — " +
+                (ok ? "PASS" : "FAIL");
+
+            testsBox.appendChild(row);
+        });
+
+        result.textContent = passed + " / " + tests.length + " PASS";
+
+        if (passed === tests.length) {
+            status.textContent = "🎉 All tests completed successfully!";
+            result.className = "pass";
+        } else {
+            status.textContent = "⚠️ Some tests failed.";
+            result.className = "fail";
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", runTests);
+    } else {
+        runTests();
+    }
+
+})();
+</script>
+
+</body>
+</html>

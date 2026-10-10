@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FLEX AI — Voice + Core Test</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 20px;
+            background: #0d0d0d;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #7b61ff;
+            font-size: 30px;
+        }
+
+        button {
+            padding: 14px 20px;
+            margin: 8px 5px 20px 0;
+            border: 0;
+            border-radius: 10px;
+            background: #7b61ff;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .test {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            background: #171717;
+        }
+
+        .pass {
+            color: #4ade80;
+        }
+
+        .fail {
+            color: #ff5555;
+        }
+
+        #voiceText,
+        #coreResult {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #171717;
+            word-break: break-word;
+        }
+
+        #summary {
+            margin-top: 25px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FLEX AI — Voice + Core Test</h1>
+
+    <div id="results"></div>
+
+    <button id="startBtn">
+        🎙️ Start Voice
+    </button>
+
+    <button id="stopBtn">
+        ⏹ Stop
+    </button>
+
+    <div id="voiceText">
+        Voice text will appear here...
+    </div>
+
+    <div id="coreResult">
+        AI Core result will appear here...
+    </div>
+
+    <div id="summary">
+        Testing...
+    </div>
+
+
+    <!-- AI FOUNDATION -->
+
+    <script src="js/flex-ai/ai-intents.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-context.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-actions.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-context-intelligence.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-understanding.js?v=1"></script>
+
+
+    <!-- SAFETY + PERMISSION -->
+
+    <script src="js/flex-ai/ai-safety.js?v=1"></script>
+
+    <script src="js/flex-ai/ai-permission.js?v=1"></script>
+
+
+    <!-- CORE -->
+
+    <script src="js/flex-ai/ai-core.js?v=1"></script>
+
+
+    <!-- VOICE INPUT -->
+
+    <script src="js/flex-ai/ai-voice-input.js?v=1"></script>
+
+
+    <script>
+
+        "use strict";
+
+
+        const results =
+            document.getElementById("results");
+
+        const voiceText =
+            document.getElementById("voiceText");
+
+        const coreResult =
+            document.getElementById("coreResult");
+
+        const summary =
+            document.getElementById("summary");
+
+        const startBtn =
+            document.getElementById("startBtn");
+
+        const stopBtn =
+            document.getElementById("stopBtn");
+
+
+        let passed = 0;
+        let failed = 0;
+
+
+        function test(name, condition) {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "test";
+
+
+            if (condition) {
+
+                passed++;
+
+                div.classList.add("pass");
+
+                div.textContent =
+                    "PASS — " + name;
+
+            } else {
+
+                failed++;
+
+                div.classList.add("fail");
+
+                div.textContent =
+                    "FAIL — " + name;
+
+            }
+
+
+            results.appendChild(div);
+
+        }
+
+
+        /*
+         * TEST 1
+         */
+
+        test(
+            "Voice Input loaded",
+            Boolean(
+                window.FlexAIVoiceInput
+            )
+        );
+
+
+        /*
+         * TEST 2
+         */
+
+        test(
+            "AI Core loaded",
+            Boolean(
+                window.FlexAICore
+            )
+        );
+
+
+        /*
+         * TEST 3
+         */
+
+        test(
+            "Voice Input supported",
+            window.FlexAIVoiceInput?.isSupported() === true
+        );
+
+
+        /*
+         * TEST 4
+         */
+
+        test(
+            "Voice start function available",
+            typeof window.FlexAIVoiceInput?.start ===
+                "function"
+        );
+
+
+        /*
+         * TEST 5
+         */
+
+        test(
+            "AI Core process function available",
+            typeof window.FlexAICore?.process ===
+                "function"
+        );
+
+
+        /*
+         * TEST 6
+         *
+         * Direct text → Core
+         */
+
+        const directResult =
+            window.FlexAICore.process(
+                "mujhe search pe le jao"
+            );
+
+
+        test(
+            "Voice-style command reaches AI Core",
+            directResult.success === true &&
+            directResult.intent ===
+                "OPEN_SEARCH"
+        );
+
+
+        /*
+         * TEST 7
+         */
+
+        test(
+            "AI Core understands voice-style command",
+            directResult.understood === true
+        );
+
+
+        /*
+         * TEST 8
+         */
+
+        test(
+            "AI Core returns confidence",
+            typeof directResult.confidence ===
+                "number"
+        );
+
+
+        /*
+         * TEST 9
+         *
+         * Voice → Core bridge
+         */
+
+        let voiceReachedCore = false;
+
+
+        function processVoiceText(text) {
+
+            if (
+                typeof text !== "string" ||
+                !text.trim()
+            ) {
+
+                return null;
+
+            }
+
+
+            voiceText.textContent =
+                "🎙️ Voice: " + text;
+
+
+            const result =
+                window.FlexAICore.process(
+                    text
+                );
+
+
+            coreResult.textContent =
+                "🧠 Intent: " +
+                result.intent +
+                " | Confidence: " +
+                result.confidence;
+
+
+            voiceReachedCore =
+                Boolean(
+                    result &&
+                    typeof result.intent ===
+                        "string"
+                );
+
+
+            return result;
+
+        }
+
+
+        test(
+            "Voice → Core bridge available",
+            typeof processVoiceText ===
+                "function"
+        );
+
+
+        /*
+         * TEST 10
+         *
+         * Bridge validation
+         */
+
+        const bridgeTest =
+            processVoiceText(
+                "mujhe profile kholo"
+            );
+
+
+        test(
+            "Voice text reaches AI Core",
+            voiceReachedCore === true &&
+            bridgeTest.intent ===
+                "OPEN_PROFILE"
+        );
+
+
+        /*
+         * LIVE VOICE
+         */
+
+        startBtn.addEventListener(
+            "click",
+            function () {
+
+                const result =
+                    window.FlexAIVoiceInput.start({
+
+                        language: "en-IN",
+
+                        continuous: false,
+
+                        interimResults: true,
+
+
+                        onStart: function () {
+
+                            voiceText.textContent =
+                                "🎙️ Listening...";
+
+                        },
+
+
+                        onInterim: function (text) {
+
+                            voiceText.textContent =
+                                "🎙️ Listening: " +
+                                text;
+
+                        },
+
+
+                        onResult: function (text) {
+
+                            processVoiceText(
+                                text
+                            );
+
+                        },
+
+
+                        onError: function (error) {
+
+                            voiceText.textContent =
+                                "❌ Voice error: " +
+                                error;
+
+                        },
+
+
+                        onEnd: function () {
+
+                            if (
+                                voiceText.textContent ===
+                                "🎙️ Listening..."
+                            ) {
+
+                                voiceText.textContent =
+                                    "Listening ended.";
+
+                            }
+
+                        }
+
+                    });
+
+
+                if (!result.success) {
+
+                    voiceText.textContent =
+                        "❌ " +
+                        result.reason;
+
+                }
+
+            }
+        );
+
+
+        stopBtn.addEventListener(
+            "click",
+            function () {
+
+                window.FlexAIVoiceInput.stop();
+
+            }
+        );
+
+
+        summary.textContent =
+            passed + "/10 PASS";
+
+
+        summary.className =
+            failed === 0
+                ? "pass"
+                : "fail";
+
+    </script>
+
+</body>
+</html>

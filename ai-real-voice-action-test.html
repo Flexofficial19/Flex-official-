@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>FLEX AI — Layer 7 Voice Action Test</title>
+</head>
+
+<body>
+
+<h2>FLEX AI — Layer 7 Test</h2>
+<pre id="output">Running tests...</pre>
+
+<script src="js/flex-ai/ai-intents.js"></script>
+<script src="js/flex-ai/ai-context.js"></script>
+<script src="js/flex-ai/ai-actions.js"></script>
+<script src="js/flex-ai/ai-context-intelligence.js"></script>
+<script src="js/flex-ai/ai-understanding.js"></script>
+<script src="js/flex-ai/ai-safety.js"></script>
+<script src="js/flex-ai/ai-permission.js"></script>
+<script src="js/flex-ai/ai-core.js"></script>
+
+<script src="js/flex-ai/ai-voice-input.js"></script>
+<script src="js/flex-ai/ai-voice-output.js"></script>
+<script src="js/flex-ai/ai-voice-integration.js"></script>
+
+<script>
+"use strict";
+
+const output = document.getElementById("output");
+
+let passed = 0;
+let total = 0;
+
+function test(name, condition) {
+
+    total++;
+
+    if (condition) {
+
+        passed++;
+
+        output.textContent +=
+            "\n✅ " + name;
+
+    } else {
+
+        output.textContent +=
+            "\n❌ " + name;
+    }
+}
+
+output.textContent =
+    "FLEX AI Layer 7 — Real Voice Command → Action\n";
+
+test(
+    "Voice Input loaded",
+    !!window.FlexAIVoiceInput
+);
+
+test(
+    "Voice Integration loaded",
+    !!window.FlexAIVoiceIntegration
+);
+
+test(
+    "Core loaded",
+    !!window.FlexAICore
+);
+
+test(
+    "Actions loaded",
+    !!window.FlexAIActions
+);
+
+test(
+    "Safety loaded",
+    !!window.FlexAISafety
+);
+
+test(
+    "Voice process available",
+    typeof window.FlexAIVoiceIntegration
+        ?.processCommand === "function"
+);
+
+test(
+    "Voice result handler available",
+    typeof window.FlexAIVoiceIntegration
+        ?.handleVoiceResult === "function"
+);
+
+/*
+ * Process a real voice-style command
+ * without starting the microphone.
+ */
+const result =
+    window.FlexAIVoiceIntegration?.processCommand(
+        "mujhe search pe le jao"
+    );
+
+test(
+    "Voice command processed",
+    result?.success === true
+);
+
+test(
+    "Core result returned",
+    !!result?.core
+);
+
+test(
+    "OPEN_SEARCH detected",
+    result?.core?.intent === "OPEN_SEARCH"
+);
+
+const safety =
+    window.FlexAISafety?.check(
+        result?.core?.intent
+    );
+
+test(
+    "Voice command passed Safety",
+    safety?.decision === "ALLOW"
+);
+
+output.textContent +=
+    "\n\nRESULT: " +
+    passed +
+    "/" +
+    total +
+    " PASS";
+</script>
+
+</body>
+</html>

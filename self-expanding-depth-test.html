@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head><meta charset="UTF-8"><title>FLEX Depth Test</title></head>
+<body style="background:#100b18;color:white;font-family:Arial;padding:20px">
+<h2>FLEX Expansion Depth Test</h2>
+<button id="test">Expand Context</button>
+<pre id="output"></pre>
+<script src="js/flex-ai/ai-self-expanding-core.js?v=1"></script>
+<script>
+document.getElementById("test").onclick = () => {
+  const result = FlexAISelfExpandingCore.expandNode("context", {
+    depth: 1,
+    parentId: "brain:0"
+  });
+  document.getElementById("output").textContent =
+    JSON.stringify(result, null, 2);
+};
+</script>
+</body>
+</html>
